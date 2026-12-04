@@ -65,10 +65,33 @@
     }
     .numpad-btn:hover { border-color: #7dd3fc; background: #f0f9ff; }
     .numpad-btn:active { transform: scale(0.95); background: #e0f2fe; }
-    .logo-frame {
-      background: linear-gradient(145deg, #0b192c 0%, #16325c 100%);
-      border: 2px solid #d4af37;
-      box-shadow: 0 10px 24px -6px rgba(11, 25, 44, 0.25);
+
+    /* LOGO BEBAS TANPA KOTAK */
+    .logo-free {
+      object-fit: contain;
+      filter: drop-shadow(0 10px 18px rgba(13, 43, 69, 0.16));
+    }
+
+    /* THUMBNAIL TERAPIS DENGAN NAMA DI BAGIAN BAWAH FOTO (DI DALAM KOTAK) */
+    .terapis-thumb {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.35rem;
+      aspect-ratio: 3 / 4;
+      background: linear-gradient(160deg, #e0f2fe 0%, #bae6fd 100%);
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+    .terapis-thumb:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 26px -8px rgba(2, 132, 199, 0.25);
+    }
+    .terapis-thumb-overlay {
+      position: absolute;
+      inset-x: 0;
+      bottom: 0;
+      padding: 2.5rem 0.85rem 0.85rem 0.85rem;
+      background: linear-gradient(to top, rgba(8, 27, 46, 0.95) 0%, rgba(8, 27, 46, 0.72) 55%, rgba(8, 27, 46, 0) 100%);
     }
 
     @media print {
@@ -108,17 +131,14 @@
 
   <div id="printArea" class="hidden"></div>
 
-  <!-- NAVBAR PUTIH & BIRU ADEM -->
-  <header id="navbar" class="hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sky-100 px-4 py-3 shadow-sm">
+  <!-- INPUT FILE TERSEMBUNYI UNTUK FOTO THUMBNAIL TERAPIS -->
+  <input id="terapisPhotoPicker" type="file" accept="image/*" class="hidden" onchange="handleTerapisPhotoSelected(event)" />
+
+  <!-- NAVBAR PUTIH & BIRU ADEM (LOGO BEBAS TANPA KOTAK) -->
+  <header id="navbar" class="hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sky-100 px-4 py-2.5 shadow-sm">
     <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-2">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl logo-frame overflow-hidden flex items-center justify-center shrink-0">
-          <img src="Logo.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Logo" class="w-full h-full object-cover" />
-          <div style="display:none" class="w-full h-full flex-col items-center justify-center text-[#d4af37] leading-none">
-            <span class="font-serif-brand font-bold text-sm tracking-tighter">HA</span>
-            <span class="text-[7px] tracking-widest mt-0.5">SPA</span>
-          </div>
-        </div>
+        <img src="Logo.png" onerror="this.style.display='none'" alt="Logo" class="h-11 w-auto max-w-[54px] logo-free shrink-0" />
         <div>
           <div class="flex items-center gap-2">
             <h1 class="font-serif-brand font-bold text-slate-900 text-base tracking-wide leading-tight">HAPPY HOUSE SPA</h1>
@@ -142,17 +162,14 @@
     </div>
   </header>
 
-  <!-- 1. HALAMAN LOGIN (BERSIH TANPA TULISAN PASSWORD & PETUNJUK AKUN) -->
-  <section id="loginView" class="max-w-md mx-auto px-4 pt-12 sm:pt-16">
+  <!-- 1. HALAMAN LOGIN (LOGO BEBAS TANPA KOTAK, BERSIH TANPA TULISAN PASSWORD) -->
+  <section id="loginView" class="max-w-md mx-auto px-4 pt-10 sm:pt-14">
     <div class="card p-7 sm:p-9 text-center relative overflow-hidden">
       <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0d2b45] via-[#0284c7] to-[#38bdf8]"></div>
 
-      <div class="w-28 h-28 mx-auto rounded-3xl logo-frame overflow-hidden mb-5 flex items-center justify-center">
-        <img src="Logo.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Logo Happy House Spa" class="w-full h-full object-cover" />
-        <div style="display:none" class="w-full h-full flex-col items-center justify-center text-[#d4af37]">
-          <span class="font-serif-brand font-bold text-4xl tracking-tight">HA</span>
-          <span class="text-xs tracking-[0.35em] mt-1 font-semibold">SPA</span>
-        </div>
+      <!-- LOGO BEBAS TANPA DIKURUNG KOTAK -->
+      <div class="mb-4 flex justify-center">
+        <img src="Logo.png" onerror="this.style.display='none'" alt="Logo Happy House Spa" class="h-32 w-auto max-w-[200px] logo-free" />
       </div>
 
       <span class="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-sky-700 bg-sky-50 border border-sky-200 px-3 py-1 rounded-full mb-2">
@@ -201,12 +218,16 @@
             <h2 id="homeWelcomeTitle" class="font-serif-brand text-2xl font-bold text-white mt-0.5">Happy House Spa</h2>
             <p id="homeDateText" class="text-xs text-sky-100/90 mt-1">Operasional Harian</p>
           </div>
-          <div class="flex items-center gap-3">
-            <div class="bg-white/15 backdrop-blur-md border border-white/20 px-4 py-2.5 rounded-2xl text-center min-w-[96px]">
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <div class="bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-2.5 rounded-2xl text-center min-w-[82px]">
+              <span class="text-[10px] uppercase tracking-wider text-sky-100 block">Terapis</span>
+              <span id="homeStatTerapis" class="text-xl font-extrabold text-sky-200">0</span>
+            </div>
+            <div class="bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-2.5 rounded-2xl text-center min-w-[82px]">
               <span class="text-[10px] uppercase tracking-wider text-sky-100 block">Antrean</span>
               <span id="homeStatAntrean" class="text-xl font-extrabold text-white">0</span>
             </div>
-            <div class="bg-white/15 backdrop-blur-md border border-white/20 px-4 py-2.5 rounded-2xl text-center min-w-[96px]">
+            <div class="bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-2.5 rounded-2xl text-center min-w-[82px]">
               <span class="text-[10px] uppercase tracking-wider text-sky-100 block">Selesai</span>
               <span id="homeStatSelesai" class="text-xl font-extrabold text-amber-200">0</span>
             </div>
@@ -221,6 +242,46 @@
 
       <div id="menuGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
     </div>
+
+    <!-- PANEL BARU: TERAPIS HARI INI (PILIH TERAPIS BERTUGAS & THUMBNAIL FOTO + NAMA OVERLAY DI BAWAH) -->
+    <section id="panelTerapis" class="hidden space-y-5">
+      <div class="card p-5 flex flex-wrap justify-between items-center gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Roster & Galeri Terapis</span>
+          <h3 class="font-serif-brand font-bold text-slate-900 text-xl">Terapis Hadir Hari Ini</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Klik kartu thumbnail untuk memilih terapis bertugas hari ini</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="badgeTerapisHadirCount" class="text-xs bg-sky-100 text-sky-900 border border-sky-200 px-3 py-1.5 rounded-xl font-extrabold">
+            0 Terapis Hadir
+          </span>
+          <button onclick="showHome()" class="text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-800 px-3.5 py-2 rounded-xl border border-sky-200 transition">
+            ← Menu Utama
+          </button>
+        </div>
+      </div>
+
+      <!-- KONTROL PILIH CEPAT TERAPIS HARI INI -->
+      <div class="card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <span class="text-xs font-bold text-slate-700">Daftar Nama Terapis Terdaftar (Klik untuk Aktifkan / Nonaktifkan Hari Ini):</span>
+          <div class="flex items-center gap-2">
+            <button onclick="setAllTerapisToday(true)" class="px-3 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-lg text-xs font-bold transition">
+              Pilih Semua
+            </button>
+            <button onclick="setAllTerapisToday(false)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-lg text-xs font-semibold transition">
+              Reset Pilihan
+            </button>
+          </div>
+        </div>
+
+        <!-- BARIS CHIP NAMA TERAPIS -->
+        <div id="terapisQuickChips" class="flex flex-wrap gap-2"></div>
+
+        <!-- GRID THUMBNAIL TERAPIS (FOTO PENUH + NAMA MENIMPA BAGIAN BAWAH FOTO DI DALAM THUMBNAIL) -->
+        <div id="terapisThumbnailGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 pt-2"></div>
+      </div>
+    </section>
 
     <!-- PANEL A: INPUT TAMU BARU -->
     <section id="panelGuest" class="hidden card p-6 space-y-5 max-w-2xl mx-auto">
@@ -251,7 +312,10 @@
       </div>
 
       <div>
-        <label class="text-xs font-semibold text-slate-600 block mb-1.5">Pilih Terapis (Nama Alias)</label>
+        <div class="flex justify-between items-center mb-1.5">
+          <label class="text-xs font-semibold text-slate-600">Pilih Terapis (Nama Alias)</label>
+          <span id="infoTerapisDutyNote" class="text-[11px] font-semibold text-sky-700"></span>
+        </div>
         <select id="inTerapis" class="w-full px-4 py-3 input-modern rounded-xl text-sm font-medium"></select>
         <p id="msgTerapisKosong" class="hidden text-xs text-amber-800 font-medium mt-1.5 bg-amber-50 px-3 py-2 rounded-lg border border-amber-300">
           Belum ada terapis aktif. Tambahkan data terapis terlebih dahulu di menu Dashboard.
@@ -627,10 +691,12 @@
 
   <script>
     const STORAGE_KEYS = {
-      DATA: "hhs_cached_appdata_v2",
-      QUEUE: "hhs_offline_queue_v2",
-      USERS: "hhs_cached_users_v2",
-      THERMAL: "hhs_auto_thermal"
+      DATA: "hhs_cached_appdata_v3",
+      QUEUE: "hhs_offline_queue_v3",
+      USERS: "hhs_cached_users_v3",
+      THERMAL: "hhs_auto_thermal",
+      TERAPIS_PHOTOS: "hhs_terapis_photos_v1",
+      TERAPIS_DUTY: "hhs_terapis_duty_v1"
     };
 
     const DEFAULT_USERS_FALLBACK = [
@@ -647,6 +713,7 @@
     let isNewExpenseItem = false;
     let isSyncingNow = false;
     let currentExpenseMatches = [];
+    let pendingPhotoTerapisAlias = null;
     let chart1 = null, chart2 = null;
 
     const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
@@ -715,6 +782,49 @@
 
     function loadCachedAppData() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.DATA) || "null"); } catch { return null; }
+    }
+
+    /* PENYIMPANAN FOTO & JADWAL HADIR TERAPIS HARI INI */
+    function getTerapisPhotosMap() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.TERAPIS_PHOTOS) || "{}"); } catch { return {}; }
+    }
+
+    function saveTerapisPhoto(alias, dataUrl) {
+      const map = getTerapisPhotosMap();
+      map[alias] = dataUrl;
+      try { localStorage.setItem(STORAGE_KEYS.TERAPIS_PHOTOS, JSON.stringify(map)); } catch (e) {
+        alert("Memori perangkat penuh untuk menyimpan foto terlalu besar.");
+      }
+    }
+
+    function getTodayDutyAliases() {
+      const today = getLocalDateStr();
+      try {
+        const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.TERAPIS_DUTY) || "null");
+        if (stored && stored.date === today && Array.isArray(stored.aliases)) {
+          return stored.aliases;
+        }
+      } catch (e) {}
+      return null; // null artinya belum dipilih khusus hari ini
+    }
+
+    function saveTodayDutyAliases(aliases) {
+      localStorage.setItem(STORAGE_KEYS.TERAPIS_DUTY, JSON.stringify({
+        date: getLocalDateStr(),
+        aliases
+      }));
+      updateDutyStats();
+    }
+
+    function updateDutyStats() {
+      if (!appData) return;
+      const allTerapis = appData.terapis || [];
+      const duty = getTodayDutyAliases();
+      const activeCount = duty === null ? allTerapis.length : allTerapis.filter(t => duty.includes(t.Nama_Alias)).length;
+      const elHome = document.getElementById("homeStatTerapis");
+      const elBadge = document.getElementById("badgeTerapisHadirCount");
+      if (elHome) elHome.innerText = activeCount;
+      if (elBadge) elBadge.innerText = `${activeCount} Terapis Hadir`;
     }
 
     function updateNetworkAndQueueUI() {
@@ -879,6 +989,16 @@
       const managerLabel = currentUser?.nama || "Pengelola";
       let cards = [];
 
+      if (caps.isCashier) {
+        cards.push({
+          id: "panelTerapis",
+          title: "Terapis Hari Ini",
+          desc: "Pilih terapis bertugas & galeri foto",
+          badge: "Terapis",
+          badgeClass: "bg-cyan-50 text-cyan-800 border-cyan-200",
+          svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><rect x="4" y="4" width="56" height="56" rx="18" fill="#0369a1"/><circle cx="25" cy="24" r="5.5" stroke="#ffffff" stroke-width="2.4"/><path d="M15 43c2-6.5 6-9.5 10-9.5s8 3 10 9.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/><circle cx="42" cy="22" r="4.5" stroke="#bae6fd" stroke-width="2.2"/><path d="M37 41c1.5-5 4.5-7 7.5-7 2 0 4 .8 5.5 2.5" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round"/></svg>`
+        });
+      }
       if (caps.isReception) {
         cards.push({
           id: "panelGuest",
@@ -932,21 +1052,26 @@
       `).join("");
 
       if (!caps.isCashier && caps.isReception) openPanel("panelGuest");
-      else if (!caps.isManager && caps.isCashier) openPanel("panelKasir");
       else showHome();
     }
 
     function showHome() {
-      ["panelGuest", "panelKasir", "panelPengeluaran", "panelAdmin"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      ["panelTerapis", "panelGuest", "panelKasir", "panelPengeluaran", "panelAdmin"].forEach(id => document.getElementById(id).classList.add("hidden"));
       document.getElementById("homeSection").classList.remove("hidden");
     }
 
     function openPanel(panelId) {
       document.getElementById("homeSection").classList.add("hidden");
-      ["panelGuest", "panelKasir", "panelPengeluaran", "panelAdmin"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== panelId));
+      ["panelTerapis", "panelGuest", "panelKasir", "panelPengeluaran", "panelAdmin"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== panelId));
+      if (panelId === "panelTerapis" && appData) {
+        renderTerapisRosterPanel();
+      }
       if (panelId === "panelKasir" && appData) {
         renderPosAntrean();
         renderPosMenuCatalog();
+      }
+      if (panelId === "panelGuest" && appData) {
+        populateTerapisSelectInGuest();
       }
     }
 
@@ -1002,6 +1127,7 @@
       document.getElementById("homeDateText").innerText = `Operasional Tanggal ${todayStr}`;
       document.getElementById("homeStatAntrean").innerText = appData.antreanProses.length;
       document.getElementById("homeStatSelesai").innerText = trxHariIni.filter(t => t.Status_Bayar === "Lunas").length;
+      updateDutyStats();
 
       renderAllAppViews();
     }
@@ -1020,15 +1146,8 @@
       const treatments = (appData.layanan || []).filter(l => l.Kategori === "Treatment");
       document.getElementById("inTreatment").innerHTML = treatments.map(t => `<option value="${escHtml(t.ID_Layanan)}">${escHtml(t.Nama_Layanan)} (${rupiah(t.Harga_Jual)})</option>`).join("");
 
-      const selectTerapis = document.getElementById("inTerapis");
-      const msgKosong = document.getElementById("msgTerapisKosong");
-      if (!appData.terapis || appData.terapis.length === 0) {
-        selectTerapis.innerHTML = `<option value="">-- Belum ada terapis terdaftar --</option>`;
-        msgKosong.classList.remove("hidden");
-      } else {
-        selectTerapis.innerHTML = appData.terapis.map(t => `<option value="${escHtml(t.Nama_Alias)}">${escHtml(t.Nama_Alias)}</option>`).join("");
-        msgKosong.classList.add("hidden");
-      }
+      populateTerapisSelectInGuest();
+      renderTerapisRosterPanel();
 
       if (appData.antreanProses.length > 0) {
         const stillExists = selectedTrx && appData.antreanProses.find(t => t.ID_Transaksi === selectedTrx.ID_Transaksi);
@@ -1044,6 +1163,160 @@
       renderPosCart();
       renderKasirHistory();
       if (currentUser && getRoleCapabilities(currentUser).isManager) renderAdminDashboard();
+    }
+
+    /* ============================================================================
+       MENU TERAPIS HARI INI: THUMBNAIL FOTO + NAMA OVERLAY DI BAWAH FOTO (DALAM KOTAK)
+       ============================================================================ */
+    function populateTerapisSelectInGuest() {
+      const selectTerapis = document.getElementById("inTerapis");
+      const msgKosong = document.getElementById("msgTerapisKosong");
+      const dutyNote = document.getElementById("infoTerapisDutyNote");
+      const allTerapis = appData.terapis || [];
+
+      if (allTerapis.length === 0) {
+        selectTerapis.innerHTML = `<option value="">-- Belum ada terapis terdaftar --</option>`;
+        msgKosong.classList.remove("hidden");
+        dutyNote.innerText = "";
+        return;
+      }
+
+      msgKosong.classList.add("hidden");
+      const duty = getTodayDutyAliases();
+      const filtered = (duty !== null && duty.length > 0)
+        ? allTerapis.filter(t => duty.includes(t.Nama_Alias))
+        : allTerapis;
+
+      if (duty !== null && duty.length > 0) {
+        dutyNote.innerText = `${filtered.length} terapis hadir hari ini`;
+      } else {
+        dutyNote.innerText = `Semua terapis (${allTerapis.length})`;
+      }
+
+      selectTerapis.innerHTML = filtered.map(t => `<option value="${escHtml(t.Nama_Alias)}">${escHtml(t.Nama_Alias)}</option>`).join("");
+    }
+
+    function toggleTerapisDuty(alias) {
+      const allAliases = (appData.terapis || []).map(t => t.Nama_Alias);
+      let currentDuty = getTodayDutyAliases();
+      if (currentDuty === null) {
+        // Awalnya belum difilter, saat pertama kali diklik mulai daftar pilihan hari ini
+        currentDuty = [alias];
+      } else if (currentDuty.includes(alias)) {
+        currentDuty = currentDuty.filter(a => a !== alias);
+      } else {
+        currentDuty.push(alias);
+      }
+      saveTodayDutyAliases(currentDuty);
+      renderTerapisRosterPanel();
+      populateTerapisSelectInGuest();
+    }
+
+    function setAllTerapisToday(selectAll) {
+      if (selectAll) {
+        const allAliases = (appData.terapis || []).map(t => t.Nama_Alias);
+        saveTodayDutyAliases(allAliases);
+      } else {
+        saveTodayDutyAliases([]);
+      }
+      renderTerapisRosterPanel();
+      populateTerapisSelectInGuest();
+    }
+
+    function triggerTerapisPhotoUpload(event, alias) {
+      event.stopPropagation();
+      pendingPhotoTerapisAlias = alias;
+      const picker = document.getElementById("terapisPhotoPicker");
+      picker.value = "";
+      picker.click();
+    }
+
+    async function handleTerapisPhotoSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !pendingPhotoTerapisAlias) return;
+      const compressedDataUrl = await compressImage(file, 480, 0.8);
+      saveTerapisPhoto(pendingPhotoTerapisAlias, compressedDataUrl);
+
+      // Otomatis tandai terapis ini hadir hari ini saat fotonya dipilih/diklik
+      let currentDuty = getTodayDutyAliases();
+      if (currentDuty === null) currentDuty = [pendingPhotoTerapisAlias];
+      else if (!currentDuty.includes(pendingPhotoTerapisAlias)) currentDuty.push(pendingPhotoTerapisAlias);
+      saveTodayDutyAliases(currentDuty);
+
+      pendingPhotoTerapisAlias = null;
+      renderTerapisRosterPanel();
+      populateTerapisSelectInGuest();
+      if (currentUser && getRoleCapabilities(currentUser).isManager) renderAdminDashboard();
+    }
+
+    function renderTerapisRosterPanel() {
+      if (!appData) return;
+      const allTerapis = appData.terapis || [];
+      const chipsWrap = document.getElementById("terapisQuickChips");
+      const gridWrap = document.getElementById("terapisThumbnailGrid");
+      const photosMap = getTerapisPhotosMap();
+      const duty = getTodayDutyAliases();
+
+      updateDutyStats();
+
+      if (allTerapis.length === 0) {
+        chipsWrap.innerHTML = `<p class="text-xs text-slate-400">Belum ada data terapis terdaftar.</p>`;
+        gridWrap.innerHTML = "";
+        return;
+      }
+
+      // Render tombol pilihan cepat nama-nama terapis
+      chipsWrap.innerHTML = allTerapis.map(t => {
+        const isActive = duty === null ? true : duty.includes(t.Nama_Alias);
+        const btnClass = isActive
+          ? "bg-sky-700 text-white border-sky-700 shadow-sm"
+          : "bg-slate-50 text-slate-600 border-slate-200 hover:border-sky-300";
+        return `
+          <button onclick="toggleTerapisDuty('${escHtml(t.Nama_Alias)}')" class="px-3.5 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition ${btnClass}">
+            <span>${isActive ? "✓" : "+"}</span>
+            <span>${escHtml(t.Nama_Alias)}</span>
+          </button>`;
+      }).join("");
+
+      // Render Grid Thumbnail Foto dengan Nama menimpa bagian bawah foto (di dalam kotak thumbnail)
+      gridWrap.innerHTML = allTerapis.map(t => {
+        const isActive = duty === null ? true : duty.includes(t.Nama_Alias);
+        const photoSrc = photosMap[t.Nama_Alias] || t.Foto_URL || t.Link_Foto || "";
+        const ringClass = isActive
+          ? "ring-4 ring-sky-400 border-2 border-sky-600 shadow-lg shadow-sky-900/15"
+          : "border border-slate-200 opacity-65 grayscale-[30%]";
+
+        const visualContent = photoSrc
+          ? `<img src="${escHtml(photoSrc)}" alt="${escHtml(t.Nama_Alias)}" class="w-full h-full object-cover" />`
+          : `<div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-sky-100 via-sky-200 to-blue-300 text-sky-900 pb-8">
+               <svg viewBox="0 0 64 64" class="w-16 h-16 opacity-80" fill="none">
+                 <circle cx="32" cy="22" r="10" fill="#0369a1"/>
+                 <path d="M14 52c3-11 10-16 18-16s15 5 18 16" fill="#0369a1"/>
+               </svg>
+               <span class="text-[10px] font-bold text-sky-900/75 mt-1">Ketuk 📷 untuk foto</span>
+             </div>`;
+
+        return `
+          <div onclick="toggleTerapisDuty('${escHtml(t.Nama_Alias)}')" class="terapis-thumb ${ringClass}">
+            ${visualContent}
+
+            <!-- TOMBOL KAMERA UNTUK UNGGAH / GANTI FOTO -->
+            <button type="button" onclick="triggerTerapisPhotoUpload(event, '${escHtml(t.Nama_Alias)}')" title="Pasang / Ganti Foto" class="absolute top-2.5 left-2.5 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-md flex items-center justify-center text-xs transition">
+              📷
+            </button>
+
+            <!-- BADGE STATUS HADIR -->
+            <span class="absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold shadow ${isActive ? 'bg-sky-600 text-white' : 'bg-white/90 text-slate-600'}">
+              ${isActive ? '✓ Hadir' : 'Libur'}
+            </span>
+
+            <!-- NAMA TERAPIS MENIMPA BAGIAN BAWAH FOTO (MASIH DI DALAM KOTAK THUMBNAIL) -->
+            <div class="terapis-thumb-overlay">
+              <div class="text-white font-extrabold text-base leading-tight tracking-wide truncate">${escHtml(t.Nama_Alias)}</div>
+              <div class="text-sky-200 text-[10px] font-medium truncate mt-0.5">${escHtml(t.Nama_Lengkap || 'Terapis Spa')}</div>
+            </div>
+          </div>`;
+      }).join("");
     }
 
     /* INPUT TAMU */
@@ -1454,7 +1727,7 @@
           <div style="border:1.5px solid #cbd5e1;padding:24px;border-radius:12px;">
             <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0d2b45;padding-bottom:14px;margin-bottom:18px;">
               <div style="display:flex;align-items:center;gap:12px;">
-                <img src="Logo.png" onerror="this.style.display='none'" style="width:48px;height:48px;border-radius:10px;object-fit:cover;border:1px solid #d4af37;" />
+                <img src="Logo.png" onerror="this.style.display='none'" style="height:48px;width:auto;object-fit:contain;" />
                 <div>
                   <h2 style="margin:0;font-size:18px;font-weight:bold;color:#0d2b45;">HAPPY HOUSE SPA BITUNG</h2>
                   <p style="margin:2px 0 0 0;font-size:11px;color:#475569;">Bukti Pembayaran Layanan & Perawatan</p>
@@ -1541,18 +1814,18 @@
       document.getElementById("wrapAlasanBukti").classList.toggle("hidden", !tanpaBukti);
     }
 
-    function compressImage(file) {
+    function compressImage(file, maxW = 800, quality = 0.7) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement("canvas");
-            const scale = Math.min(1, 800 / img.width);
+            const scale = Math.min(1, maxW / img.width);
             canvas.width = img.width * scale;
             canvas.height = img.height * scale;
             canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", 0.7));
+            resolve(canvas.toDataURL("image/jpeg", quality));
           };
           img.src = e.target.result;
         };
@@ -1702,17 +1975,26 @@
       }
 
       const bioWrap = document.getElementById("listBiodataTerapisAdmin");
+      const photosMap = getTerapisPhotosMap();
       bioWrap.innerHTML = (!appData.terapis || !appData.terapis.length)
         ? `<p class="text-xs text-slate-400">Belum ada terapis yang didaftarkan.</p>`
-        : appData.terapis.map(t => `
-          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-            <div>
-              <span class="px-2.5 py-0.5 bg-sky-100 text-sky-900 border border-sky-200 rounded-md font-bold mr-1.5">Alias: ${escHtml(t.Nama_Alias)}</span>
-              <span class="font-bold text-slate-900">${escHtml(t.Nama_Lengkap)}</span>
-              <div class="text-slate-500 text-[11px] mt-1">TTL: ${escHtml(t.Tempat_Tgl_Lahir || "-")} • ID: ${escHtml(t.ID_Terapis)}</div>
-            </div>
-            <span class="text-[11px] text-sky-800 bg-sky-50 px-2.5 py-1 rounded-full border border-sky-200 font-bold">${escHtml(t.Status)}</span>
-          </div>`).join("");
+        : appData.terapis.map(t => {
+          const hasPhoto = Boolean(photosMap[t.Nama_Alias] || t.Foto_URL || t.Link_Foto);
+          return `
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div>
+                <span class="px-2.5 py-0.5 bg-sky-100 text-sky-900 border border-sky-200 rounded-md font-bold mr-1.5">Alias: ${escHtml(t.Nama_Alias)}</span>
+                <span class="font-bold text-slate-900">${escHtml(t.Nama_Lengkap)}</span>
+                <div class="text-slate-500 text-[11px] mt-1">TTL: ${escHtml(t.Tempat_Tgl_Lahir || "-")} • ID: ${escHtml(t.ID_Terapis)}</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="triggerTerapisPhotoUpload(event, '${escHtml(t.Nama_Alias)}')" class="px-3 py-1.5 bg-white hover:bg-sky-50 text-sky-800 border border-sky-200 rounded-xl font-bold transition">
+                  📷 ${hasPhoto ? "Ganti Foto" : "Pasang Foto"}
+                </button>
+                <span class="text-[11px] text-sky-800 bg-sky-50 px-2.5 py-1.5 rounded-xl border border-sky-200 font-bold">${escHtml(t.Status)}</span>
+              </div>
+            </div>`;
+        }).join("");
 
       const auditBox = document.getElementById("listAuditPengeluaran");
       auditBox.innerHTML = !pengeluaranFiltered.length
