@@ -92,16 +92,23 @@
     <!-- MENU NAVIGASI SUBMENU -->
     <div id="menuGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
 
-    <!-- PANEL A: INPUT TAMU BARU (GUEST / KASIR / ADMIN) -->
+    <!-- PANEL A: INPUT TAMU BARU (NOMOR TERKUNCI + ALIAS OPSIONAL) -->
     <section id="panelGuest" class="hidden card p-5 space-y-4">
       <div class="flex justify-between items-center border-b border-slate-800 pb-3">
         <h3 class="font-bold text-amber-400">Input Tamu Masuk</h3>
         <button onclick="showHome()" class="text-xs bg-slate-800 px-3 py-1.5 rounded-lg">← Menu Utama</button>
       </div>
 
-      <div>
-        <label class="text-xs text-slate-400 block mb-1">Nama / Nomor Tamu (Otomatis)</label>
-        <input id="inNamaTamu" type="text" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm font-semibold text-amber-300" />
+      <!-- DUA KOLOM BERSEBELAHAN: NOMOR URUT TERKUNCI & ALIAS OPSIONAL -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">Nomor Urut Tamu (Otomatis Terkunci)</label>
+          <input id="inNomorTamu" type="text" readonly class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm font-bold text-amber-400 cursor-not-allowed select-none" />
+        </div>
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">Nama Alias / Panggilan (Opsional)</label>
+          <input id="inAliasTamu" type="text" placeholder="Kosongkan jika tidak perlu..." class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
       </div>
 
       <div>
@@ -338,7 +345,6 @@
       <div class="card p-4 space-y-4">
         <h4 class="text-sm font-bold text-amber-400">Kelola Data Terapis & Layanan</h4>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- FORM TAMBAH TERAPIS BARU -->
           <div class="space-y-2.5 bg-slate-900 p-3.5 rounded-xl border border-sky-500/30">
             <p class="text-xs font-bold text-sky-400">+ Daftarkan Terapis Baru (Rahasia Admin)</p>
             <div>
@@ -356,7 +362,6 @@
             <button onclick="tambahMaster('terapis')" class="w-full py-2.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-lg text-xs">Simpan Biodata Terapis</button>
           </div>
 
-          <!-- FORM TAMBAH LAYANAN / MAKANAN / MINUMAN -->
           <div class="space-y-2.5 bg-slate-900 p-3.5 rounded-xl border border-amber-500/30">
             <p class="text-xs font-bold text-amber-400">+ Tambah Treatment / Menu Baru</p>
             <input id="newSrvNama" type="text" placeholder="Nama (misal: Pijat Lulur / Kopi)" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs" />
@@ -374,7 +379,6 @@
           </div>
         </div>
 
-        <!-- DAFTAR BIODATA TERAPIS TERDAFTAR (KHUSUS ADMIN) -->
         <div class="pt-3 border-t border-slate-800 space-y-2">
           <p class="text-xs font-bold text-slate-300">Daftar Biodata Terapis Aktif (Hanya Terlihat oleh Admin)</p>
           <div id="listBiodataTerapisAdmin" class="space-y-2"></div>
@@ -494,8 +498,10 @@
       if (!monthInput.value) monthInput.value = appData.today.slice(0, 7);
       if (!kasirDateInput.value) kasirDateInput.value = appData.today;
 
-      // Isi Form Guest (Hanya menampilkan Nama_Alias terapis)
-      document.getElementById("inNamaTamu").value = appData.nextTamuLabel;
+      // Isi Nomor Urut Tamu Terkunci & Reset Kotak Alias
+      document.getElementById("inNomorTamu").value = appData.nextTamuLabel;
+      document.getElementById("inAliasTamu").value = "";
+
       const treatments = appData.layanan.filter(l => l.Kategori === "Treatment");
       document.getElementById("inTreatment").innerHTML = treatments.map(t => `<option value="${t.ID_Layanan}">${t.Nama_Layanan} (${rupiah(t.Harga_Jual)})</option>`).join("");
 
@@ -518,19 +524,30 @@
     }
 
     async function submitTamuBaru() {
-      const namaTamu = document.getElementById("inNamaTamu").value.trim();
+      const nomorTamu = document.getElementById("inNomorTamu").value.trim();
+      const aliasTamu = document.getElementById("inAliasTamu").value.trim();
       const idLayanan = document.getElementById("inTreatment").value;
       const namaTerapis = document.getElementById("inTerapis").value;
-      if (!namaTamu) return alert("Nama tamu wajib diisi!");
+
       if (!namaTerapis) return alert("Terapis belum tersedia! Admin harus menambahkan nama terapis terlebih dahulu.");
 
-      const res = await fetch(GAS_URL, {
-        method: "POST",
-        body: JSON.stringify({ action: "tambahTamu", namaTamu, idLayanan, namaTerapis })
-      });
-      const json = await res.json();
-      alert(json.message);
-      await loadData();
+      // Gabungkan nomor urut terkunci dengan alias opsional jika diisi
+      const namaTamuFinal = aliasTamu ? `${nomorTamu} (${aliasTamu})` : nomorTamu;
+
+      const btn = document.getElementById("btnMulaiLayanan");
+      btn.innerText = "Menyimpan..."; btn.disabled = true;
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "tambahTamu", namaTamu: namaTamuFinal, idLayanan, namaTerapis })
+        });
+        const json = await res.json();
+        alert(json.message);
+        await loadData();
+      } finally {
+        btn.innerText = "Mulai Layanan Pijat"; btn.disabled = false;
+      }
     }
 
     function renderAntreanKasir() {
@@ -964,7 +981,6 @@
         }
       });
 
-      // Render Daftar Biodata Terapis Khusus Admin
       const bioWrap = document.getElementById("listBiodataTerapisAdmin");
       if (!appData.terapis || appData.terapis.length === 0) {
         bioWrap.innerHTML = `<p class="text-xs text-slate-500">Belum ada terapis yang didaftarkan. Gunakan form di atas untuk menambahkan terapis pertama.</p>`;
