@@ -3,1657 +3,1498 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy House Spa Bitung — Kasir, Dashboard & Announcer</title>
+  <title>Happy House Spa Bitung</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #273549;
-      --border: #334155;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --primary: #d97706;
-      --primary-hover: #b45309;
-      --accent: #0ea5e9;
-      --success: #10b981;
-      --danger: #ef4444;
-      --radius: 12px;
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1f2937;
+      --border: #2d3748;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --gold: #f59e0b;
+      --gold-dark: #b45309;
+      --blue: #0284c7;
+      --green: #10b981;
+      --red: #ef4444;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 48px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    .hidden { display: none !important; }
 
-    header {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .header-top {
-      max-width: 1220px;
-      margin: 0 auto;
+    /* LOGIN SCREEN */
+    .login-wrap {
+      min-height: 100vh;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #1e293b 0%, #0b1120 70%);
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo {
-      width: 42px; height: 42px; border-radius: 10px;
-      background: linear-gradient(135deg, #f59e0b, #b45309);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 18px; color: #fff; letter-spacing: 1px;
-    }
-    .brand h1 { font-size: 17px; font-weight: 700; color: #fbbf24; }
-    .brand p { font-size: 12px; color: var(--text-muted); }
-
-    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-
-    .btn {
+    .login-box {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
       border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: 0.15s ease;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.45);
     }
-    .btn:hover { background: #334155; }
-    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn-success { background: var(--success); border-color: var(--success); color: #052e16; }
-    .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
-    .btn-muted { background: #450a0a; border-color: #dc2626; color: #fecaca; }
-    .btn-unmuted { background: #064e3b; border-color: #10b981; color: #a7f3d0; }
-
-    select, input, textarea {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      outline: none;
-    }
-    select:focus, input:focus, textarea:focus { border-color: var(--primary); }
-
-    .container { max-width: 1220px; margin: 18px auto; padding: 0 16px; }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
+    .login-brand {
+      text-align: center;
       margin-bottom: 20px;
     }
-    .menu-card {
-      background: var(--surface);
+    .login-brand img {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      background: #0f172a;
+      padding: 6px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      cursor: pointer;
-      transition: 0.2s;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
     }
-    .menu-card:hover, .menu-card.active {
-      border-color: var(--primary);
-      background: #232f45;
-      transform: translateY(-2px);
-    }
-    .menu-card .icon { font-size: 24px; }
-    .menu-card .title { font-size: 14px; font-weight: 700; }
-    .menu-card .desc { font-size: 12px; color: var(--text-muted); }
+    .login-brand h2 { font-size: 18px; color: var(--gold); }
+    .login-brand p { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
-    .submenu-bar {
+    /* TOPBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(17, 24, 39, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
+    }
+    .top-brand { display: flex; align-items: center; gap: 10px; }
+    .top-brand img { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; background: #0b1120; padding: 3px; }
+    .top-brand .name { font-size: 15px; font-weight: 700; color: var(--gold); }
+    .top-brand .role-tag { font-size: 11px; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    /* LAYOUT */
+    .app-main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 16px;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
-    .submenu-title { font-size: 18px; font-weight: 700; color: #fbbf24; }
+    .nav-title { font-size: 17px; font-weight: 700; color: var(--gold); }
 
-    .filter-box {
-      background: var(--surface);
+    /* MENU THUMBNAIL GRID */
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .thumb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .thumb-card {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 18px;
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .thumb-card:hover { border-color: var(--gold); background: var(--card-2); }
+    .thumb-icon { font-size: 28px; margin-bottom: 8px; }
+    .thumb-title { font-size: 14px; font-weight: 700; }
+    .thumb-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    /* FILTER BAR */
+    .filter-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
-    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pill {
-      padding: 7px 12px;
-      border-radius: 20px;
+    .period-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
-      color: var(--text-muted);
+      color: var(--muted);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
-    .pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-    .date-range-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-left: auto;
-    }
-    .date-range-group label { font-size: 12px; color: var(--text-muted); }
+    .period-btn.active { background: var(--gold); border-color: var(--gold); color: #111827; }
+    .date-inputs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
+    .date-inputs span { font-size: 12px; color: var(--muted); }
 
-    .kpi-grid {
+    /* KPI CARDS */
+    .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
     }
-    .kpi-card {
-      background: var(--surface);
+    .stat-box {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      position: relative;
-      overflow: hidden;
+      border-radius: 12px;
+      padding: 14px;
     }
-    .kpi-card::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 4px;
-      background: var(--primary);
-    }
-    .kpi-card.green::before { background: var(--success); }
-    .kpi-card.blue::before { background: var(--accent); }
-    .kpi-card.red::before { background: var(--danger); }
-    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
-    .kpi-value { font-size: 22px; font-weight: 800; margin: 6px 0 4px; color: #fff; }
-    .kpi-sub { font-size: 12px; color: var(--text-muted); }
+    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .stat-val { font-size: 20px; font-weight: 800; margin-top: 6px; }
+    .stat-note { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
+    /* PANELS & FORMS */
     .panel {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 18px;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
-    .panel h3 {
-      font-size: 15px;
-      margin-bottom: 12px;
-      color: #f8fafc;
+    .panel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-    }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { background: var(--surface-2); color: #cbd5e1; font-weight: 600; white-space: nowrap; }
-    tr:hover td { background: rgba(255,255,255,0.02); }
-    .text-right { text-align: right; }
-
-    .badge {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
+      margin-bottom: 12px;
+      font-size: 14px;
       font-weight: 700;
-      display: inline-block;
     }
-    .badge-active { background: rgba(16,185,129,0.18); color: #34d399; }
-    .badge-off { background: rgba(239,68,68,0.18); color: #f87171; }
-
-    .form-grid {
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .form-group { display: flex; flex-direction: column; gap: 5px; }
-    .form-group label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-
-    .airport-board {
-      background: linear-gradient(145deg, #0b1120, #172033);
-      border: 1px solid #38bdf8;
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-    .airport-status {
-      display: flex;
-      align-items: center;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(14, 165, 233, 0.35);
-      font-size: 13px;
-      color: #7dd3fc;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .pulse-dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: #38bdf8;
-      animation: pulse 1.2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.4; }
-    }
-    .template-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; color: var(--muted); }
 
-    .timer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13px;
+      outline: none;
     }
-    .timer-card {
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn-gold { background: var(--gold); border-color: var(--gold); color: #111827; }
+    .btn-blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn-green { background: var(--green); border-color: var(--green); color: #052e16; }
+    .btn-red { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn-mute-on { background: #064e3b; border-color: var(--green); color: #a7f3d0; }
+    .btn-mute-off { background: #450a0a; border-color: var(--red); color: #fecaca; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--card-2); color: #d1d5db; white-space: nowrap; }
+    .num { text-align: right; }
+
+    .timer-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .timer-item {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px;
+      padding: 11px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
-    .timer-clock { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; color: #38bdf8; }
-    .timer-clock.warning { color: #f59e0b; }
-    .timer-clock.done { color: #ef4444; }
+    .clock { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; color: #38bdf8; }
+    .clock.done { color: var(--red); }
 
-    .hidden { display: none !important; }
-
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
-      display: flex; align-items: center; justify-content: center;
-      z-index: 200; padding: 16px;
+    .airport-status {
+      background: rgba(2, 132, 199, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 12px;
     }
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      max-width: 480px; width: 100%;
-      padding: 20px;
-    }
-    .modal h3 { margin-bottom: 12px; color: #fbbf24; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="header-top">
-    <div class="brand">
-      <div class="brand-logo">HH</div>
-      <div>
-        <h1>HAPPY HOUSE SPA BITUNG</h1>
-        <p id="syncStatusText">Mode Offline-First • Siap Digunakan</p>
-      </div>
+<!-- HALAMAN LOGIN -->
+<div id="loginScreen" class="login-wrap">
+  <div class="login-box">
+    <div class="login-brand">
+      <img src="Logo.png" alt="Logo" onerror="this.style.display='none'" />
+      <h2>HAPPY HOUSE SPA BITUNG</h2>
+      <p>Silakan masuk sesuai hak akses petugas</p>
     </div>
 
-    <div class="header-controls">
-      <select id="roleSelect" onchange="changeRole(this.value)" title="Pilih Peran Pengguna">
-        <option value="pengelola">Peran: Pengelola (Admin)</option>
-        <option value="kasir">Peran: Kasir</option>
-        <option value="resepsionis">Peran: Resepsionis</option>
+    <div class="field" style="margin-bottom:10px;">
+      <label>Level Akses / Peran</label>
+      <select id="loginRole">
+        <option value="pengelola">Pengelola</option>
+        <option value="kasir">Kasir</option>
+        <option value="resepsionis">Resepsionis</option>
       </select>
-
-      <button id="btnMuteToggle" class="btn btn-unmuted" onclick="toggleMuteAlert()">
-        🔊 Suara Peringatan: AKTIF
-      </button>
-
-      <button class="btn" onclick="openConfigModal()">⚙️ Sync Sheets</button>
     </div>
+
+    <div class="field" style="margin-bottom:10px;">
+      <label>Nama Petugas</label>
+      <input type="text" id="loginUser" placeholder="Masukkan nama petugas" />
+    </div>
+
+    <div class="field" style="margin-bottom:16px;">
+      <label>PIN / Kode Akses</label>
+      <input type="password" id="loginPin" placeholder="Masukkan PIN" />
+    </div>
+
+    <button class="btn btn-gold" style="width:100%; justify-content:center; padding:10px;" onclick="handleLogin()">
+      Masuk Aplikasi
+    </button>
+    <p id="loginError" style="color:#f87171; font-size:12px; margin-top:8px; text-align:center;" class="hidden"></p>
   </div>
-</header>
-
-<div class="container">
-
-  <div id="homeMenuGrid" class="menu-grid">
-    <div class="menu-card active" data-view="dashboard" onclick="navigateTo('dashboard')">
-      <div class="icon">📊</div>
-      <div class="title">Dashboard Pengelola</div>
-      <div class="desc">Omzet, setoran house, pengeluaran & rekap periode</div>
-    </div>
-
-    <div class="menu-card" data-view="terapisIncome" onclick="navigateTo('terapisIncome')">
-      <div class="icon">💆‍♀️</div>
-      <div class="title">Pendapatan Terapis</div>
-      <div class="desc">Rekap semua & per nama terapis (harian s/d custom)</div>
-    </div>
-
-    <div class="menu-card" data-view="kasir" onclick="navigateTo('kasir')">
-      <div class="icon">🧾</div>
-      <div class="title">Kasir & Timer Sesi</div>
-      <div class="desc">Input transaksi POS, hitung kembalian & alarm sesi</div>
-    </div>
-
-    <div class="menu-card" data-view="announcer" onclick="navigateTo('announcer')">
-      <div class="icon">🎙️</div>
-      <div class="title">Announcer Bandara</div>
-      <div class="desc">Pengumuman suara berwibawa + chime pembuka/penutup</div>
-    </div>
-
-    <div class="menu-card" data-view="masterData" onclick="navigateTo('masterData')">
-      <div class="icon">🗂️</div>
-      <div class="title">Master Terapis & Biaya</div>
-      <div class="desc">Kelola data terapis aktif & catatan pengeluaran</div>
-    </div>
-  </div>
-
-  <!-- VIEW 1: DASHBOARD PENGELOLA -->
-  <section id="view-dashboard">
-    <div class="submenu-bar">
-      <div class="submenu-title">📊 Dashboard Pengelola</div>
-      <button class="btn" onclick="scrollToMenu()">🏠 Menu Utama</button>
-    </div>
-
-    <div class="filter-box">
-      <div class="filter-pills" id="dashFilterPills">
-        <button class="pill active" onclick="setPeriodFilter('dash', 'daily', this)">Harian (Hari Ini)</button>
-        <button class="pill" onclick="setPeriodFilter('dash', 'weekly', this)">Mingguan (7 Hari)</button>
-        <button class="pill" onclick="setPeriodFilter('dash', 'monthly', this)">Bulan Berjalan</button>
-        <button class="pill" onclick="setPeriodFilter('dash', 'all', this)">Keseluruhan (All-Time)</button>
-        <button class="pill" onclick="setPeriodFilter('dash', 'custom', this)">Pilih Tanggal</button>
-      </div>
-      <div class="date-range-group">
-        <label>Dari:</label>
-        <input type="date" id="dashStartDate" onchange="onCustomDateChange('dash')" />
-        <label>Sampai:</label>
-        <input type="date" id="dashEndDate" onchange="onCustomDateChange('dash')" />
-      </div>
-    </div>
-
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">Total Omzet Kotor</div>
-        <div class="kpi-value" id="kpiOmzet">Rp 0</div>
-        <div class="kpi-sub" id="kpiOmzetSub">0 Transaksi Layanan</div>
-      </div>
-
-      <div class="kpi-card blue">
-        <div class="kpi-label">Setoran via House</div>
-        <div class="kpi-value" id="kpiSetoranHouse">Rp 0</div>
-        <div class="kpi-sub">Total penerimaan bagian house</div>
-      </div>
-
-      <div class="kpi-card red">
-        <div class="kpi-label">Pengeluaran Operasional</div>
-        <div class="kpi-value" id="kpiPengeluaran">Rp 0</div>
-        <div class="kpi-sub" id="kpiPengeluaranSub">0 Catatan Biaya</div>
-      </div>
-
-      <div class="kpi-card green">
-        <div class="kpi-label">Pendapatan Bersih House</div>
-        <div class="kpi-value" id="kpiNetIncome">Rp 0</div>
-        <div class="kpi-sub">Setoran House dikurangi Pengeluaran</div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-label">Aktif Terapis</div>
-        <div class="kpi-value" id="kpiAktifTerapis">0 / 0 Terapis</div>
-        <div class="kpi-sub">Terapis siap bertugas saat ini</div>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h3>
-        <span>Riwayat Transaksi Periode Terpilih</span>
-        <span style="font-size:12px; color:var(--text-muted);" id="dashPeriodLabel">Periode: Hari Ini</span>
-      </h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Tanggal</th>
-              <th>No. Struk</th>
-              <th>Tamu</th>
-              <th>Terapis</th>
-              <th>Layanan & Tambahan</th>
-              <th class="text-right">Total Omzet</th>
-              <th class="text-right">Pendapatan Terapis</th>
-              <th class="text-right">Setoran via House</th>
-            </tr>
-          </thead>
-          <tbody id="dashTxTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- VIEW 2: PENDAPATAN TERAPIS (SEMUA & PER NAMA) -->
-  <section id="view-terapisIncome" class="hidden">
-    <div class="submenu-bar">
-      <div class="submenu-title">💆‍♀️ Rekap Pendapatan Terapis</div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn btn-success" onclick="exportTerapisCSV()">⬇️ Export CSV</button>
-        <button class="btn" onclick="navigateTo('dashboard')">⬅️ Kembali</button>
-      </div>
-    </div>
-
-    <div class="filter-box">
-      <div class="filter-pills" id="tpFilterPills">
-        <button class="pill active" onclick="setPeriodFilter('tp', 'daily', this)">Harian</button>
-        <button class="pill" onclick="setPeriodFilter('tp', 'weekly', this)">Mingguan</button>
-        <button class="pill" onclick="setPeriodFilter('tp', 'monthly', this)">Bulan Berjalan</button>
-        <button class="pill" onclick="setPeriodFilter('tp', 'all', this)">Keseluruhan</button>
-        <button class="pill" onclick="setPeriodFilter('tp', 'custom', this)">Rentang Tanggal</button>
-      </div>
-
-      <div class="date-range-group">
-        <label>Dari:</label>
-        <input type="date" id="tpStartDate" onchange="onCustomDateChange('tp')" />
-        <label>Sampai:</label>
-        <input type="date" id="tpEndDate" onchange="onCustomDateChange('tp')" />
-        <label>Nama Terapis:</label>
-        <select id="tpNameFilter" onchange="renderTerapisIncome()">
-          <option value="ALL">-- Semua Terapis --</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">Filter Terapis</div>
-        <div class="kpi-value" id="tpSelectedTitle" style="font-size:18px;">Semua Terapis</div>
-        <div class="kpi-sub" id="tpPeriodSubtitle">Periode: Hari Ini</div>
-      </div>
-      <div class="kpi-card blue">
-        <div class="kpi-label">Total Sesi Terlayani</div>
-        <div class="kpi-value" id="tpTotalSesi">0 Sesi</div>
-        <div class="kpi-sub">Jumlah tamu yang ditangani</div>
-      </div>
-      <div class="kpi-card green">
-        <div class="kpi-label">Total Pendapatan Terapis</div>
-        <div class="kpi-value" id="tpTotalHak">Rp 0</div>
-        <div class="kpi-sub">Akumulasi pemasukan terapis</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Setoran via House</div>
-        <div class="kpi-value" id="tpTotalHouse">Rp 0</div>
-        <div class="kpi-sub">Kontribusi setoran ke house</div>
-      </div>
-    </div>
-
-    <div class="panel" id="tpSummaryPanel">
-      <h3>Rekapitulasi Per Nama Terapis</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>Nama Terapis (Alias)</th>
-              <th>Nama Lengkap</th>
-              <th>Status</th>
-              <th class="text-right">Jumlah Sesi</th>
-              <th class="text-right">Total Omzet</th>
-              <th class="text-right">Pendapatan Terapis</th>
-              <th class="text-right">Setoran via House</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="tpSummaryBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h3>
-        <span id="tpDetailHeading">Rincian Transaksi Pemasukan Terapis</span>
-        <button id="btnResetTerapisFilter" class="btn hidden" onclick="resetTerapisNameFilter()">Tampilkan Semua Terapis</button>
-      </h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Tanggal & Jam</th>
-              <th>No. Struk</th>
-              <th>Nama Terapis</th>
-              <th>Nama Tamu</th>
-              <th>Paket Layanan</th>
-              <th class="text-right">Tarif</th>
-              <th class="text-right">Pendapatan Terapis</th>
-              <th class="text-right">Setoran via House</th>
-            </tr>
-          </thead>
-          <tbody id="tpDetailBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- VIEW 3: KASIR POS & TIMER SESI -->
-  <section id="view-kasir" class="hidden">
-    <div class="submenu-bar">
-      <div class="submenu-title">🧾 Kasir POS & Timer Sesi Terapi</div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn" onclick="testTimerAlertSound()">🔔 Tes Suara Peringatan</button>
-        <button class="btn" onclick="navigateTo('dashboard')">⬅️ Kembali</button>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h3>
-        <span>⏱️ Monitor Sesi Terapi Berjalan</span>
-        <span style="font-size:12px; color:var(--text-muted);" id="muteHintText">Suara peringatan aktif saat sesi selesai</span>
-      </h3>
-      <div class="timer-grid" id="activeTimersGrid"></div>
-    </div>
-
-    <div class="panel">
-      <h3>➕ Input Transaksi Baru</h3>
-      <div class="form-grid">
-        <div class="form-group">
-          <label>Nama Tamu / Nomor Room</label>
-          <input type="text" id="txGuest" placeholder="Contoh: Bpk. Andre / Room 2" />
-        </div>
-        <div class="form-group">
-          <label>Pilih Terapis Aktif</label>
-          <select id="txTerapis"></select>
-        </div>
-        <div class="form-group">
-          <label>Paket Layanan Spa</label>
-          <select id="txService" onchange="calculatePosTotal()"></select>
-        </div>
-        <div class="form-group">
-          <label>Tambahan Makanan / Minuman (Rp)</label>
-          <input type="number" id="txFnb" value="0" min="0" step="5000" oninput="calculatePosTotal()" />
-        </div>
-        <div class="form-group">
-          <label>Total Tagihan (Rp)</label>
-          <input type="text" id="txTotalDisplay" readonly style="font-weight:700; color:#fbbf24;" />
-        </div>
-        <div class="form-group">
-          <label>Uang Dibayar Tamu (Rp)</label>
-          <input type="number" id="txPaid" value="0" min="0" step="5000" oninput="calculateChange()" />
-        </div>
-        <div class="form-group">
-          <label>Kembalian (Rp)</label>
-          <input type="text" id="txChangeDisplay" readonly style="font-weight:700; color:#34d399;" />
-        </div>
-        <div class="form-group">
-          <label>Metode Pembayaran</label>
-          <select id="txMethod">
-            <option value="Tunai">Tunai</option>
-            <option value="QRIS">QRIS</option>
-            <option value="Transfer">Transfer Bank</option>
-          </select>
-        </div>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-primary" onclick="submitTransaction()">💾 Simpan Transaksi & Mulai Timer</button>
-        <button class="btn btn-accent" onclick="announceNewSessionFromKasir()">🎙️ Umumkan via Announcer Bandara</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- VIEW 4: ANNOUNCER BANDARA BERWIBAWA -->
-  <section id="view-announcer" class="hidden">
-    <div class="submenu-bar">
-      <div class="submenu-title">🎙️ Airport-Style Public Announcer</div>
-      <button class="btn" onclick="navigateTo('dashboard')">⬅️ Kembali</button>
-    </div>
-
-    <div class="airport-board">
-      <div class="airport-status">
-        <div class="pulse-dot"></div>
-        <span id="announcerStatusText">Siap menyiarkan pengumuman dengan Nada Pembuka & Nada Penutup Bandara.</span>
-      </div>
-
-      <div style="margin-bottom:10px; font-size:12px; color:#94a3b8; font-weight:600;">TEMPLATE PENGUMUMAN CEPAT:</div>
-      <div class="template-chips">
-        <button class="btn" onclick="applyAnnouncerTemplate('call_terapis')">📢 Panggil Terapis ke Resepsionis</button>
-        <button class="btn" onclick="applyAnnouncerTemplate('room_ready')">🛏️ Persiapan Ruang Terapi</button>
-        <button class="btn" onclick="applyAnnouncerTemplate('session_end')">⏳ Pengingat Sesi Selesai</button>
-        <button class="btn" onclick="applyAnnouncerTemplate('vip_welcome')">✨ Sambutan Tamu VIP</button>
-        <button class="btn" onclick="applyAnnouncerTemplate('closing')">🌙 Pengumuman Penutupan Spa</button>
-      </div>
-
-      <div class="form-grid" style="margin-top:10px;">
-        <div class="form-group">
-          <label>Sisipkan Nama Terapis (Opsional untuk Template):</label>
-          <select id="announcerTerapisSelect" onchange="updateTemplateWithTerapis()"></select>
-        </div>
-        <div class="form-group">
-          <label>Karakter Suara (Intonasi Berwibawa):</label>
-          <select id="announcerTonePreset">
-            <option value="authoritative">Berwibawa & Tenang (Standar Bandara Internasional)</option>
-            <option value="warm">Ramah & Elegan (Hospitality VIP)</option>
-            <option value="firm">Tegas & Jelas (Panggilan Operasional)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="form-group" style="margin-bottom:14px;">
-        <label>Teks Pengumuman yang Akan Dibacakan:</label>
-        <textarea id="announcerText" rows="4" placeholder="Ketik pengumuman di sini...">Perhatian. Kepada terapis Bella, dimohon segera menuju ke meja resepsionis untuk persiapan layanan tamu. Sekali lagi, kepada terapis Bella, dimohon segera menuju ke meja resepsionis. Terima kasih.</textarea>
-      </div>
-
-      <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        <button class="btn btn-accent" onclick="broadcastAirportAnnouncement()">
-          🔊 Siarkan Pengumuman (Nada Pembuka + Suara + Nada Penutup)
-        </button>
-        <button class="btn" onclick="playAirportIntroChime()">🎵 Tes Nada Pembuka</button>
-        <button class="btn" onclick="playAirportOutroChime()">🎵 Tes Nada Penutup</button>
-        <button class="btn btn-danger" onclick="stopAnnouncement()">⏹️ Hentikan</button>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h3>📜 Riwayat Pengumuman Terakhir (Klik untuk Siarkan Ulang)</h3>
-      <div id="announcerHistoryList" style="display:flex; flex-direction:column; gap:8px;"></div>
-    </div>
-  </section>
-
-  <!-- VIEW 5: MASTER TERAPIS & PENGELUARAN -->
-  <section id="view-masterData" class="hidden">
-    <div class="submenu-bar">
-      <div class="submenu-title">🗂️ Master Data Terapis & Pengeluaran Operasional</div>
-      <button class="btn" onclick="navigateTo('dashboard')">⬅️ Kembali</button>
-    </div>
-
-    <div class="panel">
-      <h3>➕ Tambah / Kelola Data Terapis</h3>
-      <div class="form-grid">
-        <div class="form-group">
-          <label>Nama Lengkap</label>
-          <input type="text" id="newTpFull" placeholder="Nama lengkap terapis" />
-        </div>
-        <div class="form-group">
-          <label>Nama Alias (Panggilan)</label>
-          <input type="text" id="newTpAlias" placeholder="Contoh: Bella" />
-        </div>
-        <div class="form-group">
-          <label>Tempat / Tanggal Lahir</label>
-          <input type="text" id="newTpDob" placeholder="Bitung, 14 Mei 1998" />
-        </div>
-        <div class="form-group">
-          <label>Status Bertugas</label>
-          <select id="newTpStatus">
-            <option value="Aktif">Aktif</option>
-            <option value="Off">Off / Libur</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn btn-primary" onclick="addTerapis()">💾 Simpan Terapis</button>
-
-      <div class="table-wrap" style="margin-top:14px;">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Nama Alias</th>
-              <th>Nama Lengkap</th>
-              <th>TTL</th>
-              <th>Status</th>
-              <th>Ubah Status</th>
-            </tr>
-          </thead>
-          <tbody id="masterTerapisBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h3>💸 Catat Pengeluaran Operasional</h3>
-      <div class="form-grid">
-        <div class="form-group">
-          <label>Tanggal</label>
-          <input type="date" id="expDate" />
-        </div>
-        <div class="form-group">
-          <label>Keterangan Pengeluaran</label>
-          <input type="text" id="expDesc" placeholder="Contoh: Minyak aromaterapi, laundry handuk, listrik" />
-        </div>
-        <div class="form-group">
-          <label>Nominal (Rp)</label>
-          <input type="number" id="expAmount" min="0" step="1000" placeholder="50000" />
-        </div>
-      </div>
-      <button class="btn btn-danger" onclick="addExpense()">➕ Catat Pengeluaran</button>
-
-      <div class="table-wrap" style="margin-top:14px;">
-        <table>
-          <thead>
-            <tr>
-              <th>Tanggal</th>
-              <th>Keterangan</th>
-              <th class="text-right">Nominal</th>
-            </tr>
-          </thead>
-          <tbody id="expenseTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
 </div>
 
-<div id="configModal" class="modal-backdrop hidden">
-  <div class="modal">
-    <h3>⚙️ Sinkronisasi Google Sheets (Apps Script)</h3>
-    <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
-      Masukkan URL Web App Google Apps Script untuk sinkronisasi otomatis ke database Google Sheets Happy House Spa Bitung. Jika dikosongkan, aplikasi tetap berjalan penuh secara lokal (offline-first).
-    </p>
-    <div class="form-group" style="margin-bottom:14px;">
-      <label>URL Google Apps Script Web App:</label>
-      <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/AKfycbwIZaPX0WLGudEQRL3mN771TmOjarLNFCPT7Kn4RzKkB56nOC71-ssCGDkftlIRXz-kCg/exec" />
+<!-- APLIKASI UTAMA -->
+<div id="mainApp" class="hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="top-brand">
+        <img src="Logo.png" alt="Logo" onerror="this.style.display='none'" />
+        <div>
+          <div class="name">HAPPY HOUSE SPA BITUNG</div>
+          <div class="role-tag" id="activeUserInfo">Petugas • Peran</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="muteBtn" class="btn btn-mute-on" onclick="toggleMute()">🔊 Suara Peringatan: Aktif</button>
+        <button class="btn" onclick="openSheetModal()">⚙️ Sheets</button>
+        <button class="btn btn-red" onclick="handleLogout()">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- MENU UTAMA (THUMBNAIL GRID) -->
+    <section id="page-menu">
+      <div class="nav-bar">
+        <div class="nav-title">Menu Utama</div>
+      </div>
+
+      <div class="thumb-grid">
+        <div id="menuCard-dashboard" class="thumb-card" onclick="openPage('dashboard')">
+          <div class="thumb-icon">📊</div>
+          <div class="thumb-title">Dashboard Pengelola</div>
+          <div class="thumb-sub">Omzet, setoran house, biaya & rekap</div>
+        </div>
+
+        <div id="menuCard-terapis" class="thumb-card" onclick="openPage('terapis')">
+          <div class="thumb-icon">💆‍♀️</div>
+          <div class="thumb-title">Pendapatan Terapis</div>
+          <div class="thumb-sub">Semua terapis atau per nama terapis</div>
+        </div>
+
+        <div id="menuCard-kasir" class="thumb-card" onclick="openPage('kasir')">
+          <div class="thumb-icon">🧾</div>
+          <div class="thumb-title">Kasir & Timer Sesi</div>
+          <div class="thumb-sub">Transaksi layanan, kembalian & timer</div>
+        </div>
+
+        <div id="menuCard-announcer" class="thumb-card" onclick="openPage('announcer')">
+          <div class="thumb-icon">🎙️</div>
+          <div class="thumb-title">Announcer Bandara</div>
+          <div class="thumb-sub">Nada pembuka, suara & nada penutup</div>
+        </div>
+
+        <div id="menuCard-master" class="thumb-card" onclick="openPage('master')">
+          <div class="thumb-icon">🗂️</div>
+          <div class="thumb-title">Data Terapis & Biaya</div>
+          <div class="thumb-sub">Kelola terapis & pengeluaran</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBMENU 1: DASHBOARD PENGELOLA -->
+    <section id="page-dashboard" class="hidden">
+      <div class="nav-bar">
+        <div class="nav-title">Dashboard Pengelola</div>
+        <button class="btn" onclick="openPage('menu')">⬅️ Kembali / Home</button>
+      </div>
+
+      <div class="filter-card">
+        <button class="period-btn active" data-p="daily" onclick="setPeriod('dash','daily',this)">Harian</button>
+        <button class="period-btn" data-p="weekly" onclick="setPeriod('dash','weekly',this)">Mingguan</button>
+        <button class="period-btn" data-p="monthly" onclick="setPeriod('dash','monthly',this)">Bulan Berjalan</button>
+        <button class="period-btn" data-p="all" onclick="setPeriod('dash','all',this)">Keseluruhan</button>
+        <button class="period-btn" data-p="custom" onclick="setPeriod('dash','custom',this)">Tanggal</button>
+        <div class="date-inputs">
+          <span>Dari</span>
+          <input type="date" id="dashFrom" onchange="onDateRange('dash')" />
+          <span>Sampai</span>
+          <input type="date" id="dashTo" onchange="onDateRange('dash')" />
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Total Omzet</div>
+          <div class="stat-val" id="dOmzet">Rp 0</div>
+          <div class="stat-note" id="dTxCount">0 Transaksi</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Setoran via House</div>
+          <div class="stat-val" style="color:#38bdf8;" id="dHouse">Rp 0</div>
+          <div class="stat-note">Bagian house</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Pengeluaran</div>
+          <div class="stat-val" style="color:#f87171;" id="dExpense">Rp 0</div>
+          <div class="stat-note" id="dExpCount">0 Catatan</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Pendapatan Bersih House</div>
+          <div class="stat-val" style="color:#34d399;" id="dNet">Rp 0</div>
+          <div class="stat-note">Setoran house - pengeluaran</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Aktif Terapis</div>
+          <div class="stat-val" id="dActiveTp">0 / 0</div>
+          <div class="stat-note">Terapis aktif bertugas</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span>Daftar Transaksi</span>
+          <span id="dPeriodText" style="font-size:12px; color:var(--muted);"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Jam</th>
+                <th>No. Struk</th>
+                <th>Tamu</th>
+                <th>Terapis</th>
+                <th>Layanan</th>
+                <th class="num">Omzet</th>
+                <th class="num">Pendapatan Terapis</th>
+                <th class="num">Setoran via House</th>
+              </tr>
+            </thead>
+            <tbody id="dTxBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBMENU 2: PENDAPATAN TERAPIS -->
+    <section id="page-terapis" class="hidden">
+      <div class="nav-bar">
+        <div class="nav-title">Pendapatan Terapis</div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-green" onclick="exportCsv()">⬇️ CSV</button>
+          <button class="btn" onclick="openPage('menu')">⬅️ Kembali / Home</button>
+        </div>
+      </div>
+
+      <div class="filter-card">
+        <button class="period-btn active" data-p="daily" onclick="setPeriod('tp','daily',this)">Harian</button>
+        <button class="period-btn" data-p="weekly" onclick="setPeriod('tp','weekly',this)">Mingguan</button>
+        <button class="period-btn" data-p="monthly" onclick="setPeriod('tp','monthly',this)">Bulan Berjalan</button>
+        <button class="period-btn" data-p="all" onclick="setPeriod('tp','all',this)">Keseluruhan</button>
+        <button class="period-btn" data-p="custom" onclick="setPeriod('tp','custom',this)">Tanggal</button>
+        <div class="date-inputs">
+          <span>Dari</span>
+          <input type="date" id="tpFrom" onchange="onDateRange('tp')" />
+          <span>Sampai</span>
+          <input type="date" id="tpTo" onchange="onDateRange('tp')" />
+          <select id="tpSelectName" style="width:auto;" onchange="renderTerapisPage()">
+            <option value="ALL">Semua Terapis</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Terapis Dipilih</div>
+          <div class="stat-val" style="font-size:16px;" id="tpFilterLabel">Semua Terapis</div>
+          <div class="stat-note" id="tpPeriodLabel"></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Jumlah Sesi</div>
+          <div class="stat-val" id="tpSesiCount">0</div>
+          <div class="stat-note">Sesi layanan</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Pendapatan Terapis</div>
+          <div class="stat-val" style="color:#34d399;" id="tpIncomeTotal">Rp 0</div>
+          <div class="stat-note">Total pemasukan terapis</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Setoran via House</div>
+          <div class="stat-val" style="color:#38bdf8;" id="tpHouseTotal">Rp 0</div>
+          <div class="stat-note">Setoran ke house</div>
+        </div>
+      </div>
+
+      <div id="tpAllPanel" class="panel">
+        <div class="panel-head"><span>Rekap Semua Terapis</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Panggilan</th>
+                <th>Nama Lengkap</th>
+                <th>Status</th>
+                <th class="num">Sesi</th>
+                <th class="num">Omzet</th>
+                <th class="num">Pendapatan Terapis</th>
+                <th class="num">Setoran via House</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tpAllBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span id="tpDetailTitle">Rincian Transaksi Terapis</span>
+          <button id="tpShowAllBtn" class="btn hidden" onclick="clearTerapisSelection()">Semua Terapis</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Jam</th>
+                <th>No. Struk</th>
+                <th>Terapis</th>
+                <th>Tamu</th>
+                <th>Layanan</th>
+                <th class="num">Pendapatan Terapis</th>
+                <th class="num">Setoran via House</th>
+              </tr>
+            </thead>
+            <tbody id="tpDetailBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBMENU 3: KASIR & TIMER SESI -->
+    <section id="page-kasir" class="hidden">
+      <div class="nav-bar">
+        <div class="nav-title">Kasir & Timer Sesi</div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="testAlertSound()">🔔 Tes Suara</button>
+          <button class="btn" onclick="openPage('menu')">⬅️ Kembali / Home</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span>Timer Sesi Berjalan</span></div>
+        <div class="timer-list" id="timerList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span>Input Transaksi</span></div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Nama Tamu / Room</label>
+            <input type="text" id="kGuest" placeholder="Nama tamu atau room" />
+          </div>
+          <div class="field">
+            <label>Terapis</label>
+            <select id="kTerapis"></select>
+          </div>
+          <div class="field">
+            <label>Paket Layanan</label>
+            <select id="kService" onchange="calcKasir()"></select>
+          </div>
+          <div class="field">
+            <label>Durasi Timer (Menit)</label>
+            <input type="number" id="kDuration" value="60" min="1" />
+          </div>
+          <div class="field">
+            <label>Tarif Layanan (Rp)</label>
+            <input type="number" id="kPrice" value="0" min="0" step="1000" oninput="calcKasir()" />
+          </div>
+          <div class="field">
+            <label>Setoran via House (Rp)</label>
+            <input type="number" id="kHouseCut" value="0" min="0" step="1000" oninput="calcKasir()" />
+          </div>
+          <div class="field">
+            <label>Tambahan F&B (Rp)</label>
+            <input type="number" id="kFnb" value="0" min="0" step="1000" oninput="calcKasir()" />
+          </div>
+          <div class="field">
+            <label>Total Tagihan (Rp)</label>
+            <input type="text" id="kTotalView" readonly />
+          </div>
+          <div class="field">
+            <label>Uang Bayar (Rp)</label>
+            <input type="number" id="kPaid" value="0" min="0" step="1000" oninput="calcKasir()" />
+          </div>
+          <div class="field">
+            <label>Kembalian (Rp)</label>
+            <input type="text" id="kChangeView" readonly />
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-gold" onclick="saveKasirTx()">💾 Simpan & Mulai Timer</button>
+          <button class="btn btn-blue" onclick="sendToAnnouncerFromKasir()">🎙️ Panggil Terapis via Announcer</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBMENU 4: ANNOUNCER BANDARA -->
+    <section id="page-announcer" class="hidden">
+      <div class="nav-bar">
+        <div class="nav-title">Announcer Bandara</div>
+        <button class="btn" onclick="openPage('menu')">⬅️ Kembali / Home</button>
+      </div>
+
+      <div class="panel">
+        <div class="airport-status" id="annStatus">
+          Siap menyiarkan dengan Nada Pembuka, Suara Berwibawa, dan Nada Penutup Bandara.
+        </div>
+
+        <div class="chip-row">
+          <button class="btn" onclick="useTemplate('panggil')">Panggil Terapis</button>
+          <button class="btn" onclick="useTemplate('ruang')">Persiapan Ruangan</button>
+          <button class="btn" onclick="useTemplate('selesai')">Pengingat Sesi</button>
+          <button class="btn" onclick="useTemplate('tutup')">Penutupan</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Pilih Nama Terapis</label>
+            <select id="annTerapis" onchange="useTemplate('panggil')"></select>
+          </div>
+          <div class="field">
+            <label>Gaya Pembacaan</label>
+            <select id="annStyle">
+              <option value="wibawa">Berwibawa & Tenang (Bandara)</option>
+              <option value="tegas">Tegas & Jelas</option>
+              <option value="halus">Lembut & Elegan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:12px;">
+          <label>Teks Pengumuman</label>
+          <textarea id="annText" rows="4" placeholder="Tulis teks pengumuman di sini..."></textarea>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-blue" onclick="playFullAnnouncement()">🔊 Siarkan Pengumuman Lengkap</button>
+          <button class="btn" onclick="playIntroChime()">🎵 Nada Pembuka</button>
+          <button class="btn" onclick="playOutroChime()">🎵 Nada Penutup</button>
+          <button class="btn btn-red" onclick="stopAnnouncer()">⏹️ Stop</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span>Riwayat Pengumuman</span></div>
+        <div id="annHistory" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </section>
+
+    <!-- SUBMENU 5: DATA TERAPIS & BIAYA -->
+    <section id="page-master" class="hidden">
+      <div class="nav-bar">
+        <div class="nav-title">Data Terapis & Biaya</div>
+        <button class="btn" onclick="openPage('menu')">⬅️ Kembali / Home</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span>Data Terapis & Layanan</span></div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Nama Lengkap Terapis</label>
+            <input type="text" id="mTpFull" placeholder="Nama lengkap" />
+          </div>
+          <div class="field">
+            <label>Nama Panggilan</label>
+            <input type="text" id="mTpAlias" placeholder="Nama panggilan" />
+          </div>
+          <div class="field">
+            <label>Status</label>
+            <select id="mTpStatus">
+              <option value="Aktif">Aktif</option>
+              <option value="Off">Off</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-gold" onclick="addMasterTerapis()">➕ Tambah Terapis</button>
+
+        <div class="table-wrap" style="margin-top:12px;">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Panggilan</th>
+                <th>Nama Lengkap</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="mTpBody"></tbody>
+          </table>
+        </div>
+
+        <hr style="border:0; border-top:1px solid var(--border); margin:16px 0;" />
+
+        <div class="panel-head"><span>Tambah Paket Layanan</span></div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Nama Layanan</label>
+            <input type="text" id="mSrvName" placeholder="Contoh: Full Body Massage 60m" />
+          </div>
+          <div class="field">
+            <label>Durasi (Menit)</label>
+            <input type="number" id="mSrvDur" value="60" min="1" />
+          </div>
+          <div class="field">
+            <label>Tarif (Rp)</label>
+            <input type="number" id="mSrvPrice" value="0" min="0" step="1000" />
+          </div>
+          <div class="field">
+            <label>Setoran via House (Rp)</label>
+            <input type="number" id="mSrvHouse" value="0" min="0" step="1000" />
+          </div>
+        </div>
+        <button class="btn btn-blue" onclick="addMasterService()">➕ Tambah Layanan</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span>Catat Pengeluaran</span></div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Tanggal</label>
+            <input type="date" id="mExpDate" />
+          </div>
+          <div class="field">
+            <label>Keterangan</label>
+            <input type="text" id="mExpDesc" placeholder="Keterangan pengeluaran" />
+          </div>
+          <div class="field">
+            <label>Nominal (Rp)</label>
+            <input type="number" id="mExpAmount" value="0" min="0" step="1000" />
+          </div>
+        </div>
+        <button class="btn btn-red" onclick="addMasterExpense()">💾 Simpan Pengeluaran</button>
+
+        <div class="table-wrap" style="margin-top:12px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Keterangan</th>
+                <th class="num">Nominal</th>
+              </tr>
+            </thead>
+            <tbody id="mExpBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- MODAL GOOGLE SHEETS -->
+<div id="sheetModal" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,0.7); display:flex; align-items:center; justify-content:center; padding:16px; z-index:200;">
+  <div class="panel" style="max-width:440px; width:100%; margin:0;">
+    <div class="panel-head"><span>Pengaturan Google Sheets Web App</span></div>
+    <div class="field" style="margin-bottom:12px;">
+      <label>URL Apps Script Web App</label>
+      <input type="url" id="sheetUrlInput" placeholder="https://script.google.com/macros/s/AKfycbwIZaPX0WLGudEQRL3mN771TmOjarLNFCPT7Kn4RzKkB56nOC71-ssCGDkftlIRXz-kCg/exec" />
     </div>
     <div style="display:flex; justify-content:flex-end; gap:8px;">
-      <button class="btn" onclick="closeConfigModal()">Tutup</button>
-      <button class="btn btn-primary" onclick="saveGasUrl()">Simpan & Sinkronkan</button>
+      <button class="btn" onclick="closeSheetModal()">Batal</button>
+      <button class="btn btn-gold" onclick="saveSheetUrl()">Simpan</button>
     </div>
   </div>
 </div>
 
 <script>
-  const STORAGE_KEY = 'happy_house_spa_bitung_v2';
+  const DB_KEY = 'hh_spa_bitung_clean_v1';
 
-  function getTodayLocal() {
-    const now = new Date();
-    const offset = now.getTimezoneOffset() * 60000;
-    return new Date(now - offset).toISOString().split('T')[0];
-  }
+  const ACCOUNTS = [
+    { role: 'pengelola', pin: '1234', label: 'Pengelola' },
+    { role: 'kasir', pin: '1111', label: 'Kasir' },
+    { role: 'resepsionis', pin: '2222', label: 'Resepsionis' }
+  ];
 
-  function getDateDaysAgo(days) {
+  function todayStr() {
     const d = new Date();
-    d.setDate(d.getDate() - days);
-    const offset = d.getTimezoneOffset() * 60000;
-    return new Date(d - offset).toISOString().split('T')[0];
+    const off = d.getTimezoneOffset() * 60000;
+    return new Date(d - off).toISOString().split('T')[0];
   }
 
-  const defaultData = {
-    gasUrl: '',
-    isAlertMuted: false,
-    role: 'pengelola',
-    terapis: [
-      { id: 'TRP-01', fullName: 'Bella Anastasya', alias: 'Bella', dob: 'Bitung, 12 Mar 1998', status: 'Aktif' },
-      { id: 'TRP-02', fullName: 'Sari Wulandari', alias: 'Sari', dob: 'Manado, 25 Agu 1997', status: 'Aktif' },
-      { id: 'TRP-03', fullName: 'Nadia Putri', alias: 'Nadia', dob: 'Bitung, 04 Nov 1999', status: 'Aktif' },
-      { id: 'TRP-04', fullName: 'Citra Maharani', alias: 'Citra', dob: 'Tomohon, 19 Jan 1996', status: 'Aktif' },
-      { id: 'TRP-05', fullName: 'Dina Kalesaran', alias: 'Dina', dob: 'Bitung, 30 Sep 1998', status: 'Off' }
-    ],
-    services: [
-      { id: 'SRV-01', name: 'Traditional Full Body Massage (60 Menit)', duration: 60, price: 150000, houseCut: 30000 },
-      { id: 'SRV-02', name: 'Traditional Full Body Massage (90 Menit)', duration: 90, price: 200000, houseCut: 40000 },
-      { id: 'SRV-03', name: 'Aromatherapy Relaxing Spa (90 Menit)', duration: 90, price: 250000, houseCut: 50000 },
-      { id: 'SRV-04', name: 'Hot Stone & Body Scrub Package (120 Menit)', duration: 120, price: 320000, houseCut: 64000 },
-      { id: 'SRV-05', name: 'Foot Reflexology & Back Massage (60 Menit)', duration: 60, price: 120000, houseCut: 24000 }
-    ],
-    transactions: [
-      {
-        id: 'TRX-1001', date: getTodayLocal(), time: '10:30', guest: 'Bpk. Hendra (Room 1)',
-        terapisId: 'TRP-01', terapisAlias: 'Bella', serviceName: 'Traditional Full Body Massage (90 Menit)',
-        fnb: 25000, totalOmzet: 225000, houseShare: 40000, terapisIncome: 185000, method: 'Tunai'
-      },
-      {
-        id: 'TRX-1002', date: getTodayLocal(), time: '13:15', guest: 'Ibu Grace (Room 3)',
-        terapisId: 'TRP-02', terapisAlias: 'Sari', serviceName: 'Aromatherapy Relaxing Spa (90 Menit)',
-        fnb: 0, totalOmzet: 250000, houseShare: 50000, terapisIncome: 200000, method: 'QRIS'
-      },
-      {
-        id: 'TRX-1003', date: getTodayLocal(), time: '15:00', guest: 'Bpk. Kevin (Room 2)',
-        terapisId: 'TRP-03', terapisAlias: 'Nadia', serviceName: 'Hot Stone & Body Scrub Package (120 Menit)',
-        fnb: 30000, totalOmzet: 350000, houseShare: 64000, terapisIncome: 286000, method: 'Transfer'
-      },
-      {
-        id: 'TRX-1004', date: getDateDaysAgo(2), time: '16:20', guest: 'Bpk. Ronal (Room 4)',
-        terapisId: 'TRP-01', terapisAlias: 'Bella', serviceName: 'Traditional Full Body Massage (60 Menit)',
-        fnb: 15000, totalOmzet: 165000, houseShare: 30000, terapisIncome: 135000, method: 'Tunai'
-      },
-      {
-        id: 'TRX-1005', date: getDateDaysAgo(5), time: '14:00', guest: 'Ibu Meylan (VIP)',
-        terapisId: 'TRP-04', terapisAlias: 'Citra', serviceName: 'Aromatherapy Relaxing Spa (90 Menit)',
-        fnb: 20000, totalOmzet: 270000, houseShare: 50000, terapisIncome: 220000, method: 'QRIS'
-      }
-    ],
-    expenses: [
-      { id: 'EXP-01', date: getTodayLocal(), desc: 'Minyak Aromaterapi Lavender & Jahe', amount: 85000 },
-      { id: 'EXP-02', date: getDateDaysAgo(3), desc: 'Laundry Handuk & Sprei Spa', amount: 65000 }
-    ],
-    activeTimers: [
-      { id: 'TMR-1', guest: 'Bpk. Mario (Room 2)', terapis: 'Bella', service: 'Massage 90 Menit', endTime: Date.now() + 38 * 60000, alerted: false },
-      { id: 'TMR-2', guest: 'Ibu Selvi (Room 1)', terapis: 'Sari', service: 'Aromatherapy 90 Menit', endTime: Date.now() + 4 * 60000, alerted: false }
-    ],
-    announcerHistory: [
-      'Perhatian. Kepada terapis Bella, dimohon segera menuju ke meja resepsionis untuk persiapan layanan tamu. Terima kasih.'
-    ]
+  function daysAgoStr(n) {
+    const d = new Date();
+    d.setDate(d.getDate() - n);
+    const off = d.getTimezoneOffset() * 60000;
+    return new Date(d - off).toISOString().split('T')[0];
+  }
+
+  let state = JSON.parse(localStorage.getItem(DB_KEY)) || {
+    session: null,
+    muted: false,
+    sheetUrl: '',
+    terapis: [],
+    services: [],
+    transactions: [],
+    expenses: [],
+    timers: [],
+    announcements: []
   };
 
-  let appState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData;
-
-  const filterState = {
-    dash: { type: 'daily', start: getTodayLocal(), end: getTodayLocal() },
-    tp: { type: 'daily', start: getTodayLocal(), end: getTodayLocal() }
+  let filters = {
+    dash: { type: 'daily', from: todayStr(), to: todayStr() },
+    tp: { type: 'daily', from: todayStr(), to: todayStr() }
   };
 
-  function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  function persist() {
+    localStorage.setItem(DB_KEY, JSON.stringify(state));
   }
 
-  function formatRupiah(num) {
-    return 'Rp ' + (Number(num) || 0).toLocaleString('id-ID');
+  function rp(v) {
+    return 'Rp ' + (Number(v) || 0).toLocaleString('id-ID');
   }
 
-  function navigateTo(viewName) {
-    const views = ['dashboard', 'terapisIncome', 'kasir', 'announcer', 'masterData'];
-    views.forEach(v => {
-      document.getElementById('view-' + v).classList.toggle('hidden', v !== viewName);
-    });
-    document.querySelectorAll('.menu-card').forEach(card => {
-      card.classList.toggle('active', card.dataset.view === viewName);
-    });
+  function handleLogin() {
+    const role = document.getElementById('loginRole').value;
+    const user = document.getElementById('loginUser').value.trim() || role.toUpperCase();
+    const pin = document.getElementById('loginPin').value.trim();
+    const err = document.getElementById('loginError');
 
-    if (viewName === 'dashboard') renderDashboard();
-    if (viewName === 'terapisIncome') renderTerapisIncome();
-    if (viewName === 'kasir') renderKasir();
-    if (viewName === 'announcer') renderAnnouncer();
-    if (viewName === 'masterData') renderMasterData();
-  }
-
-  function scrollToMenu() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function changeRole(role) {
-    appState.role = role;
-    saveState();
-    const dashCard = document.querySelector('[data-view="dashboard"]');
-    if (role === 'resepsionis') {
-      dashCard.classList.add('hidden');
-      navigateTo('announcer');
-    } else {
-      dashCard.classList.remove('hidden');
-      if (role === 'kasir') navigateTo('kasir');
-      else navigateTo('dashboard');
-    }
-  }
-
-  function setPeriodFilter(target, type, pillEl) {
-    filterState[target].type = type;
-    const containerId = target === 'dash' ? 'dashFilterPills' : 'tpFilterPills';
-    document.querySelectorAll('#' + containerId + ' .pill').forEach(p => p.classList.remove('active'));
-    if (pillEl) pillEl.classList.add('active');
-
-    const today = getTodayLocal();
-    const startInput = document.getElementById(target + 'StartDate');
-    const endInput = document.getElementById(target + 'EndDate');
-
-    if (type === 'daily') {
-      startInput.value = today;
-      endInput.value = today;
-    } else if (type === 'weekly') {
-      startInput.value = getDateDaysAgo(6);
-      endInput.value = today;
-    } else if (type === 'monthly') {
-      startInput.value = today.slice(0, 8) + '01';
-      endInput.value = today;
-    } else if (type === 'all') {
-      startInput.value = '';
-      endInput.value = '';
-    }
-
-    filterState[target].start = startInput.value;
-    filterState[target].end = endInput.value;
-
-    if (target === 'dash') renderDashboard();
-    else renderTerapisIncome();
-  }
-
-  function onCustomDateChange(target) {
-    filterState[target].type = 'custom';
-    const containerId = target === 'dash' ? 'dashFilterPills' : 'tpFilterPills';
-    const pills = document.querySelectorAll('#' + containerId + ' .pill');
-    pills.forEach(p => p.classList.remove('active'));
-    pills[pills.length - 1].classList.add('active');
-
-    filterState[target].start = document.getElementById(target + 'StartDate').value;
-    filterState[target].end = document.getElementById(target + 'EndDate').value;
-
-    if (target === 'dash') renderDashboard();
-    else renderTerapisIncome();
-  }
-
-  function filterItemsByDate(items, target) {
-    const f = filterState[target];
-    if (f.type === 'all') return items;
-
-    const today = getTodayLocal();
-    if (f.type === 'daily') return items.filter(item => item.date === today);
-    if (f.type === 'weekly') {
-      const minDate = getDateDaysAgo(6);
-      return items.filter(item => item.date >= minDate && item.date <= today);
-    }
-    if (f.type === 'monthly') {
-      const monthPrefix = today.slice(0, 7);
-      return items.filter(item => item.date.startsWith(monthPrefix));
-    }
-    if (f.type === 'custom') {
-      return items.filter(item => {
-        if (f.start && item.date < f.start) return false;
-        if (f.end && item.date > f.end) return false;
-        return true;
-      });
-    }
-    return items;
-  }
-
-  function getPeriodLabelText(target) {
-    const f = filterState[target];
-    if (f.type === 'daily') return 'Periode: Harian (' + getTodayLocal() + ')';
-    if (f.type === 'weekly') return 'Periode: Mingguan (' + getDateDaysAgo(6) + ' s/d ' + getTodayLocal() + ')';
-    if (f.type === 'monthly') return 'Periode: Bulan Berjalan (' + getTodayLocal().slice(0, 7) + ')';
-    if (f.type === 'all') return 'Periode: Keseluruhan (Semua Waktu)';
-    return 'Periode: ' + (f.start || 'Awal') + ' s/d ' + (f.end || 'Sekarang');
-  }
-
-  function renderDashboard() {
-    const filteredTx = filterItemsByDate(appState.transactions, 'dash');
-    const filteredExp = filterItemsByDate(appState.expenses, 'dash');
-
-    const totalOmzet = filteredTx.reduce((sum, t) => sum + Number(t.totalOmzet || 0), 0);
-    const totalSetoranHouse = filteredTx.reduce((sum, t) => sum + Number(t.houseShare || 0), 0);
-    const totalPengeluaran = filteredExp.reduce((sum, e) => sum + Number(e.amount || 0), 0);
-    const netIncome = totalSetoranHouse - totalPengeluaran;
-
-    const aktifCount = appState.terapis.filter(t => t.status === 'Aktif').length;
-    const totalTerapis = appState.terapis.length;
-
-    document.getElementById('kpiOmzet').textContent = formatRupiah(totalOmzet);
-    document.getElementById('kpiOmzetSub').textContent = filteredTx.length + ' Transaksi Layanan';
-    document.getElementById('kpiSetoranHouse').textContent = formatRupiah(totalSetoranHouse);
-    document.getElementById('kpiPengeluaran').textContent = formatRupiah(totalPengeluaran);
-    document.getElementById('kpiPengeluaranSub').textContent = filteredExp.length + ' Catatan Biaya';
-    document.getElementById('kpiNetIncome').textContent = formatRupiah(netIncome);
-    document.getElementById('kpiAktifTerapis').textContent = aktifCount + ' / ' + totalTerapis + ' Terapis';
-    document.getElementById('dashPeriodLabel').textContent = getPeriodLabelText('dash');
-
-    const tbody = document.getElementById('dashTxTableBody');
-    if (filteredTx.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">Belum ada transaksi pada periode ini.</td></tr>';
+    const acc = ACCOUNTS.find(a => a.role === role);
+    if (!acc || acc.pin !== pin) {
+      err.textContent = 'PIN tidak sesuai untuk peran ' + role + '.';
+      err.classList.remove('hidden');
       return;
     }
 
-    tbody.innerHTML = filteredTx.map(tx => `
+    err.classList.add('hidden');
+    state.session = { role, user, label: acc.label };
+    persist();
+    bootApp();
+  }
+
+  function handleLogout() {
+    state.session = null;
+    persist();
+    document.getElementById('mainApp').classList.add('hidden');
+    document.getElementById('loginScreen').classList.remove('hidden');
+  }
+
+  function bootApp() {
+    if (!state.session) return;
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('mainApp').classList.remove('hidden');
+    document.getElementById('activeUserInfo').textContent = state.session.user + ' • ' + state.session.label;
+
+    const r = state.session.role;
+    document.getElementById('menuCard-dashboard').classList.toggle('hidden', r !== 'pengelola');
+    document.getElementById('menuCard-master').classList.toggle('hidden', r === 'resepsionis');
+    document.getElementById('menuCard-kasir').classList.toggle('hidden', r === 'resepsionis');
+
+    applyMuteUI();
+    openPage('menu');
+  }
+
+  function openPage(name) {
+    const pages = ['menu', 'dashboard', 'terapis', 'kasir', 'announcer', 'master'];
+    pages.forEach(p => {
+      document.getElementById('page-' + p).classList.toggle('hidden', p !== name);
+    });
+
+    if (name === 'dashboard') renderDashboard();
+    if (name === 'terapis') renderTerapisPage();
+    if (name === 'kasir') renderKasirPage();
+    if (name === 'announcer') renderAnnouncerPage();
+    if (name === 'master') renderMasterPage();
+  }
+
+  function setPeriod(target, type, btn) {
+    filters[target].type = type;
+    const sectionId = target === 'dash' ? 'page-dashboard' : 'page-terapis';
+    document.querySelectorAll('#' + sectionId + ' .period-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    const fromEl = document.getElementById(target + 'From');
+    const toEl = document.getElementById(target + 'To');
+    const t = todayStr();
+
+    if (type === 'daily') { fromEl.value = t; toEl.value = t; }
+    else if (type === 'weekly') { fromEl.value = daysAgoStr(6); toEl.value = t; }
+    else if (type === 'monthly') { fromEl.value = t.slice(0, 8) + '01'; toEl.value = t; }
+    else if (type === 'all') { fromEl.value = ''; toEl.value = ''; }
+
+    filters[target].from = fromEl.value;
+    filters[target].to = toEl.value;
+
+    if (target === 'dash') renderDashboard();
+    else renderTerapisPage();
+  }
+
+  function onDateRange(target) {
+    filters[target].type = 'custom';
+    const sectionId = target === 'dash' ? 'page-dashboard' : 'page-terapis';
+    const btns = document.querySelectorAll('#' + sectionId + ' .period-btn');
+    btns.forEach(b => b.classList.remove('active'));
+    btns[btns.length - 1].classList.add('active');
+
+    filters[target].from = document.getElementById(target + 'From').value;
+    filters[target].to = document.getElementById(target + 'To').value;
+
+    if (target === 'dash') renderDashboard();
+    else renderTerapisPage();
+  }
+
+  function filterByPeriod(list, target) {
+    const f = filters[target];
+    const t = todayStr();
+    if (f.type === 'all') return list;
+    if (f.type === 'daily') return list.filter(x => x.date === t);
+    if (f.type === 'weekly') {
+      const start = daysAgoStr(6);
+      return list.filter(x => x.date >= start && x.date <= t);
+    }
+    if (f.type === 'monthly') {
+      const m = t.slice(0, 7);
+      return list.filter(x => (x.date || '').startsWith(m));
+    }
+    return list.filter(x => {
+      if (f.from && x.date < f.from) return false;
+      if (f.to && x.date > f.to) return false;
+      return true;
+    });
+  }
+
+  function periodText(target) {
+    const f = filters[target];
+    if (f.type === 'daily') return 'Harian (' + todayStr() + ')';
+    if (f.type === 'weekly') return 'Mingguan (' + daysAgoStr(6) + ' s/d ' + todayStr() + ')';
+    if (f.type === 'monthly') return 'Bulan Berjalan (' + todayStr().slice(0, 7) + ')';
+    if (f.type === 'all') return 'Keseluruhan';
+    return (f.from || '-') + ' s/d ' + (f.to || '-');
+  }
+
+  function renderDashboard() {
+    const txs = filterByPeriod(state.transactions, 'dash');
+    const exps = filterByPeriod(state.expenses, 'dash');
+
+    const omzet = txs.reduce((a, b) => a + Number(b.total || 0), 0);
+    const house = txs.reduce((a, b) => a + Number(b.houseCut || 0), 0);
+    const exp = exps.reduce((a, b) => a + Number(b.amount || 0), 0);
+    const net = house - exp;
+    const aktif = state.terapis.filter(t => t.status === 'Aktif').length;
+
+    document.getElementById('dOmzet').textContent = rp(omzet);
+    document.getElementById('dTxCount').textContent = txs.length + ' Transaksi';
+    document.getElementById('dHouse').textContent = rp(house);
+    document.getElementById('dExpense').textContent = rp(exp);
+    document.getElementById('dExpCount').textContent = exps.length + ' Catatan';
+    document.getElementById('dNet').textContent = rp(net);
+    document.getElementById('dActiveTp').textContent = aktif + ' / ' + state.terapis.length;
+    document.getElementById('dPeriodText').textContent = periodText('dash');
+
+    const body = document.getElementById('dTxBody');
+    if (!txs.length) {
+      body.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--muted);">Belum ada data transaksi.</td></tr>';
+      return;
+    }
+    body.innerHTML = txs.map(t => `
       <tr>
-        <td>${tx.date} ${tx.time || ''}</td>
-        <td><strong>${tx.id}</strong></td>
-        <td>${tx.guest}</td>
-        <td><span class="badge badge-active">${tx.terapisAlias}</span></td>
-        <td>${tx.serviceName}${tx.fnb > 0 ? ' + F&B (' + formatRupiah(tx.fnb) + ')' : ''}</td>
-        <td class="text-right">${formatRupiah(tx.totalOmzet)}</td>
-        <td class="text-right" style="color:#34d399; font-weight:600;">${formatRupiah(tx.terapisIncome)}</td>
-        <td class="text-right" style="color:#38bdf8; font-weight:600;">${formatRupiah(tx.houseShare)}</td>
+        <td>${t.date}</td>
+        <td>${t.time}</td>
+        <td>${t.id}</td>
+        <td>${t.guest}</td>
+        <td>${t.terapisAlias}</td>
+        <td>${t.serviceName}</td>
+        <td class="num">${rp(t.total)}</td>
+        <td class="num" style="color:#34d399; font-weight:700;">${rp(t.terapisIncome)}</td>
+        <td class="num" style="color:#38bdf8; font-weight:700;">${rp(t.houseCut)}</td>
       </tr>
     `).join('');
   }
 
-  function populateTerapisDropdowns() {
-    const selectFilter = document.getElementById('tpNameFilter');
-    const currentFilterVal = selectFilter.value || 'ALL';
-    selectFilter.innerHTML = '<option value="ALL">-- Semua Terapis --</option>' +
-      appState.terapis.map(t => `<option value="${t.id}">${t.alias} (${t.fullName})</option>`).join('');
-    selectFilter.value = currentFilterVal;
-
-    const txSelect = document.getElementById('txTerapis');
-    const aktifTerapis = appState.terapis.filter(t => t.status === 'Aktif');
-    txSelect.innerHTML = aktifTerapis.map(t => `<option value="${t.id}">${t.alias} — ${t.fullName}</option>`).join('');
-
-    const annSelect = document.getElementById('announcerTerapisSelect');
-    annSelect.innerHTML = appState.terapis.map(t => `<option value="${t.alias}">${t.alias} (${t.status})</option>`).join('');
+  function syncTerapisSelect() {
+    const sel = document.getElementById('tpSelectName');
+    const cur = sel.value || 'ALL';
+    sel.innerHTML = '<option value="ALL">Semua Terapis</option>' +
+      state.terapis.map(t => `<option value="${t.id}">${t.alias} (${t.fullName})</option>`).join('');
+    sel.value = cur;
   }
 
-  function renderTerapisIncome() {
-    populateTerapisDropdowns();
-    const selectedTpId = document.getElementById('tpNameFilter').value;
-    const periodTx = filterItemsByDate(appState.transactions, 'tp');
+  function renderTerapisPage() {
+    syncTerapisSelect();
+    const chosenId = document.getElementById('tpSelectName').value;
+    const periodTxs = filterByPeriod(state.transactions, 'tp');
+    const rows = chosenId === 'ALL' ? periodTxs : periodTxs.filter(x => x.terapisId === chosenId);
 
-    const finalTx = selectedTpId === 'ALL'
-      ? periodTx
-      : periodTx.filter(t => t.terapisId === selectedTpId);
+    const sesi = rows.length;
+    const hak = rows.reduce((a, b) => a + Number(b.terapisIncome || 0), 0);
+    const house = rows.reduce((a, b) => a + Number(b.houseCut || 0), 0);
+    const tpObj = state.terapis.find(t => t.id === chosenId);
 
-    const totalSesi = finalTx.length;
-    const totalHak = finalTx.reduce((s, t) => s + Number(t.terapisIncome || 0), 0);
-    const totalHouse = finalTx.reduce((s, t) => s + Number(t.houseShare || 0), 0);
+    document.getElementById('tpFilterLabel').textContent = tpObj ? `${tpObj.alias} (${tpObj.fullName})` : 'Semua Terapis';
+    document.getElementById('tpPeriodLabel').textContent = periodText('tp');
+    document.getElementById('tpSesiCount').textContent = sesi + ' Sesi';
+    document.getElementById('tpIncomeTotal').textContent = rp(hak);
+    document.getElementById('tpHouseTotal').textContent = rp(house);
 
-    const selectedObj = appState.terapis.find(t => t.id === selectedTpId);
-    document.getElementById('tpSelectedTitle').textContent = selectedObj
-      ? `${selectedObj.alias} (${selectedObj.fullName})`
-      : 'Semua Terapis';
-    document.getElementById('tpPeriodSubtitle').textContent = getPeriodLabelText('tp');
-    document.getElementById('tpTotalSesi').textContent = totalSesi + ' Sesi';
-    document.getElementById('tpTotalHak').textContent = formatRupiah(totalHak);
-    document.getElementById('tpTotalHouse').textContent = formatRupiah(totalHouse);
+    document.getElementById('tpAllPanel').classList.toggle('hidden', chosenId !== 'ALL');
+    document.getElementById('tpShowAllBtn').classList.toggle('hidden', chosenId === 'ALL');
 
-    const summaryPanel = document.getElementById('tpSummaryPanel');
-    const resetBtn = document.getElementById('btnResetTerapisFilter');
-    if (selectedTpId === 'ALL') {
-      summaryPanel.classList.remove('hidden');
-      resetBtn.classList.add('hidden');
-      document.getElementById('tpDetailHeading').textContent = 'Rincian Seluruh Transaksi Terapis';
+    const allBody = document.getElementById('tpAllBody');
+    if (!state.terapis.length) {
+      allBody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--muted);">Belum ada data terapis.</td></tr>';
     } else {
-      summaryPanel.classList.add('hidden');
-      resetBtn.classList.remove('hidden');
-      document.getElementById('tpDetailHeading').textContent = 'Rincian Pemasukan: ' + (selectedObj ? selectedObj.alias : '');
+      allBody.innerHTML = state.terapis.map((t, i) => {
+        const sub = periodTxs.filter(x => x.terapisId === t.id);
+        const om = sub.reduce((a, b) => a + Number(b.total || 0), 0);
+        const hk = sub.reduce((a, b) => a + Number(b.terapisIncome || 0), 0);
+        const hs = sub.reduce((a, b) => a + Number(b.houseCut || 0), 0);
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${t.alias}</strong></td>
+            <td>${t.fullName}</td>
+            <td>${t.status}</td>
+            <td class="num">${sub.length}</td>
+            <td class="num">${rp(om)}</td>
+            <td class="num" style="color:#34d399; font-weight:700;">${rp(hk)}</td>
+            <td class="num" style="color:#38bdf8;">${rp(hs)}</td>
+            <td><button class="btn" onclick="pickTerapis('${t.id}')">Lihat</button></td>
+          </tr>
+        `;
+      }).join('');
     }
 
-    const summaryBody = document.getElementById('tpSummaryBody');
-    summaryBody.innerHTML = appState.terapis.map((tp, idx) => {
-      const tpTx = periodTx.filter(t => t.terapisId === tp.id);
-      const omzet = tpTx.reduce((s, t) => s + Number(t.totalOmzet || 0), 0);
-      const hak = tpTx.reduce((s, t) => s + Number(t.terapisIncome || 0), 0);
-      const house = tpTx.reduce((s, t) => s + Number(t.houseShare || 0), 0);
-
-      return `
-        <tr>
-          <td>${idx + 1}</td>
-          <td><strong>${tp.alias}</strong></td>
-          <td>${tp.fullName}</td>
-          <td><span class="badge ${tp.status === 'Aktif' ? 'badge-active' : 'badge-off'}">${tp.status}</span></td>
-          <td class="text-right">${tpTx.length} Sesi</td>
-          <td class="text-right">${formatRupiah(omzet)}</td>
-          <td class="text-right" style="color:#34d399; font-weight:700;">${formatRupiah(hak)}</td>
-          <td class="text-right" style="color:#38bdf8;">${formatRupiah(house)}</td>
-          <td>
-            <button class="btn" style="padding:4px 9px; font-size:12px;" onclick="selectSingleTerapis('${tp.id}')">
-              Lihat Detail
-            </button>
-          </td>
-        </tr>
-      `;
-    }).join('');
-
-    const detailBody = document.getElementById('tpDetailBody');
-    if (finalTx.length === 0) {
-      detailBody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">Tidak ada data pemasukan terapis pada filter ini.</td></tr>';
+    const detBody = document.getElementById('tpDetailBody');
+    if (!rows.length) {
+      detBody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--muted);">Belum ada transaksi untuk filter ini.</td></tr>';
     } else {
-      detailBody.innerHTML = finalTx.map(tx => `
+      detBody.innerHTML = rows.map(x => `
         <tr>
-          <td>${tx.date} ${tx.time || ''}</td>
-          <td>${tx.id}</td>
-          <td><strong>${tx.terapisAlias}</strong></td>
-          <td>${tx.guest}</td>
-          <td>${tx.serviceName}</td>
-          <td class="text-right">${formatRupiah(tx.totalOmzet)}</td>
-          <td class="text-right" style="color:#34d399; font-weight:700;">${formatRupiah(tx.terapisIncome)}</td>
-          <td class="text-right" style="color:#38bdf8;">${formatRupiah(tx.houseShare)}</td>
+          <td>${x.date}</td>
+          <td>${x.time}</td>
+          <td>${x.id}</td>
+          <td><strong>${x.terapisAlias}</strong></td>
+          <td>${x.guest}</td>
+          <td>${x.serviceName}</td>
+          <td class="num" style="color:#34d399; font-weight:700;">${rp(x.terapisIncome)}</td>
+          <td class="num" style="color:#38bdf8;">${rp(x.houseCut)}</td>
         </tr>
       `).join('');
     }
   }
 
-  function selectSingleTerapis(tpId) {
-    document.getElementById('tpNameFilter').value = tpId;
-    renderTerapisIncome();
+  function pickTerapis(id) {
+    document.getElementById('tpSelectName').value = id;
+    renderTerapisPage();
   }
 
-  function resetTerapisNameFilter() {
-    document.getElementById('tpNameFilter').value = 'ALL';
-    renderTerapisIncome();
+  function clearTerapisSelection() {
+    document.getElementById('tpSelectName').value = 'ALL';
+    renderTerapisPage();
   }
 
-  function exportTerapisCSV() {
-    const selectedTpId = document.getElementById('tpNameFilter').value;
-    const periodTx = filterItemsByDate(appState.transactions, 'tp');
-    const rows = selectedTpId === 'ALL' ? periodTx : periodTx.filter(t => t.terapisId === selectedTpId);
-
-    let csv = 'Tanggal,Jam,No_Struk,Terapis,Tamu,Layanan,Total_Omzet,Pendapatan_Terapis,Setoran_House\n';
+  function exportCsv() {
+    const chosenId = document.getElementById('tpSelectName').value;
+    const periodTxs = filterByPeriod(state.transactions, 'tp');
+    const rows = chosenId === 'ALL' ? periodTxs : periodTxs.filter(x => x.terapisId === chosenId);
+    let csv = 'Tanggal,Jam,No_Struk,Terapis,Tamu,Layanan,Total,Pendapatan_Terapis,Setoran_House\n';
     rows.forEach(r => {
-      csv += `"${r.date}","${r.time || ''}","${r.id}","${r.terapisAlias}","${r.guest}","${r.serviceName}",${r.totalOmzet},${r.terapisIncome},${r.houseShare}\n`;
+      csv += `"${r.date}","${r.time}","${r.id}","${r.terapisAlias}","${r.guest}","${r.serviceName}",${r.total},${r.terapisIncome},${r.houseCut}\n`;
     });
-
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = `Rekap_Pendapatan_Terapis_${getTodayLocal()}.csv`;
-    link.click();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Pendapatan_Terapis_' + todayStr() + '.csv';
+    a.click();
   }
 
-  function updateMuteButtonUI() {
-    const btn = document.getElementById('btnMuteToggle');
-    const hint = document.getElementById('muteHintText');
-    if (appState.isAlertMuted) {
-      btn.className = 'btn btn-muted';
-      btn.innerHTML = '🔇 Suara Peringatan: MUTE';
-      if (hint) hint.textContent = 'Mode Senyap Aktif — Alarm timer dibisukan';
-    } else {
-      btn.className = 'btn btn-unmuted';
-      btn.innerHTML = '🔊 Suara Peringatan: AKTIF';
-      if (hint) hint.textContent = 'Suara peringatan otomatis berbunyi saat sesi selesai';
-    }
-  }
+  /* KASIR & TIMER */
+  function renderKasirPage() {
+    const tpSel = document.getElementById('kTerapis');
+    tpSel.innerHTML = state.terapis.filter(t => t.status === 'Aktif')
+      .map(t => `<option value="${t.id}">${t.alias} - ${t.fullName}</option>`).join('');
 
-  function toggleMuteAlert() {
-    appState.isAlertMuted = !appState.isAlertMuted;
-    saveState();
-    updateMuteButtonUI();
-  }
+    const srvSel = document.getElementById('kService');
+    srvSel.innerHTML = '<option value="">-- Manual / Custom --</option>' +
+      state.services.map((s, idx) => `<option value="${idx}">${s.name} (${rp(s.price)})</option>`).join('');
 
-  function playTimerAlertBeep(forceTest = false) {
-    if (appState.isAlertMuted && !forceTest) return;
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const notes = [880, 1108.73, 880];
-      notes.forEach((freq, i) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.25);
-        gain.gain.setValueAtTime(0.25, ctx.currentTime + i * 0.25);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.25 + 0.22);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(ctx.currentTime + i * 0.25);
-        osc.stop(ctx.currentTime + i * 0.25 + 0.23);
-      });
-    } catch (e) {
-      console.warn('AudioContext error:', e);
-    }
-  }
-
-  function testTimerAlertSound() {
-    if (appState.isAlertMuted) {
-      alert('Status Suara Peringatan saat ini sedang MUTE. Klik tombol "Suara Peringatan: MUTE" di kanan atas untuk mengaktifkannya kembali.');
-      return;
-    }
-    playTimerAlertBeep(true);
-  }
-
-  let audioCtxAirport = null;
-
-  function getAirportAudioContext() {
-    if (!audioCtxAirport) {
-      audioCtxAirport = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtxAirport.state === 'suspended') {
-      audioCtxAirport.resume();
-    }
-    return audioCtxAirport;
-  }
-
-  function playAirportIntroChime() {
-    return new Promise(resolve => {
-      const ctx = getAirportAudioContext();
-      const freqs = [349.23, 440.00, 523.25, 698.46];
-      const step = 0.42;
-
-      freqs.forEach((f, idx) => {
-        const start = ctx.currentTime + idx * step;
-        const duration = idx === freqs.length - 1 ? 1.35 : 0.85;
-
-        const osc1 = ctx.createOscillator();
-        const osc2 = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const subGain = ctx.createGain();
-
-        osc1.type = 'sine';
-        osc2.type = 'triangle';
-        osc1.frequency.setValueAtTime(f, start);
-        osc2.frequency.setValueAtTime(f * 2, start);
-
-        subGain.gain.setValueAtTime(0.08, start);
-        osc2.connect(subGain);
-
-        gain.gain.setValueAtTime(0.001, start);
-        gain.gain.linearRampToValueAtTime(0.32, start + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0008, start + duration);
-
-        osc1.connect(gain);
-        subGain.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc1.start(start);
-        osc2.start(start);
-        osc1.stop(start + duration);
-        osc2.stop(start + duration);
-      });
-
-      setTimeout(resolve, freqs.length * step * 1000 + 600);
-    });
-  }
-
-  function playAirportOutroChime() {
-    return new Promise(resolve => {
-      const ctx = getAirportAudioContext();
-      const freqs = [523.25, 440.00, 349.23];
-      const step = 0.40;
-
-      freqs.forEach((f, idx) => {
-        const start = ctx.currentTime + idx * step;
-        const duration = idx === freqs.length - 1 ? 1.25 : 0.75;
-
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(f, start);
-
-        gain.gain.setValueAtTime(0.001, start);
-        gain.gain.linearRampToValueAtTime(0.28, start + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0008, start + duration);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(start);
-        osc.stop(start + duration);
-      });
-
-      setTimeout(resolve, freqs.length * step * 1000 + 550);
-    });
-  }
-
-  function speakAuthoritativeIndonesian(text) {
-    return new Promise(resolve => {
-      if (!('speechSynthesis' in window)) {
-        resolve();
-        return;
-      }
-      window.speechSynthesis.cancel();
-
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'id-ID';
-
-      const preset = document.getElementById('announcerTonePreset').value;
-      if (preset === 'authoritative') {
-        utter.pitch = 0.90;
-        utter.rate = 0.88;
-      } else if (preset === 'warm') {
-        utter.pitch = 0.98;
-        utter.rate = 0.92;
-      } else {
-        utter.pitch = 0.86;
-        utter.rate = 0.94;
-      }
-      utter.volume = 1.0;
-
-      const voices = window.speechSynthesis.getVoices();
-      const idVoice = voices.find(v => v.lang.toLowerCase().includes('id'));
-      if (idVoice) utter.voice = idVoice;
-
-      utter.onend = () => resolve();
-      utter.onerror = () => resolve();
-      window.speechSynthesis.speak(utter);
-    });
-  }
-
-  async function broadcastAirportAnnouncement() {
-    const text = document.getElementById('announcerText').value.trim();
-    if (!text) return;
-
-    const statusEl = document.getElementById('announcerStatusText');
-    statusEl.textContent = '🎵 Membunyikan Nada Pembuka Bandara...';
-    await playAirportIntroChime();
-
-    statusEl.textContent = '🎙️ Sedang membacakan pengumuman dengan intonasi berwibawa...';
-    await speakAuthoritativeIndonesian(text);
-
-    statusEl.textContent = '🎵 Membunyikan Nada Penutup Bandara...';
-    await playAirportOutroChime();
-
-    statusEl.textContent = '✅ Pengumuman selesai disiarkan.';
-
-    if (!appState.announcerHistory.includes(text)) {
-      appState.announcerHistory.unshift(text);
-      appState.announcerHistory = appState.announcerHistory.slice(0, 6);
-      saveState();
-      renderAnnouncer();
-    }
-  }
-
-  function stopAnnouncement() {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    document.getElementById('announcerStatusText').textContent = '⏹️ Pengumuman dihentikan.';
-  }
-
-  function applyAnnouncerTemplate(type) {
-    const nama = document.getElementById('announcerTerapisSelect').value || 'Bella';
-    const templates = {
-      call_terapis: `Perhatian. Kepada terapis ${nama}, dimohon segera menuju ke meja resepsionis untuk melayani tamu. Sekali lagi, kepada terapis ${nama}, dimohon segera menuju ke meja resepsionis. Terima kasih.`,
-      room_ready: `Perhatian untuk tim operasional. Kepada terapis ${nama}, dimohon menyiapkan ruang terapi beserta perlengkapan handuk dan aromaterapi. Terima kasih atas kerja samanya.`,
-      session_end: `Perhatian. Waktu layanan sesi terapi atas nama terapis ${nama} telah memasuki lima menit terakhir. Dimohon mempersiapkan penyelesaian sesi dengan nyaman dan penuh keramahan. Terima kasih.`,
-      vip_welcome: `Selamat datang di Happy House Spa Bitung. Kepada tamu terhormat kami, ruang perawatan Anda telah siap. Terapis ${nama} akan segera mendampingi Anda. Selamat menikmati relaksasi Anda.`,
-      closing: `Perhatian kepada seluruh staf dan terapis Happy House Spa Bitung. Waktu operasional hari ini akan segera berakhir dalam lima belas menit. Dimohon merapikan seluruh peralatan dan ruangan sebelum meninggalkan area kerja. Terima kasih.`
-    };
-    document.getElementById('announcerText').value = templates[type] || '';
-  }
-
-  function updateTemplateWithTerapis() {
-    const current = document.getElementById('announcerText').value;
-    if (current.includes('Kepada terapis')) {
-      applyAnnouncerTemplate('call_terapis');
-    }
-  }
-
-  function renderAnnouncer() {
-    populateTerapisDropdowns();
-    const list = document.getElementById('announcerHistoryList');
-    list.innerHTML = appState.announcerHistory.map((item, i) => `
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--bg); padding:10px 12px; border-radius:8px; border:1px solid var(--border);">
-        <span style="font-size:13px;">${item}</span>
-        <button class="btn btn-accent" style="white-space:nowrap;" onclick="replayHistory(${i})">🔊 Siarkan Ulang</button>
-      </div>
-    `).join('');
-  }
-
-  function replayHistory(idx) {
-    document.getElementById('announcerText').value = appState.announcerHistory[idx];
-    broadcastAirportAnnouncement();
-  }
-
-  function renderKasir() {
-    populateTerapisDropdowns();
-    const srvSelect = document.getElementById('txService');
-    srvSelect.innerHTML = appState.services.map(s =>
-      `<option value="${s.id}">${s.name} — ${formatRupiah(s.price)}</option>`
-    ).join('');
-    calculatePosTotal();
+    calcKasir();
     renderTimers();
   }
 
-  function calculatePosTotal() {
-    const srvId = document.getElementById('txService').value;
-    const srv = appState.services.find(s => s.id === srvId) || appState.services[0];
-    const fnb = Number(document.getElementById('txFnb').value || 0);
-    const total = (srv ? srv.price : 0) + fnb;
-    document.getElementById('txTotalDisplay').value = formatRupiah(total);
-    calculateChange();
+  function calcKasir() {
+    const idx = document.getElementById('kService').value;
+    if (idx !== '' && state.services[idx]) {
+      const s = state.services[idx];
+      document.getElementById('kDuration').value = s.duration;
+      document.getElementById('kPrice').value = s.price;
+      document.getElementById('kHouseCut').value = s.houseCut;
+    }
+    const price = Number(document.getElementById('kPrice').value || 0);
+    const fnb = Number(document.getElementById('kFnb').value || 0);
+    const paid = Number(document.getElementById('kPaid').value || 0);
+    const total = price + fnb;
+    document.getElementById('kTotalView').value = rp(total);
+    document.getElementById('kChangeView').value = rp(Math.max(0, paid - total));
   }
 
-  function calculateChange() {
-    const srvId = document.getElementById('txService').value;
-    const srv = appState.services.find(s => s.id === srvId) || appState.services[0];
-    const fnb = Number(document.getElementById('txFnb').value || 0);
-    const total = (srv ? srv.price : 0) + fnb;
-    const paid = Number(document.getElementById('txPaid').value || 0);
-    const change = Math.max(0, paid - total);
-    document.getElementById('txChangeDisplay').value = formatRupiah(change);
-  }
-
-  function submitTransaction() {
-    const guest = document.getElementById('txGuest').value.trim() || 'Tamu Walk-In';
-    const tpId = document.getElementById('txTerapis').value;
-    const tp = appState.terapis.find(t => t.id === tpId);
-    const srvId = document.getElementById('txService').value;
-    const srv = appState.services.find(s => s.id === srvId);
-    const fnb = Number(document.getElementById('txFnb').value || 0);
-    const method = document.getElementById('txMethod').value;
-
-    if (!tp || !srv) {
-      alert('Pastikan terapis dan layanan telah dipilih.');
+  function saveKasirTx() {
+    const tpId = document.getElementById('kTerapis').value;
+    const tp = state.terapis.find(t => t.id === tpId);
+    if (!tp) {
+      alert('Tambahkan atau aktifkan terapis terlebih dahulu di menu Data Terapis & Biaya.');
       return;
     }
-
-    const totalOmzet = srv.price + fnb;
-    const houseShare = srv.houseCut;
-    const terapisIncome = srv.price - srv.houseCut;
-
+    const guest = document.getElementById('kGuest').value.trim() || 'Tamu';
+    const srvSel = document.getElementById('kService');
+    const serviceName = srvSel.value !== '' && state.services[srvSel.value]
+      ? state.services[srvSel.value].name : 'Layanan Spa';
+    const duration = Math.max(1, Number(document.getElementById('kDuration').value || 60));
+    const price = Number(document.getElementById('kPrice').value || 0);
+    const houseCut = Number(document.getElementById('kHouseCut').value || 0);
+    const fnb = Number(document.getElementById('kFnb').value || 0);
+    const total = price + fnb;
+    const terapisIncome = Math.max(0, price - houseCut);
     const now = new Date();
-    const timeStr = now.toTimeString().slice(0, 5);
-    const newTx = {
-      id: 'TRX-' + (1001 + appState.transactions.length),
-      date: getTodayLocal(),
-      time: timeStr,
+
+    const tx = {
+      id: 'TRX-' + (state.transactions.length + 1),
+      date: todayStr(),
+      time: now.toTimeString().slice(0, 5),
       guest,
       terapisId: tp.id,
       terapisAlias: tp.alias,
-      serviceName: srv.name,
-      fnb,
-      totalOmzet,
-      houseShare,
+      serviceName,
+      total,
       terapisIncome,
-      method
+      houseCut
     };
 
-    appState.transactions.unshift(newTx);
-    appState.activeTimers.push({
+    state.transactions.unshift(tx);
+    state.timers.push({
       id: 'TMR-' + Date.now(),
       guest,
       terapis: tp.alias,
-      service: srv.name,
-      endTime: Date.now() + srv.duration * 60000,
-      alerted: false
+      endAt: Date.now() + duration * 60000,
+      notified: false
     });
 
-    saveState();
-    syncToGoogleSheets('addTransaction', newTx);
-    document.getElementById('txGuest').value = '';
-    document.getElementById('txFnb').value = 0;
-    document.getElementById('txPaid').value = 0;
-    calculatePosTotal();
+    persist();
+    pushSheet('addTransaction', tx);
     renderTimers();
-    alert('Transaksi ' + newTx.id + ' berhasil disimpan & timer sesi dimulai!');
+    alert('Transaksi tersimpan.');
   }
 
-  function announceNewSessionFromKasir() {
-    const tpId = document.getElementById('txTerapis').value;
-    const tp = appState.terapis.find(t => t.id === tpId);
-    const guest = document.getElementById('txGuest').value.trim() || 'tamu';
-    navigateTo('announcer');
+  function sendToAnnouncerFromKasir() {
+    const tpId = document.getElementById('kTerapis').value;
+    const tp = state.terapis.find(t => t.id === tpId);
+    const guest = document.getElementById('kGuest').value.trim() || 'tamu';
+    openPage('announcer');
     if (tp) {
-      document.getElementById('announcerTerapisSelect').value = tp.alias;
-      document.getElementById('announcerText').value =
-        `Perhatian. Kepada terapis ${tp.alias}, dimohon segera menuju ke meja resepsionis untuk mendampingi ${guest}. Sekali lagi, kepada terapis ${tp.alias}, dimohon segera menuju ke meja resepsionis. Terima kasih.`;
-      broadcastAirportAnnouncement();
+      document.getElementById('annTerapis').value = tp.alias;
+      document.getElementById('annText').value =
+        `Perhatian. Kepada terapis ${tp.alias}, dimohon segera menuju meja resepsionis untuk layanan ${guest}. Sekali lagi, kepada terapis ${tp.alias}, dimohon segera menuju meja resepsionis. Terima kasih.`;
+      playFullAnnouncement();
     }
   }
 
   function renderTimers() {
-    const grid = document.getElementById('activeTimersGrid');
-    if (appState.activeTimers.length === 0) {
-      grid.innerHTML = '<div style="color:var(--text-muted); font-size:13px;">Tidak ada sesi terapi yang sedang berjalan.</div>';
+    const box = document.getElementById('timerList');
+    if (!state.timers.length) {
+      box.innerHTML = '<div style="font-size:12px; color:var(--muted);">Belum ada timer aktif.</div>';
       return;
     }
-
-    grid.innerHTML = appState.activeTimers.map(tmr => {
-      const diff = tmr.endTime - Date.now();
-      const mins = Math.max(0, Math.floor(diff / 60000));
-      const secs = Math.max(0, Math.floor((diff % 60000) / 1000));
-      const formatted = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
-      const cls = diff <= 0 ? 'done' : (mins <= 5 ? 'warning' : '');
-
-      if (diff <= 0 && !tmr.alerted) {
-        tmr.alerted = true;
-        saveState();
-        playTimerAlertBeep(false);
+    box.innerHTML = state.timers.map(tm => {
+      const rem = tm.endAt - Date.now();
+      const m = Math.max(0, Math.floor(rem / 60000));
+      const s = Math.max(0, Math.floor((rem % 60000) / 1000));
+      const txt = rem <= 0 ? 'SELESAI' : `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      if (rem <= 0 && !tm.notified) {
+        tm.notified = true;
+        persist();
+        ringAlert(false);
       }
-
       return `
-        <div class="timer-card">
+        <div class="timer-item">
           <div>
-            <div style="font-weight:700; font-size:14px;">${tmr.guest}</div>
-            <div style="font-size:12px; color:var(--text-muted);">Terapis: <strong>${tmr.terapis}</strong> • ${tmr.service}</div>
+            <div style="font-weight:700; font-size:13px;">${tm.guest}</div>
+            <div style="font-size:11px; color:var(--muted);">Terapis: ${tm.terapis}</div>
           </div>
           <div style="text-align:right;">
-            <div class="timer-clock ${cls}">${diff <= 0 ? 'SELESAI' : formatted}</div>
-            <button class="btn" style="padding:3px 8px; font-size:11px; margin-top:4px;" onclick="removeTimer('${tmr.id}')">Tutup</button>
+            <div class="clock ${rem <= 0 ? 'done' : ''}">${txt}</div>
+            <button class="btn" style="padding:3px 7px; font-size:11px; margin-top:4px;" onclick="delTimer('${tm.id}')">Hapus</button>
           </div>
         </div>
       `;
     }).join('');
   }
 
-  function removeTimer(id) {
-    appState.activeTimers = appState.activeTimers.filter(t => t.id !== id);
-    saveState();
+  function delTimer(id) {
+    state.timers = state.timers.filter(t => t.id !== id);
+    persist();
     renderTimers();
   }
 
   setInterval(() => {
-    if (!document.getElementById('view-kasir').classList.contains('hidden')) {
+    if (!document.getElementById('page-kasir').classList.contains('hidden')) {
       renderTimers();
     }
   }, 1000);
 
-  function renderMasterData() {
-    document.getElementById('expDate').value = getTodayLocal();
-    const tpBody = document.getElementById('masterTerapisBody');
-    tpBody.innerHTML = appState.terapis.map(t => `
-      <tr>
-        <td>${t.id}</td>
-        <td><strong>${t.alias}</strong></td>
-        <td>${t.fullName}</td>
-        <td>${t.dob}</td>
-        <td><span class="badge ${t.status === 'Aktif' ? 'badge-active' : 'badge-off'}">${t.status}</span></td>
-        <td>
-          <button class="btn" style="padding:4px 9px; font-size:12px;" onclick="toggleTerapisStatus('${t.id}')">
-            Set ${t.status === 'Aktif' ? 'Off' : 'Aktif'}
-          </button>
-        </td>
-      </tr>
-    `).join('');
-
-    const expBody = document.getElementById('expenseTableBody');
-    expBody.innerHTML = appState.expenses.map(e => `
-      <tr>
-        <td>${e.date}</td>
-        <td>${e.desc}</td>
-        <td class="text-right" style="color:#f87171; font-weight:600;">${formatRupiah(e.amount)}</td>
-      </tr>
-    `).join('');
+  /* MUTE SUARA PERINGATAN */
+  function applyMuteUI() {
+    const btn = document.getElementById('muteBtn');
+    if (state.muted) {
+      btn.className = 'btn btn-mute-off';
+      btn.textContent = '🔇 Suara Peringatan: Mute';
+    } else {
+      btn.className = 'btn btn-mute-on';
+      btn.textContent = '🔊 Suara Peringatan: Aktif';
+    }
   }
 
-  function addTerapis() {
-    const fullName = document.getElementById('newTpFull').value.trim();
-    const alias = document.getElementById('newTpAlias').value.trim();
-    const dob = document.getElementById('newTpDob').value.trim() || '-';
-    const status = document.getElementById('newTpStatus').value;
+  function toggleMute() {
+    state.muted = !state.muted;
+    persist();
+    applyMuteUI();
+  }
 
-    if (!fullName || !alias) {
-      alert('Nama lengkap dan nama alias terapis wajib diisi.');
+  function ringAlert(force) {
+    if (state.muted && !force) return;
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [784, 1046.5, 784].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.25);
+      gain.gain.setValueAtTime(0.25, ctx.currentTime + i * 0.25);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.25 + 0.22);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.25);
+      osc.stop(ctx.currentTime + i * 0.25 + 0.23);
+    });
+  }
+
+  function testAlertSound() {
+    if (state.muted) {
+      alert('Suara peringatan sedang dalam posisi Mute.');
       return;
     }
+    ringAlert(true);
+  }
 
-    const newTp = {
-      id: 'TRP-0' + (appState.terapis.length + 1),
-      fullName,
-      alias,
-      dob,
-      status
+  /* ANNOUNCER BANDARA */
+  let annCtx = null;
+  function getAnnCtx() {
+    if (!annCtx) annCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (annCtx.state === 'suspended') annCtx.resume();
+    return annCtx;
+  }
+
+  function playChimeSeq(notes, stepSec) {
+    return new Promise(resolve => {
+      const ctx = getAnnCtx();
+      notes.forEach((f, idx) => {
+        const t = ctx.currentTime + idx * stepSec;
+        const dur = idx === notes.length - 1 ? 1.25 : 0.75;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.3, t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur);
+      });
+      setTimeout(resolve, notes.length * stepSec * 1000 + 500);
+    });
+  }
+
+  function playIntroChime() {
+    return playChimeSeq([349.23, 440.00, 523.25, 698.46], 0.4);
+  }
+
+  function playOutroChime() {
+    return playChimeSeq([523.25, 440.00, 349.23], 0.38);
+  }
+
+  function speakText(text) {
+    return new Promise(resolve => {
+      if (!('speechSynthesis' in window)) { resolve(); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'id-ID';
+      const style = document.getElementById('annStyle').value;
+      if (style === 'wibawa') { u.pitch = 0.88; u.rate = 0.87; }
+      else if (style === 'tegas') { u.pitch = 0.85; u.rate = 0.94; }
+      else { u.pitch = 1.0; u.rate = 0.9; }
+      u.volume = 1;
+      const v = window.speechSynthesis.getVoices().find(x => x.lang.toLowerCase().includes('id'));
+      if (v) u.voice = v;
+      u.onend = resolve;
+      u.onerror = resolve;
+      window.speechSynthesis.speak(u);
+    });
+  }
+
+  async function playFullAnnouncement() {
+    const text = document.getElementById('annText').value.trim();
+    if (!text) return;
+    const st = document.getElementById('annStatus');
+    st.textContent = 'Memutar nada pembuka...';
+    await playIntroChime();
+    st.textContent = 'Membacakan pengumuman...';
+    await speakText(text);
+    st.textContent = 'Memutar nada penutup...';
+    await playOutroChime();
+    st.textContent = 'Selesai disiarkan.';
+
+    if (!state.announcements.includes(text)) {
+      state.announcements.unshift(text);
+      state.announcements = state.announcements.slice(0, 8);
+      persist();
+      renderAnnouncerPage();
+    }
+  }
+
+  function stopAnnouncer() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    document.getElementById('annStatus').textContent = 'Dihentikan.';
+  }
+
+  function useTemplate(kind) {
+    const tp = document.getElementById('annTerapis').value || 'terapis';
+    const map = {
+      panggil: `Perhatian. Kepada terapis ${tp}, dimohon segera menuju meja resepsionis. Sekali lagi, kepada terapis ${tp}, dimohon segera menuju meja resepsionis. Terima kasih.`,
+      ruang: `Perhatian. Kepada terapis ${tp}, dimohon mempersiapkan ruang terapi. Terima kasih.`,
+      selesai: `Perhatian. Sesi layanan atas nama terapis ${tp} segera berakhir. Terima kasih.`,
+      tutup: `Perhatian kepada seluruh staf. Jam operasional segera berakhir. Terima kasih.`
     };
-    appState.terapis.push(newTp);
-    saveState();
-    syncToGoogleSheets('addTerapis', newTp);
-    document.getElementById('newTpFull').value = '';
-    document.getElementById('newTpAlias').value = '';
-    document.getElementById('newTpDob').value = '';
-    renderMasterData();
-    populateTerapisDropdowns();
+    document.getElementById('annText').value = map[kind] || '';
   }
 
-  function toggleTerapisStatus(id) {
-    const tp = appState.terapis.find(t => t.id === id);
-    if (tp) {
-      tp.status = tp.status === 'Aktif' ? 'Off' : 'Aktif';
-      saveState();
-      renderMasterData();
-      populateTerapisDropdowns();
-    }
-  }
+  function renderAnnouncerPage() {
+    const sel = document.getElementById('annTerapis');
+    sel.innerHTML = state.terapis.length
+      ? state.terapis.map(t => `<option value="${t.alias}">${t.alias}</option>`).join('')
+      : '<option value="">-- Belum ada terapis --</option>';
 
-  function addExpense() {
-    const date = document.getElementById('expDate').value || getTodayLocal();
-    const desc = document.getElementById('expDesc').value.trim();
-    const amount = Number(document.getElementById('expAmount').value || 0);
-
-    if (!desc || amount <= 0) {
-      alert('Isi keterangan dan nominal pengeluaran dengan benar.');
+    const hist = document.getElementById('annHistory');
+    if (!state.announcements.length) {
+      hist.innerHTML = '<div style="font-size:12px; color:var(--muted);">Belum ada riwayat pengumuman.</div>';
       return;
     }
-
-    const newExp = { id: 'EXP-' + Date.now(), date, desc, amount };
-    appState.expenses.unshift(newExp);
-    saveState();
-    syncToGoogleSheets('addExpense', newExp);
-    document.getElementById('expDesc').value = '';
-    document.getElementById('expAmount').value = '';
-    renderMasterData();
+    hist.innerHTML = state.announcements.map((a, i) => `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--bg); padding:9px 11px; border-radius:8px; border:1px solid var(--border);">
+        <span style="font-size:12px;">${a}</span>
+        <button class="btn btn-blue" onclick="replayAnn(${i})">Siarkan</button>
+      </div>
+    `).join('');
   }
 
-  function openConfigModal() {
-    document.getElementById('gasUrlInput').value = appState.gasUrl || '';
-    document.getElementById('configModal').classList.remove('hidden');
+  function replayAnn(i) {
+    document.getElementById('annText').value = state.announcements[i];
+    playFullAnnouncement();
   }
 
-  function closeConfigModal() {
-    document.getElementById('configModal').classList.add('hidden');
-  }
+  /* MASTER DATA */
+  function renderMasterPage() {
+    document.getElementById('mExpDate').value = todayStr();
+    const body = document.getElementById('mTpBody');
+    if (!state.terapis.length) {
+      body.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">Belum ada data terapis.</td></tr>';
+    } else {
+      body.innerHTML = state.terapis.map(t => `
+        <tr>
+          <td>${t.id}</td>
+          <td><strong>${t.alias}</strong></td>
+          <td>${t.fullName}</td>
+          <td>${t.status}</td>
+          <td><button class="btn" onclick="flipTpStatus('${t.id}')">Ubah Status</button></td>
+        </tr>
+      `).join('');
+    }
 
-  function saveGasUrl() {
-    appState.gasUrl = document.getElementById('gasUrlInput').value.trim();
-    saveState();
-    closeConfigModal();
-    if (appState.gasUrl) {
-      syncFromGoogleSheets();
+    const expBody = document.getElementById('mExpBody');
+    if (!state.expenses.length) {
+      expBody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--muted);">Belum ada pengeluaran.</td></tr>';
+    } else {
+      expBody.innerHTML = state.expenses.map(e => `
+        <tr>
+          <td>${e.date}</td>
+          <td>${e.desc}</td>
+          <td class="num">${rp(e.amount)}</td>
+        </tr>
+      `).join('');
     }
   }
 
-  async function syncToGoogleSheets(action, payload) {
-    if (!appState.gasUrl) return;
+  function addMasterTerapis() {
+    const fullName = document.getElementById('mTpFull').value.trim();
+    const alias = document.getElementById('mTpAlias').value.trim();
+    const status = document.getElementById('mTpStatus').value;
+    if (!fullName || !alias) return;
+
+    const item = { id: 'TP-' + (state.terapis.length + 1), fullName, alias, status };
+    state.terapis.push(item);
+    persist();
+    pushSheet('addTerapis', item);
+    document.getElementById('mTpFull').value = '';
+    document.getElementById('mTpAlias').value = '';
+    renderMasterPage();
+  }
+
+  function flipTpStatus(id) {
+    const t = state.terapis.find(x => x.id === id);
+    if (!t) return;
+    t.status = t.status === 'Aktif' ? 'Off' : 'Aktif';
+    persist();
+    renderMasterPage();
+  }
+
+  function addMasterService() {
+    const name = document.getElementById('mSrvName').value.trim();
+    const duration = Math.max(1, Number(document.getElementById('mSrvDur').value || 60));
+    const price = Number(document.getElementById('mSrvPrice').value || 0);
+    const houseCut = Number(document.getElementById('mSrvHouse').value || 0);
+    if (!name) return;
+
+    state.services.push({ name, duration, price, houseCut });
+    persist();
+    document.getElementById('mSrvName').value = '';
+    alert('Paket layanan ditambahkan.');
+  }
+
+  function addMasterExpense() {
+    const date = document.getElementById('mExpDate').value || todayStr();
+    const desc = document.getElementById('mExpDesc').value.trim();
+    const amount = Number(document.getElementById('mExpAmount').value || 0);
+    if (!desc || amount <= 0) return;
+
+    const exp = { id: 'EXP-' + Date.now(), date, desc, amount };
+    state.expenses.unshift(exp);
+    persist();
+    pushSheet('addExpense', exp);
+    document.getElementById('mExpDesc').value = '';
+    document.getElementById('mExpAmount').value = 0;
+    renderMasterPage();
+  }
+
+  /* GOOGLE SHEETS SYNC */
+  function openSheetModal() {
+    document.getElementById('sheetUrlInput').value = state.sheetUrl || '';
+    document.getElementById('sheetModal').classList.remove('hidden');
+  }
+
+  function closeSheetModal() {
+    document.getElementById('sheetModal').classList.add('hidden');
+  }
+
+  function saveSheetUrl() {
+    state.sheetUrl = document.getElementById('sheetUrlInput').value.trim();
+    persist();
+    closeSheetModal();
+    if (state.sheetUrl) pullSheet();
+  }
+
+  async function pushSheet(action, payload) {
+    if (!state.sheetUrl) return;
     try {
-      document.getElementById('syncStatusText').textContent = 'Menyinkronkan ke Google Sheets...';
-      await fetch(appState.gasUrl, {
+      await fetch(state.sheetUrl, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action, payload })
       });
-      document.getElementById('syncStatusText').textContent = 'Tersinkron ke Google Sheets • ' + new Date().toTimeString().slice(0, 5);
-    } catch (e) {
-      document.getElementById('syncStatusText').textContent = 'Tersimpan di Cache Lokal (Offline)';
-    }
+    } catch (_) {}
   }
 
-  async function syncFromGoogleSheets() {
-    if (!appState.gasUrl) return;
+  async function pullSheet() {
+    if (!state.sheetUrl) return;
     try {
-      document.getElementById('syncStatusText').textContent = 'Mengambil data dari Google Sheets...';
-      const res = await fetch(appState.gasUrl + '?action=getAll');
-      const data = await res.json();
-      if (data.terapis && data.terapis.length) appState.terapis = data.terapis;
-      if (data.transactions && data.transactions.length) appState.transactions = data.transactions;
-      if (data.expenses && data.expenses.length) appState.expenses = data.expenses;
-      saveState();
-      renderDashboard();
-      document.getElementById('syncStatusText').textContent = 'Google Sheets Terhubung • ' + new Date().toTimeString().slice(0, 5);
-    } catch (e) {
-      document.getElementById('syncStatusText').textContent = 'Gagal terhubung ke Sheets — Menggunakan Cache Lokal';
-    }
+      const r = await fetch(state.sheetUrl + '?action=getAll');
+      const d = await r.json();
+      if (Array.isArray(d.terapis)) state.terapis = d.terapis;
+      if (Array.isArray(d.transactions)) state.transactions = d.transactions;
+      if (Array.isArray(d.expenses)) state.expenses = d.expenses;
+      persist();
+    } catch (_) {}
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    const today = getTodayLocal();
-    document.getElementById('dashStartDate').value = today;
-    document.getElementById('dashEndDate').value = today;
-    document.getElementById('tpStartDate').value = today;
-    document.getElementById('tpEndDate').value = today;
-    document.getElementById('roleSelect').value = appState.role || 'pengelola';
-
-    updateMuteButtonUI();
-    populateTerapisDropdowns();
-    renderDashboard();
-
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.getVoices();
-    }
+    const t = todayStr();
+    document.getElementById('dashFrom').value = t;
+    document.getElementById('dashTo').value = t;
+    document.getElementById('tpFrom').value = t;
+    document.getElementById('tpTo').value = t;
+    if (state.session) bootApp();
+    if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
   });
 </script>
 </body>
