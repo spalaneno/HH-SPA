@@ -3,2068 +3,1658 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy House Spa Bitung - Sistem Operasional & POS</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Happy House Spa Bitung — Kasir, Dashboard & Announcer</title>
   <style>
-    body {
-      background: linear-gradient(165deg, #ffffff 0%, #f2f8fd 50%, #e3f1fc 100%);
-      color: #0f2942;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #d97706;
+      --primary-hover: #b45309;
+      --accent: #0ea5e9;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius: 12px;
     }
-    .font-serif-brand { font-family: 'Playfair Display', Georgia, serif; }
-    .card {
-      background-color: #ffffff;
-      border: 1px solid #dbeafe;
-      border-radius: 1.5rem;
-      box-shadow: 0 10px 28px -10px rgba(15, 41, 66, 0.07), 0 2px 8px -2px rgba(2, 132, 199, 0.05);
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 48px; }
+
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
-    .spa-menu-card {
-      background: #ffffff;
-      border: 1.5px solid #dbeafe;
-      border-radius: 1.65rem;
-      box-shadow: 0 10px 24px -8px rgba(15, 41, 66, 0.08), 0 2px 6px rgba(14, 116, 144, 0.04);
-      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    .header-top {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .spa-menu-card:hover {
-      transform: translateY(-4px);
-      border-color: #38bdf8;
-      background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
-      box-shadow: 0 18px 34px -10px rgba(2, 132, 199, 0.16);
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 18px; color: #fff; letter-spacing: 1px;
     }
-    .spa-menu-card:active { transform: scale(0.97); }
-    .hero-ocean {
-      background: linear-gradient(135deg, #0d2b45 0%, #154c79 55%, #0284c7 100%);
-      box-shadow: 0 16px 34px -12px rgba(13, 43, 69, 0.3);
+    .brand h1 { font-size: 17px; font-weight: 700; color: #fbbf24; }
+    .brand p { font-size: 12px; color: var(--text-muted); }
+
+    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s ease;
     }
-    .input-modern {
-      background-color: #f8fbff;
-      border: 1.5px solid #cbd5e1;
-      color: #0f2942;
-      transition: all 0.18s ease;
-    }
-    .input-modern:focus {
+    .btn:hover { background: #334155; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); border-color: var(--success); color: #052e16; }
+    .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .btn-muted { background: #450a0a; border-color: #dc2626; color: #fecaca; }
+    .btn-unmuted { background: #064e3b; border-color: #10b981; color: #a7f3d0; }
+
+    select, input, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
       outline: none;
-      background-color: #ffffff;
-      border-color: #0284c7;
-      box-shadow: 0 0 0 3.5px rgba(2, 132, 199, 0.14);
     }
-    .numpad-btn {
-      background: #ffffff;
-      border: 1.5px solid #dbeafe;
-      border-radius: 0.95rem;
-      font-weight: 800;
-      font-size: 1.15rem;
-      padding: 0.85rem 0;
-      box-shadow: 0 2px 6px rgba(15, 41, 66, 0.04);
-      transition: all 0.1s;
-      user-select: none;
-    }
-    .numpad-btn:hover { border-color: #7dd3fc; background: #f0f9ff; }
-    .numpad-btn:active { transform: scale(0.95); background: #e0f2fe; }
+    select:focus, input:focus, textarea:focus { border-color: var(--primary); }
 
-    /* LOGO BEBAS TANPA KOTAK */
-    .logo-free {
-      object-fit: contain;
-      filter: drop-shadow(0 10px 18px rgba(13, 43, 69, 0.16));
-    }
+    .container { max-width: 1220px; margin: 18px auto; padding: 0 16px; }
 
-    /* THUMBNAIL TERAPIS DENGAN NAMA DI BAGIAN BAWAH FOTO (DI DALAM KOTAK) */
-    .terapis-thumb {
-      position: relative;
-      overflow: hidden;
-      border-radius: 1.35rem;
-      aspect-ratio: 3 / 4;
-      background: linear-gradient(160deg, #e0f2fe 0%, #bae6fd 100%);
-      transition: all 0.22s ease;
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .menu-card:hover, .menu-card.active {
+      border-color: var(--primary);
+      background: #232f45;
+      transform: translateY(-2px);
+    }
+    .menu-card .icon { font-size: 24px; }
+    .menu-card .title { font-size: 14px; font-weight: 700; }
+    .menu-card .desc { font-size: 12px; color: var(--text-muted); }
+
+    .submenu-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .submenu-title { font-size: 18px; font-weight: 700; color: #fbbf24; }
+
+    .filter-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      padding: 7px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
     }
-    .terapis-thumb:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 26px -8px rgba(2, 132, 199, 0.25);
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
     }
-    .terapis-thumb-overlay {
-      position: absolute;
-      inset-x: 0;
-      bottom: 0;
-      padding: 2.5rem 0.85rem 0.85rem 0.85rem;
-      background: linear-gradient(to top, rgba(8, 27, 46, 0.95) 0%, rgba(8, 27, 46, 0.72) 55%, rgba(8, 27, 46, 0) 100%);
+    .date-range-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
     }
+    .date-range-group label { font-size: 12px; color: var(--text-muted); }
 
-    @media print {
-      body * { visibility: hidden; }
-      #printArea, #printArea * { visibility: visible; }
-      #printArea {
-        position: fixed;
-        left: 0;
-        top: 0;
-        background: #ffffff !important;
-        color: #000000 !important;
-      }
-      #printArea.mode-thermal {
-        width: 58mm;
-        font-family: 'Courier New', Courier, monospace;
-        font-size: 11px;
-        line-height: 1.35;
-        padding: 4mm 2mm;
-      }
-      #printArea.mode-pdf {
-        width: 100%;
-        max-width: 180mm;
-        font-family: 'Plus Jakarta Sans', Arial, sans-serif;
-        font-size: 13px;
-        line-height: 1.5;
-        padding: 12mm;
-      }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
     }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: var(--primary);
+    }
+    .kpi-card.green::before { background: var(--success); }
+    .kpi-card.blue::before { background: var(--accent); }
+    .kpi-card.red::before { background: var(--danger); }
+    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-value { font-size: 22px; font-weight: 800; margin: 6px 0 4px; color: #fff; }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .panel h3 {
+      font-size: 15px;
+      margin-bottom: 12px;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-2); color: #cbd5e1; font-weight: 600; white-space: nowrap; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .text-right { text-align: right; }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .badge-active { background: rgba(16,185,129,0.18); color: #34d399; }
+    .badge-off { background: rgba(239,68,68,0.18); color: #f87171; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+    .airport-board {
+      background: linear-gradient(145deg, #0b1120, #172033);
+      border: 1px solid #38bdf8;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .airport-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      font-size: 13px;
+      color: #7dd3fc;
+      margin-bottom: 14px;
+    }
+    .pulse-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #38bdf8;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.4; }
+    }
+    .template-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .timer-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .timer-clock { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; color: #38bdf8; }
+    .timer-clock.warning { color: #f59e0b; }
+    .timer-clock.done { color: #ef4444; }
+
+    .hidden { display: none !important; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 200; padding: 16px;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 480px; width: 100%;
+      padding: 20px;
+    }
+    .modal h3 { margin-bottom: 12px; color: #fbbf24; }
   </style>
 </head>
-<body class="min-h-screen pb-16 antialiased selection:bg-sky-200 selection:text-slate-900">
+<body>
 
-  <!-- KONFIGURASI URL GOOGLE APPS SCRIPT -->
-  <script>
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbwkePL3qJv10v3ZIYVniQG2x-gPMLgm9-mXZNhApAUos0H86TUCa4XpUA6ag_UUrQ3EWA/exec";
-  </script>
-
-  <div id="printArea" class="hidden"></div>
-
-  <!-- INPUT FILE TERSEMBUNYI UNTUK FOTO THUMBNAIL TERAPIS -->
-  <input id="terapisPhotoPicker" type="file" accept="image/*" class="hidden" onchange="handleTerapisPhotoSelected(event)" />
-
-  <!-- NAVBAR PUTIH & BIRU ADEM (LOGO BEBAS TANPA KOTAK) -->
-  <header id="navbar" class="hidden sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sky-100 px-4 py-2.5 shadow-sm">
-    <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-2">
-      <div class="flex items-center gap-3">
-        <img src="Logo.png" onerror="this.style.display='none'" alt="Logo" class="h-11 w-auto max-w-[54px] logo-free shrink-0" />
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-serif-brand font-bold text-slate-900 text-base tracking-wide leading-tight">HAPPY HOUSE SPA</h1>
-            <span id="netStatusBadge" class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-sky-50 text-sky-700 border border-sky-200">● Online</span>
-          </div>
-          <p id="userBadge" class="text-xs text-slate-500 font-semibold"></p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button id="btnSyncQueue" onclick="syncOfflineQueue(true)" class="hidden px-3 py-1.5 bg-amber-50 border border-amber-300 text-amber-800 hover:bg-amber-100 rounded-xl text-xs font-bold transition">
-          ⏳ 0 Tertunda
-        </button>
-        <button onclick="loadData()" class="px-3.5 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-xl text-xs font-semibold transition">
-          ↻ Sync
-        </button>
-        <button onclick="logout()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold transition">
-          Keluar
-        </button>
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-logo">HH</div>
+      <div>
+        <h1>HAPPY HOUSE SPA BITUNG</h1>
+        <p id="syncStatusText">Mode Offline-First • Siap Digunakan</p>
       </div>
     </div>
-  </header>
 
-  <!-- 1. HALAMAN LOGIN (LOGO BEBAS TANPA KOTAK, BERSIH TANPA TULISAN PASSWORD) -->
-  <section id="loginView" class="max-w-md mx-auto px-4 pt-10 sm:pt-14">
-    <div class="card p-7 sm:p-9 text-center relative overflow-hidden">
-      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0d2b45] via-[#0284c7] to-[#38bdf8]"></div>
+    <div class="header-controls">
+      <select id="roleSelect" onchange="changeRole(this.value)" title="Pilih Peran Pengguna">
+        <option value="pengelola">Peran: Pengelola (Admin)</option>
+        <option value="kasir">Peran: Kasir</option>
+        <option value="resepsionis">Peran: Resepsionis</option>
+      </select>
 
-      <!-- LOGO BEBAS TANPA DIKURUNG KOTAK -->
-      <div class="mb-4 flex justify-center">
-        <img src="Logo.png" onerror="this.style.display='none'" alt="Logo Happy House Spa" class="h-32 w-auto max-w-[200px] logo-free" />
+      <button id="btnMuteToggle" class="btn btn-unmuted" onclick="toggleMuteAlert()">
+        🔊 Suara Peringatan: AKTIF
+      </button>
+
+      <button class="btn" onclick="openConfigModal()">⚙️ Sync Sheets</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div id="homeMenuGrid" class="menu-grid">
+    <div class="menu-card active" data-view="dashboard" onclick="navigateTo('dashboard')">
+      <div class="icon">📊</div>
+      <div class="title">Dashboard Pengelola</div>
+      <div class="desc">Omzet, setoran house, pengeluaran & rekap periode</div>
+    </div>
+
+    <div class="menu-card" data-view="terapisIncome" onclick="navigateTo('terapisIncome')">
+      <div class="icon">💆‍♀️</div>
+      <div class="title">Pendapatan Terapis</div>
+      <div class="desc">Rekap semua & per nama terapis (harian s/d custom)</div>
+    </div>
+
+    <div class="menu-card" data-view="kasir" onclick="navigateTo('kasir')">
+      <div class="icon">🧾</div>
+      <div class="title">Kasir & Timer Sesi</div>
+      <div class="desc">Input transaksi POS, hitung kembalian & alarm sesi</div>
+    </div>
+
+    <div class="menu-card" data-view="announcer" onclick="navigateTo('announcer')">
+      <div class="icon">🎙️</div>
+      <div class="title">Announcer Bandara</div>
+      <div class="desc">Pengumuman suara berwibawa + chime pembuka/penutup</div>
+    </div>
+
+    <div class="menu-card" data-view="masterData" onclick="navigateTo('masterData')">
+      <div class="icon">🗂️</div>
+      <div class="title">Master Terapis & Biaya</div>
+      <div class="desc">Kelola data terapis aktif & catatan pengeluaran</div>
+    </div>
+  </div>
+
+  <!-- VIEW 1: DASHBOARD PENGELOLA -->
+  <section id="view-dashboard">
+    <div class="submenu-bar">
+      <div class="submenu-title">📊 Dashboard Pengelola</div>
+      <button class="btn" onclick="scrollToMenu()">🏠 Menu Utama</button>
+    </div>
+
+    <div class="filter-box">
+      <div class="filter-pills" id="dashFilterPills">
+        <button class="pill active" onclick="setPeriodFilter('dash', 'daily', this)">Harian (Hari Ini)</button>
+        <button class="pill" onclick="setPeriodFilter('dash', 'weekly', this)">Mingguan (7 Hari)</button>
+        <button class="pill" onclick="setPeriodFilter('dash', 'monthly', this)">Bulan Berjalan</button>
+        <button class="pill" onclick="setPeriodFilter('dash', 'all', this)">Keseluruhan (All-Time)</button>
+        <button class="pill" onclick="setPeriodFilter('dash', 'custom', this)">Pilih Tanggal</button>
+      </div>
+      <div class="date-range-group">
+        <label>Dari:</label>
+        <input type="date" id="dashStartDate" onchange="onCustomDateChange('dash')" />
+        <label>Sampai:</label>
+        <input type="date" id="dashEndDate" onchange="onCustomDateChange('dash')" />
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Omzet Kotor</div>
+        <div class="kpi-value" id="kpiOmzet">Rp 0</div>
+        <div class="kpi-sub" id="kpiOmzetSub">0 Transaksi Layanan</div>
       </div>
 
-      <span class="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-sky-700 bg-sky-50 border border-sky-200 px-3 py-1 rounded-full mb-2">
-        Bitung • Massage
-      </span>
-      <h2 class="font-serif-brand text-2xl font-bold text-slate-900">Happy House Spa</h2>
-      <p class="text-xs text-slate-500 mt-1 mb-7">Sistem Operasional & Kasir</p>
+      <div class="kpi-card blue">
+        <div class="kpi-label">Setoran via House</div>
+        <div class="kpi-value" id="kpiSetoranHouse">Rp 0</div>
+        <div class="kpi-sub">Total penerimaan bagian house</div>
+      </div>
 
-      <form onsubmit="event.preventDefault(); handleLogin();" class="space-y-4 text-left">
-        <div>
-          <label class="text-xs font-semibold text-slate-600 block mb-1.5">Username</label>
-          <input id="loginUser" type="text" placeholder="Masukkan username" class="w-full px-4 py-3 input-modern rounded-xl text-sm font-medium" />
-        </div>
-        <div>
-          <label class="text-xs font-semibold text-slate-600 block mb-1.5">PIN Akses</label>
-          <input id="loginPin" type="password" inputmode="numeric" placeholder="••••" class="w-full px-4 py-3 input-modern rounded-xl text-sm font-medium tracking-widest" />
-        </div>
-        <div class="pt-1">
-          <button id="btnLogin" type="submit" class="w-full py-3.5 bg-gradient-to-r from-[#0d2b45] via-[#154c79] to-[#0284c7] hover:brightness-110 text-white font-bold rounded-xl text-sm shadow-md shadow-sky-900/15 transition">
-            Masuk
-          </button>
-        </div>
-      </form>
+      <div class="kpi-card red">
+        <div class="kpi-label">Pengeluaran Operasional</div>
+        <div class="kpi-value" id="kpiPengeluaran">Rp 0</div>
+        <div class="kpi-sub" id="kpiPengeluaranSub">0 Catatan Biaya</div>
+      </div>
+
+      <div class="kpi-card green">
+        <div class="kpi-label">Pendapatan Bersih House</div>
+        <div class="kpi-value" id="kpiNetIncome">Rp 0</div>
+        <div class="kpi-sub">Setoran House dikurangi Pengeluaran</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Aktif Terapis</div>
+        <div class="kpi-value" id="kpiAktifTerapis">0 / 0 Terapis</div>
+        <div class="kpi-sub">Terapis siap bertugas saat ini</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>
+        <span>Riwayat Transaksi Periode Terpilih</span>
+        <span style="font-size:12px; color:var(--text-muted);" id="dashPeriodLabel">Periode: Hari Ini</span>
+      </h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>No. Struk</th>
+              <th>Tamu</th>
+              <th>Terapis</th>
+              <th>Layanan & Tambahan</th>
+              <th class="text-right">Total Omzet</th>
+              <th class="text-right">Pendapatan Terapis</th>
+              <th class="text-right">Setoran via House</th>
+            </tr>
+          </thead>
+          <tbody id="dashTxTableBody"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
-  <!-- CONTAINER UTAMA SETELAH LOGIN -->
-  <main id="appContainer" class="hidden max-w-5xl mx-auto px-4 pt-6 space-y-6">
-
-    <!-- BANNER MODE OFFLINE -->
-    <div id="offlineBanner" class="hidden bg-sky-50 border border-sky-300 text-sky-950 px-4 py-3.5 rounded-2xl text-xs shadow-sm flex items-start gap-3">
-      <span class="text-lg leading-none">📡</span>
-      <div>
-        <strong class="text-sky-900 block font-bold">Mode Offline Aktif</strong>
-        <span class="text-sky-800">Aplikasi tetap berjalan normal menggunakan penyimpanan perangkat dan akan otomatis menyinkronkan data ke Google Sheets saat internet menyala.</span>
+  <!-- VIEW 2: PENDAPATAN TERAPIS (SEMUA & PER NAMA) -->
+  <section id="view-terapisIncome" class="hidden">
+    <div class="submenu-bar">
+      <div class="submenu-title">💆‍♀️ Rekap Pendapatan Terapis</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-success" onclick="exportTerapisCSV()">⬇️ Export CSV</button>
+        <button class="btn" onclick="navigateTo('dashboard')">⬅️ Kembali</button>
       </div>
     </div>
 
-    <!-- BERANDA LAUNCHER & CARD MENU -->
-    <div id="homeSection" class="space-y-5">
-      <div class="hero-ocean rounded-3xl p-6 text-white relative overflow-hidden">
-        <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-200">Selamat Datang</span>
-            <h2 id="homeWelcomeTitle" class="font-serif-brand text-2xl font-bold text-white mt-0.5">Happy House Spa</h2>
-            <p id="homeDateText" class="text-xs text-sky-100/90 mt-1">Operasional Harian</p>
-          </div>
-          <div class="flex items-center gap-2.5 sm:gap-3">
-            <div class="bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-2.5 rounded-2xl text-center min-w-[82px]">
-              <span class="text-[10px] uppercase tracking-wider text-sky-100 block">Terapis</span>
-              <span id="homeStatTerapis" class="text-xl font-extrabold text-sky-200">0</span>
-            </div>
-            <div class="bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-2.5 rounded-2xl text-center min-w-[82px]">
-              <span class="text-[10px] uppercase tracking-wider text-sky-100 block">Antrean</span>
-              <span id="homeStatAntrean" class="text-xl font-extrabold text-white">0</span>
-            </div>
-            <div class="bg-white/15 backdrop-blur-md border border-white/20 px-3.5 py-2.5 rounded-2xl text-center min-w-[82px]">
-              <span class="text-[10px] uppercase tracking-wider text-sky-100 block">Selesai</span>
-              <span id="homeStatSelesai" class="text-xl font-extrabold text-amber-200">0</span>
-            </div>
-          </div>
-        </div>
+    <div class="filter-box">
+      <div class="filter-pills" id="tpFilterPills">
+        <button class="pill active" onclick="setPeriodFilter('tp', 'daily', this)">Harian</button>
+        <button class="pill" onclick="setPeriodFilter('tp', 'weekly', this)">Mingguan</button>
+        <button class="pill" onclick="setPeriodFilter('tp', 'monthly', this)">Bulan Berjalan</button>
+        <button class="pill" onclick="setPeriodFilter('tp', 'all', this)">Keseluruhan</button>
+        <button class="pill" onclick="setPeriodFilter('tp', 'custom', this)">Rentang Tanggal</button>
       </div>
 
-      <div class="flex items-center justify-between px-1">
-        <h3 class="text-xs font-extrabold uppercase tracking-widest text-slate-500">Menu Layanan & Operasional</h3>
-        <span class="text-[11px] text-sky-700 font-semibold">Pilih kartu menu</span>
+      <div class="date-range-group">
+        <label>Dari:</label>
+        <input type="date" id="tpStartDate" onchange="onCustomDateChange('tp')" />
+        <label>Sampai:</label>
+        <input type="date" id="tpEndDate" onchange="onCustomDateChange('tp')" />
+        <label>Nama Terapis:</label>
+        <select id="tpNameFilter" onchange="renderTerapisIncome()">
+          <option value="ALL">-- Semua Terapis --</option>
+        </select>
       </div>
-
-      <div id="menuGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
     </div>
 
-    <!-- PANEL BARU: TERAPIS HARI INI (PILIH TERAPIS BERTUGAS & THUMBNAIL FOTO + NAMA OVERLAY DI BAWAH) -->
-    <section id="panelTerapis" class="hidden space-y-5">
-      <div class="card p-5 flex flex-wrap justify-between items-center gap-3">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Roster & Galeri Terapis</span>
-          <h3 class="font-serif-brand font-bold text-slate-900 text-xl">Terapis Hadir Hari Ini</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Klik kartu thumbnail untuk memilih terapis bertugas hari ini</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <span id="badgeTerapisHadirCount" class="text-xs bg-sky-100 text-sky-900 border border-sky-200 px-3 py-1.5 rounded-xl font-extrabold">
-            0 Terapis Hadir
-          </span>
-          <button onclick="showHome()" class="text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-800 px-3.5 py-2 rounded-xl border border-sky-200 transition">
-            ← Menu Utama
-          </button>
-        </div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Filter Terapis</div>
+        <div class="kpi-value" id="tpSelectedTitle" style="font-size:18px;">Semua Terapis</div>
+        <div class="kpi-sub" id="tpPeriodSubtitle">Periode: Hari Ini</div>
       </div>
-
-      <!-- KONTROL PILIH CEPAT TERAPIS HARI INI -->
-      <div class="card p-4 sm:p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-          <span class="text-xs font-bold text-slate-700">Daftar Nama Terapis Terdaftar (Klik untuk Aktifkan / Nonaktifkan Hari Ini):</span>
-          <div class="flex items-center gap-2">
-            <button onclick="setAllTerapisToday(true)" class="px-3 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-lg text-xs font-bold transition">
-              Pilih Semua
-            </button>
-            <button onclick="setAllTerapisToday(false)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-lg text-xs font-semibold transition">
-              Reset Pilihan
-            </button>
-          </div>
-        </div>
-
-        <!-- BARIS CHIP NAMA TERAPIS -->
-        <div id="terapisQuickChips" class="flex flex-wrap gap-2"></div>
-
-        <!-- GRID THUMBNAIL TERAPIS (FOTO PENUH + NAMA MENIMPA BAGIAN BAWAH FOTO DI DALAM THUMBNAIL) -->
-        <div id="terapisThumbnailGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 pt-2"></div>
+      <div class="kpi-card blue">
+        <div class="kpi-label">Total Sesi Terlayani</div>
+        <div class="kpi-value" id="tpTotalSesi">0 Sesi</div>
+        <div class="kpi-sub">Jumlah tamu yang ditangani</div>
       </div>
-    </section>
-
-    <!-- PANEL A: INPUT TAMU BARU -->
-    <section id="panelGuest" class="hidden card p-6 space-y-5 max-w-2xl mx-auto">
-      <div class="flex justify-between items-center border-b border-sky-100 pb-4">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Resepsionis</span>
-          <h3 class="font-serif-brand font-bold text-slate-900 text-xl">Input Tamu Masuk</h3>
-        </div>
-        <button onclick="showHome()" class="text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-800 px-3.5 py-2 rounded-xl border border-sky-200 transition">
-          ← Menu Utama
-        </button>
+      <div class="kpi-card green">
+        <div class="kpi-label">Total Pendapatan Terapis</div>
+        <div class="kpi-value" id="tpTotalHak">Rp 0</div>
+        <div class="kpi-sub">Akumulasi pemasukan terapis</div>
       </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label class="text-xs font-semibold text-slate-600 block mb-1.5">Nomor Urut Tamu (Otomatis Terkunci)</label>
-          <input id="inNomorTamu" type="text" readonly class="w-full px-4 py-3 bg-sky-50/80 border border-sky-200 rounded-xl text-sm font-extrabold text-sky-900 cursor-not-allowed select-none" />
-        </div>
-        <div>
-          <label class="text-xs font-semibold text-slate-600 block mb-1.5">Nama Alias / Panggilan (Opsional)</label>
-          <input id="inAliasTamu" type="text" placeholder="Kosongkan jika tidak perlu..." class="w-full px-4 py-3 input-modern rounded-xl text-sm" />
-        </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Setoran via House</div>
+        <div class="kpi-value" id="tpTotalHouse">Rp 0</div>
+        <div class="kpi-sub">Kontribusi setoran ke house</div>
       </div>
+    </div>
 
-      <div>
-        <label class="text-xs font-semibold text-slate-600 block mb-1.5">Pilih Treatment Utama</label>
-        <select id="inTreatment" class="w-full px-4 py-3 input-modern rounded-xl text-sm font-medium"></select>
+    <div class="panel" id="tpSummaryPanel">
+      <h3>Rekapitulasi Per Nama Terapis</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Terapis (Alias)</th>
+              <th>Nama Lengkap</th>
+              <th>Status</th>
+              <th class="text-right">Jumlah Sesi</th>
+              <th class="text-right">Total Omzet</th>
+              <th class="text-right">Pendapatan Terapis</th>
+              <th class="text-right">Setoran via House</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tpSummaryBody"></tbody>
+        </table>
       </div>
+    </div>
 
-      <div>
-        <div class="flex justify-between items-center mb-1.5">
-          <label class="text-xs font-semibold text-slate-600">Pilih Terapis (Nama Alias)</label>
-          <span id="infoTerapisDutyNote" class="text-[11px] font-semibold text-sky-700"></span>
-        </div>
-        <select id="inTerapis" class="w-full px-4 py-3 input-modern rounded-xl text-sm font-medium"></select>
-        <p id="msgTerapisKosong" class="hidden text-xs text-amber-800 font-medium mt-1.5 bg-amber-50 px-3 py-2 rounded-lg border border-amber-300">
-          Belum ada terapis aktif. Tambahkan data terapis terlebih dahulu di menu Dashboard.
-        </p>
+    <div class="panel">
+      <h3>
+        <span id="tpDetailHeading">Rincian Transaksi Pemasukan Terapis</span>
+        <button id="btnResetTerapisFilter" class="btn hidden" onclick="resetTerapisNameFilter()">Tampilkan Semua Terapis</button>
+      </h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal & Jam</th>
+              <th>No. Struk</th>
+              <th>Nama Terapis</th>
+              <th>Nama Tamu</th>
+              <th>Paket Layanan</th>
+              <th class="text-right">Tarif</th>
+              <th class="text-right">Pendapatan Terapis</th>
+              <th class="text-right">Setoran via House</th>
+            </tr>
+          </thead>
+          <tbody id="tpDetailBody"></tbody>
+        </table>
       </div>
+    </div>
+  </section>
 
-      <button id="btnMulaiLayanan" onclick="submitTamuBaru()" class="w-full py-3.5 bg-gradient-to-r from-[#0d2b45] via-[#154c79] to-[#0284c7] hover:brightness-110 text-white font-bold rounded-xl text-sm shadow-md shadow-sky-700/15 transition">
-        ✓ Mulai Layanan Pijat
-      </button>
-    </section>
-
-    <!-- PANEL B: MESIN KASIR POS -->
-    <section id="panelKasir" class="hidden space-y-5">
-      <div class="card p-4 sm:p-5 flex flex-wrap justify-between items-center gap-3">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Point of Sale</span>
-          <h3 class="font-serif-brand font-bold text-slate-900 text-xl">Kasir & Pembayaran Tamu</h3>
-        </div>
-        <div class="flex items-center gap-2.5">
-          <label class="flex items-center gap-2 bg-sky-50 px-3.5 py-2 rounded-xl border border-sky-200 cursor-pointer text-xs font-semibold text-slate-700">
-            <input id="chkAutoThermal" type="checkbox" onchange="saveThermalPref()" class="w-4 h-4 accent-sky-600 rounded" />
-            <span>Auto-Thermal</span>
-          </label>
-          <button onclick="showHome()" class="text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-800 px-3.5 py-2 rounded-xl border border-sky-200 transition">
-            ← Menu Utama
-          </button>
-        </div>
+  <!-- VIEW 3: KASIR POS & TIMER SESI -->
+  <section id="view-kasir" class="hidden">
+    <div class="submenu-bar">
+      <div class="submenu-title">🧾 Kasir POS & Timer Sesi Terapi</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" onclick="testTimerAlertSound()">🔔 Tes Suara Peringatan</button>
+        <button class="btn" onclick="navigateTo('dashboard')">⬅️ Kembali</button>
       </div>
+    </div>
 
-      <div class="card p-4 sm:p-5 space-y-3">
-        <div class="flex justify-between items-center">
-          <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">1. Pilih Tamu dari Antrean Layanan</span>
-          <span id="badgeAntreanCount" class="text-xs bg-sky-100 text-sky-800 border border-sky-200 px-2.5 py-0.5 rounded-full font-bold">0 Tamu</span>
+    <div class="panel">
+      <h3>
+        <span>⏱️ Monitor Sesi Terapi Berjalan</span>
+        <span style="font-size:12px; color:var(--text-muted);" id="muteHintText">Suara peringatan aktif saat sesi selesai</span>
+      </h3>
+      <div class="timer-grid" id="activeTimersGrid"></div>
+    </div>
+
+    <div class="panel">
+      <h3>➕ Input Transaksi Baru</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nama Tamu / Nomor Room</label>
+          <input type="text" id="txGuest" placeholder="Contoh: Bpk. Andre / Room 2" />
         </div>
-        <div id="listAntrean" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-      </div>
-
-      <div id="posWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="card p-5 space-y-4">
-            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Keranjang Tagihan Aktif</span>
-                <h4 id="posTamuHeader" class="font-bold text-slate-900 text-base">Belum ada tamu dipilih</h4>
-              </div>
-              <span id="posTerapisBadge" class="hidden text-xs bg-sky-50 text-sky-800 border border-sky-200 px-3 py-1 rounded-full font-bold">Terapis: -</span>
-            </div>
-
-            <div id="posCartItems" class="space-y-2.5 min-h-[120px]">
-              <p class="text-xs text-slate-400 text-center py-8">Klik salah satu kartu tamu di atas untuk memuat keranjang tagihannya.</p>
-            </div>
-
-            <div class="pt-3 border-t border-slate-100 space-y-1.5 text-xs">
-              <div class="flex justify-between text-slate-500 font-medium">
-                <span>Treatment Utama</span>
-                <span id="posSubtotalTreatment" class="text-slate-700 font-semibold">Rp 0</span>
-              </div>
-              <div class="flex justify-between text-slate-500 font-medium">
-                <span>Tambahan Makanan & Minuman</span>
-                <span id="posSubtotalAddOn" class="text-slate-700 font-semibold">Rp 0</span>
-              </div>
-              <div class="flex justify-between items-center pt-2.5 border-t border-slate-200 text-base font-extrabold">
-                <span class="text-slate-800">TOTAL TAGIHAN</span>
-                <span id="posGrandTotal" class="text-sky-800 text-2xl">Rp 0</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="card p-5 space-y-3">
-            <div class="flex justify-between items-center">
-              <h4 class="text-xs font-bold text-sky-800 uppercase tracking-wider">2. Tambah Menu Makanan & Minuman</h4>
-              <span class="text-[11px] text-slate-400">Ketuk menu untuk tambah</span>
-            </div>
-            <div id="posMenuCatalog" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
-          </div>
+        <div class="form-group">
+          <label>Pilih Terapis Aktif</label>
+          <select id="txTerapis"></select>
         </div>
-
-        <div class="lg:col-span-5 card p-5 flex flex-col justify-between space-y-4">
-          <div class="space-y-3.5">
-            <div class="flex justify-between items-center border-b border-slate-100 pb-2.5">
-              <span class="text-xs font-bold text-sky-800 uppercase tracking-wider">3. Pembayaran & Kembalian</span>
-              <button onclick="setUangPas()" class="text-xs bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 px-3 py-1 rounded-lg font-bold transition">
-                Uang Pas
-              </button>
-            </div>
-
-            <div class="hero-ocean p-4 rounded-2xl space-y-2.5">
-              <div class="flex justify-between items-center">
-                <span class="text-xs text-sky-100 font-medium">Uang Diberikan:</span>
-                <span id="posCashDisplay" class="text-2xl font-bold text-white font-mono">Rp 0</span>
-              </div>
-              <div class="flex justify-between items-center pt-2.5 border-t border-white/15">
-                <span id="posChangeLabel" class="text-xs font-bold text-sky-100">Kembalian:</span>
-                <span id="posChangeDisplay" class="text-2xl font-bold text-amber-200 font-mono">Rp 0</span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-4 gap-2">
-              <button onclick="addQuickCash(50000)" class="py-2 bg-slate-50 hover:bg-sky-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700">+50rb</button>
-              <button onclick="addQuickCash(100000)" class="py-2 bg-slate-50 hover:bg-sky-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700">+100rb</button>
-              <button onclick="setExactQuickCash(150000)" class="py-2 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-xl text-xs font-bold text-sky-800">150rb</button>
-              <button onclick="setExactQuickCash(200000)" class="py-2 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-xl text-xs font-bold text-sky-800">200rb</button>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2">
-              <button onclick="pressNumpad('7')" class="numpad-btn text-slate-800">7</button>
-              <button onclick="pressNumpad('8')" class="numpad-btn text-slate-800">8</button>
-              <button onclick="pressNumpad('9')" class="numpad-btn text-slate-800">9</button>
-              <button onclick="pressNumpad('4')" class="numpad-btn text-slate-800">4</button>
-              <button onclick="pressNumpad('5')" class="numpad-btn text-slate-800">5</button>
-              <button onclick="pressNumpad('6')" class="numpad-btn text-slate-800">6</button>
-              <button onclick="pressNumpad('1')" class="numpad-btn text-slate-800">1</button>
-              <button onclick="pressNumpad('2')" class="numpad-btn text-slate-800">2</button>
-              <button onclick="pressNumpad('3')" class="numpad-btn text-slate-800">3</button>
-              <button onclick="clearNumpad()" class="numpad-btn text-amber-800 text-sm">C</button>
-              <button onclick="pressNumpad('0')" class="numpad-btn text-slate-800">0</button>
-              <button onclick="pressNumpad('000')" class="numpad-btn text-sky-700 text-sm">000</button>
-            </div>
-          </div>
-
-          <div class="pt-2 space-y-2">
-            <button onclick="backspaceNumpad()" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold transition">
-              ⌫ Hapus 1 Digit
-            </button>
-            <button id="btnKonfirmasiLunas" onclick="konfirmasiLunas()" class="w-full py-3.5 bg-gradient-to-r from-[#0d2b45] via-[#154c79] to-[#0284c7] hover:brightness-110 text-white font-bold rounded-xl text-sm shadow-md shadow-sky-700/15 transition">
-              ✓ Selesaikan & Bayar Lunas
-            </button>
-          </div>
+        <div class="form-group">
+          <label>Paket Layanan Spa</label>
+          <select id="txService" onchange="calculatePosTotal()"></select>
         </div>
-      </div>
-
-      <!-- RIWAYAT TRANSAKSI & CETAK NOTA -->
-      <div class="card p-5 space-y-4">
-        <div class="border-b border-slate-100 pb-3">
-          <h4 class="text-base font-bold text-slate-900">Riwayat Transaksi & Cetak Ulang Nota</h4>
-          <p class="text-xs text-slate-500">Cetak nota hari ini maupun tanggal lampau (Thermal 58mm atau PDF)</p>
+        <div class="form-group">
+          <label>Tambahan Makanan / Minuman (Rp)</label>
+          <input type="number" id="txFnb" value="0" min="0" step="5000" oninput="calculatePosTotal()" />
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <select id="kasirHistoryMode" onchange="onKasirHistoryFilterChange()" class="px-3.5 py-2.5 input-modern rounded-xl text-xs font-bold text-sky-900">
-            <option value="hari_ini">Hari Ini</option>
-            <option value="tanggal_tertentu">Pilih Tanggal Lampau</option>
-            <option value="semua">Semua Riwayat Lunas</option>
-          </select>
-          <input id="kasirHistoryDate" type="date" onchange="renderKasirHistory()" class="hidden px-3.5 py-2.5 input-modern rounded-xl text-xs" />
-          <input id="kasirHistorySearch" oninput="renderKasirHistory()" type="text" placeholder="Cari No. TRX / Tamu / Terapis..." class="px-3.5 py-2.5 input-modern rounded-xl text-xs sm:col-span-2" />
+        <div class="form-group">
+          <label>Total Tagihan (Rp)</label>
+          <input type="text" id="txTotalDisplay" readonly style="font-weight:700; color:#fbbf24;" />
         </div>
-
-        <div id="listRiwayatNota" class="space-y-2.5 max-h-96 overflow-y-auto"></div>
-      </div>
-    </section>
-
-    <!-- PANEL C: INPUT PENGELUARAN -->
-    <section id="panelPengeluaran" class="hidden card p-6 space-y-5 max-w-2xl mx-auto">
-      <div class="flex justify-between items-center border-b border-sky-100 pb-4">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Operasional</span>
-          <h3 class="font-serif-brand font-bold text-slate-900 text-xl">Catat Pengeluaran</h3>
+        <div class="form-group">
+          <label>Uang Dibayar Tamu (Rp)</label>
+          <input type="number" id="txPaid" value="0" min="0" step="5000" oninput="calculateChange()" />
         </div>
-        <button onclick="showHome()" class="text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-800 px-3.5 py-2 rounded-xl border border-sky-200 transition">
-          ← Menu Utama
-        </button>
-      </div>
-
-      <div>
-        <label class="text-xs font-semibold text-slate-600 block mb-1.5">Cari Barang / Pengeluaran (Ketik dulu agar tidak ganda)</label>
-        <input id="outSearch" oninput="filterMasterPengeluaran()" type="text" placeholder="Ketik misal: tisu, minyak, sabun, parkir..." class="w-full px-4 py-3 input-modern rounded-xl text-sm" />
-        <div id="outSuggestions" class="mt-2 space-y-1.5 max-h-44 overflow-y-auto"></div>
-      </div>
-
-      <div id="outDetailForm" class="hidden space-y-4 bg-sky-50/50 p-5 rounded-2xl border border-sky-100">
-        <div id="badgeItemBaru" class="hidden text-xs bg-amber-50 border border-amber-300 text-amber-900 px-3.5 py-2 rounded-xl">
-          Item baru! Wajib tulis format: <strong>[Nama Barang] - [Merek & Ukuran]</strong>
+        <div class="form-group">
+          <label>Kembalian (Rp)</label>
+          <input type="text" id="txChangeDisplay" readonly style="font-weight:700; color:#34d399;" />
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label class="text-xs font-semibold text-slate-600 block mb-1">Kategori</label>
-            <select id="outKategori" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-sm">
-              <option value="Perlengkapan Pijat">Perlengkapan Pijat (Tisu/Minyak)</option>
-              <option value="Operasional Harian">Operasional Harian (Sabun/Air)</option>
-              <option value="Belanja Stok Makan/Minum">Belanja Stok Makan/Minum</option>
-              <option value="Transport & Parkir">Transport & Parkir</option>
-              <option value="Listrik / Air / Sewa">Listrik / Air / Sewa</option>
-            </select>
-          </div>
-          <div>
-            <label class="text-xs font-semibold text-slate-600 block mb-1">Nama Barang & Merek</label>
-            <input id="outNamaMerek" type="text" placeholder="Contoh: Tisu Wajah - Paseo 250 Sheet" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-sm" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3.5">
-          <div>
-            <label class="text-xs font-semibold text-slate-600 block mb-1">Jumlah (Qty)</label>
-            <input id="outQty" type="number" value="1" min="1" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-sm" />
-          </div>
-          <div>
-            <label class="text-xs font-semibold text-slate-600 block mb-1">Harga Satuan (Rp)</label>
-            <input id="outHarga" type="number" placeholder="15000" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-sm" />
-          </div>
-        </div>
-
-        <div class="pt-3 border-t border-sky-100 space-y-3">
-          <label class="flex items-center gap-2.5 text-xs font-semibold text-sky-900 cursor-pointer">
-            <input id="chkTanpaBukti" type="checkbox" onchange="toggleBuktiMode()" class="w-4 h-4 accent-sky-600 rounded" />
-            <span>Tidak ada foto bukti / struk (misal: parkir / driver)</span>
-          </label>
-
-          <div id="wrapFotoBukti">
-            <label class="text-xs font-semibold text-slate-600 block mb-1.5">Ambil Foto Nota / Barang (Wajib)</label>
-            <input id="outFotoInput" type="file" accept="image/*" capture="environment" class="w-full text-xs text-slate-600 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:bg-sky-700 file:text-white file:font-bold hover:file:bg-sky-800" />
-          </div>
-
-          <div id="wrapAlasanBukti" class="hidden">
-            <label class="text-xs font-semibold text-slate-600 block mb-1.5">Alasan Tidak Ada Bukti (Wajib Pilih)</label>
-            <select id="outAlasan" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-sm">
-              <option value="">-- Pilih Alasan --</option>
-              <option value="Parkir / Retribusi Lapangan (Tidak ada karcis)">Parkir / Retribusi Lapangan (Tidak ada karcis)</option>
-              <option value="Ongkos Driver / Kurir Lokal (Tanpa resi)">Ongkos Driver / Kurir Lokal (Tanpa resi)</option>
-              <option value="Beli Eceran / Warung Kecil (Tidak pakai nota)">Beli Eceran / Warung Kecil (Tidak pakai nota)</option>
-              <option value="Lainnya (Dijelaskan di catatan)">Lainnya (Dijelaskan di catatan)</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="text-xs font-semibold text-slate-600 block mb-1">Catatan Tambahan (Opsional)</label>
-            <input id="outCatatan" type="text" placeholder="Contoh: Beli di warung depan KEK" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-sm" />
-          </div>
-        </div>
-
-        <button id="btnSimpanOut" onclick="submitPengeluaran()" class="w-full py-3.5 bg-gradient-to-r from-[#0d2b45] via-[#154c79] to-[#0284c7] hover:brightness-110 text-white font-bold rounded-xl text-sm shadow-md shadow-sky-700/15 transition">
-          Simpan Pengeluaran
-        </button>
-      </div>
-    </section>
-
-    <!-- PANEL D: DASHBOARD -->
-    <section id="panelAdmin" class="hidden space-y-5">
-      <div class="card p-4 sm:p-5 flex justify-between items-center">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Laporan & Manajemen</span>
-          <h3 id="adminPanelHeading" class="font-serif-brand font-bold text-slate-900 text-xl">Dashboard</h3>
-        </div>
-        <button onclick="showHome()" class="text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-800 px-3.5 py-2 rounded-xl border border-sky-200 transition">
-          ← Menu Utama
-        </button>
-      </div>
-
-      <div class="card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span class="text-xs text-slate-600 font-bold">Filter Laporan:</span>
-          <select id="adminFilterMode" onchange="onFilterModeChange()" class="px-3.5 py-2 input-modern rounded-xl text-xs font-bold text-sky-900">
-            <option value="harian">Harian</option>
-            <option value="bulanan">Bulanan</option>
-            <option value="semua">Semua Waktu</option>
+        <div class="form-group">
+          <label>Metode Pembayaran</label>
+          <select id="txMethod">
+            <option value="Tunai">Tunai</option>
+            <option value="QRIS">QRIS</option>
+            <option value="Transfer">Transfer Bank</option>
           </select>
         </div>
-        <div class="flex items-center gap-2">
-          <input id="adminFilterDate" type="date" onchange="renderAdminDashboard()" class="px-3.5 py-2 input-modern rounded-xl text-xs font-semibold" />
-          <input id="adminFilterMonth" type="month" onchange="renderAdminDashboard()" class="hidden px-3.5 py-2 input-modern rounded-xl text-xs font-semibold" />
-          <span id="adminPeriodeBadge" class="text-xs bg-sky-100 text-sky-800 px-3 py-1.5 rounded-xl border border-sky-200 font-bold">Hari Ini</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="submitTransaction()">💾 Simpan Transaksi & Mulai Timer</button>
+        <button class="btn btn-accent" onclick="announceNewSessionFromKasir()">🎙️ Umumkan via Announcer Bandara</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: ANNOUNCER BANDARA BERWIBAWA -->
+  <section id="view-announcer" class="hidden">
+    <div class="submenu-bar">
+      <div class="submenu-title">🎙️ Airport-Style Public Announcer</div>
+      <button class="btn" onclick="navigateTo('dashboard')">⬅️ Kembali</button>
+    </div>
+
+    <div class="airport-board">
+      <div class="airport-status">
+        <div class="pulse-dot"></div>
+        <span id="announcerStatusText">Siap menyiarkan pengumuman dengan Nada Pembuka & Nada Penutup Bandara.</span>
+      </div>
+
+      <div style="margin-bottom:10px; font-size:12px; color:#94a3b8; font-weight:600;">TEMPLATE PENGUMUMAN CEPAT:</div>
+      <div class="template-chips">
+        <button class="btn" onclick="applyAnnouncerTemplate('call_terapis')">📢 Panggil Terapis ke Resepsionis</button>
+        <button class="btn" onclick="applyAnnouncerTemplate('room_ready')">🛏️ Persiapan Ruang Terapi</button>
+        <button class="btn" onclick="applyAnnouncerTemplate('session_end')">⏳ Pengingat Sesi Selesai</button>
+        <button class="btn" onclick="applyAnnouncerTemplate('vip_welcome')">✨ Sambutan Tamu VIP</button>
+        <button class="btn" onclick="applyAnnouncerTemplate('closing')">🌙 Pengumuman Penutupan Spa</button>
+      </div>
+
+      <div class="form-grid" style="margin-top:10px;">
+        <div class="form-group">
+          <label>Sisipkan Nama Terapis (Opsional untuk Template):</label>
+          <select id="announcerTerapisSelect" onchange="updateTemplateWithTerapis()"></select>
+        </div>
+        <div class="form-group">
+          <label>Karakter Suara (Intonasi Berwibawa):</label>
+          <select id="announcerTonePreset">
+            <option value="authoritative">Berwibawa & Tenang (Standar Bandara Internasional)</option>
+            <option value="warm">Ramah & Elegan (Hospitality VIP)</option>
+            <option value="firm">Tegas & Jelas (Panggilan Operasional)</option>
+          </select>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
-        <div class="card p-4">
-          <p class="text-xs font-semibold text-slate-500">Omzet Kotor (Lunas)</p>
-          <p id="statOmzet" class="text-xl font-extrabold text-slate-900 mt-1">Rp 0</p>
-        </div>
-        <div class="card p-4">
-          <p class="text-xs font-semibold text-slate-500">Hak Terapis (20%)</p>
-          <p id="statTerapis" class="text-xl font-extrabold text-sky-700 mt-1">Rp 0</p>
-        </div>
-        <div class="card p-4">
-          <p class="text-xs font-semibold text-slate-500">Setoran Happy House (%)</p>
-          <p id="statHappyHouse" class="text-xl font-extrabold text-amber-700 mt-1">Rp 0</p>
-        </div>
-        <div class="card p-4">
-          <p class="text-xs font-semibold text-slate-500">Pendapatan Bersih (60% + AddOn)</p>
-          <p id="statBersihKotor" class="text-xl font-extrabold text-teal-700 mt-1">Rp 0</p>
-        </div>
-        <div class="card p-4">
-          <p class="text-xs font-semibold text-slate-500">Total Pengeluaran</p>
-          <p id="statKeluar" class="text-xl font-extrabold text-indigo-700 mt-1">Rp 0</p>
-        </div>
-        <div class="card p-4 bg-gradient-to-br from-sky-50 to-teal-50 border-sky-300">
-          <p class="text-xs font-bold text-sky-950">Laba Bersih Riil</p>
-          <p id="statProfitRiil" class="text-xl font-extrabold text-sky-900 mt-1">Rp 0</p>
-        </div>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label>Teks Pengumuman yang Akan Dibacakan:</label>
+        <textarea id="announcerText" rows="4" placeholder="Ketik pengumuman di sini...">Perhatian. Kepada terapis Bella, dimohon segera menuju ke meja resepsionis untuk persiapan layanan tamu. Sekali lagi, kepada terapis Bella, dimohon segera menuju ke meja resepsionis. Terima kasih.</textarea>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="card p-5">
-          <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">Grafik Arus Kas & Bagi Hasil</h4>
-          <canvas id="chartKeuangan" height="200"></canvas>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button class="btn btn-accent" onclick="broadcastAirportAnnouncement()">
+          🔊 Siarkan Pengumuman (Nada Pembuka + Suara + Nada Penutup)
+        </button>
+        <button class="btn" onclick="playAirportIntroChime()">🎵 Tes Nada Pembuka</button>
+        <button class="btn" onclick="playAirportOutroChime()">🎵 Tes Nada Penutup</button>
+        <button class="btn btn-danger" onclick="stopAnnouncement()">⏹️ Hentikan</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>📜 Riwayat Pengumuman Terakhir (Klik untuk Siarkan Ulang)</h3>
+      <div id="announcerHistoryList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: MASTER TERAPIS & PENGELUARAN -->
+  <section id="view-masterData" class="hidden">
+    <div class="submenu-bar">
+      <div class="submenu-title">🗂️ Master Data Terapis & Pengeluaran Operasional</div>
+      <button class="btn" onclick="navigateTo('dashboard')">⬅️ Kembali</button>
+    </div>
+
+    <div class="panel">
+      <h3>➕ Tambah / Kelola Data Terapis</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="newTpFull" placeholder="Nama lengkap terapis" />
         </div>
-        <div class="card p-5">
-          <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">Jumlah Tamu per Terapis (Nama Alias)</h4>
-          <canvas id="chartTerapis" height="200"></canvas>
+        <div class="form-group">
+          <label>Nama Alias (Panggilan)</label>
+          <input type="text" id="newTpAlias" placeholder="Contoh: Bella" />
+        </div>
+        <div class="form-group">
+          <label>Tempat / Tanggal Lahir</label>
+          <input type="text" id="newTpDob" placeholder="Bitung, 14 Mei 1998" />
+        </div>
+        <div class="form-group">
+          <label>Status Bertugas</label>
+          <select id="newTpStatus">
+            <option value="Aktif">Aktif</option>
+            <option value="Off">Off / Libur</option>
+          </select>
         </div>
       </div>
+      <button class="btn btn-primary" onclick="addTerapis()">💾 Simpan Terapis</button>
 
-      <div class="card p-5 space-y-3">
-        <h4 class="text-sm font-bold text-slate-900">Audit Pengeluaran (Sesuai Filter)</h4>
-        <div id="listAuditPengeluaran" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
+      <div class="table-wrap" style="margin-top:14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama Alias</th>
+              <th>Nama Lengkap</th>
+              <th>TTL</th>
+              <th>Status</th>
+              <th>Ubah Status</th>
+            </tr>
+          </thead>
+          <tbody id="masterTerapisBody"></tbody>
+        </table>
       </div>
+    </div>
 
-      <div class="card p-5 space-y-5">
-        <h4 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">Kelola Data Terapis & Layanan</h4>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="space-y-3 bg-sky-50/70 p-4 rounded-2xl border border-sky-200">
-            <p class="text-xs font-bold text-sky-900">+ Daftarkan Terapis Baru</p>
-            <div>
-              <label class="text-[11px] font-semibold text-slate-600 block mb-1">Nama Lengkap Asli (Sesuai KTP)</label>
-              <input id="newTrpLengkap" type="text" placeholder="Contoh: Maria Magdalena Waworuntu" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-xs" />
-            </div>
-            <div>
-              <label class="text-[11px] font-semibold text-slate-600 block mb-1">Nama Alias / Panggilan Kerja (Tampil di Aplikasi)</label>
-              <input id="newTrpAlias" type="text" placeholder="Contoh: Lia / Chika" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-xs font-bold text-sky-900" />
-            </div>
-            <div>
-              <label class="text-[11px] font-semibold text-slate-600 block mb-1">Tempat, Tanggal Lahir</label>
-              <input id="newTrpTTL" type="text" placeholder="Contoh: Bitung, 14 Mei 1998" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-xs" />
-            </div>
-            <button onclick="tambahMaster('terapis')" class="w-full py-3 bg-sky-700 hover:bg-sky-800 text-white font-bold rounded-xl text-xs shadow-sm transition">
-              Simpan Biodata Terapis
-            </button>
-          </div>
-
-          <div class="space-y-3 bg-blue-50/60 p-4 rounded-2xl border border-blue-200">
-            <p class="text-xs font-bold text-blue-950">+ Tambah Treatment / Menu Baru</p>
-            <div>
-              <label class="text-[11px] font-semibold text-slate-600 block mb-1">Nama Layanan / Menu</label>
-              <input id="newSrvNama" type="text" placeholder="Contoh: Pijat Lulur / Kopi Hitam" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-xs" />
-            </div>
-            <div>
-              <label class="text-[11px] font-semibold text-slate-600 block mb-1">Kategori Item</label>
-              <select id="newSrvKat" onchange="onNewServiceCategoryChange()" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-xs">
-                <option value="Treatment">Treatment (Ada Bagi Hasil)</option>
-                <option value="Minuman">Minuman (Add-On)</option>
-                <option value="Makanan">Makanan (Add-On)</option>
-              </select>
-            </div>
-            <div>
-              <label class="text-[11px] font-semibold text-slate-600 block mb-1">Harga Jual (Rp)</label>
-              <input id="newSrvHarga" type="number" placeholder="Contoh: 150000" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-xs" />
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label class="text-[11px] font-bold text-sky-800 block mb-1">Komisi Terapis (%)</label>
-                <input id="newSrvPTerapis" type="number" value="20" min="0" max="100" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-xs font-bold" />
-              </div>
-              <div>
-                <label class="text-[11px] font-bold text-blue-900 block mb-1">Setoran Happy House (%)</label>
-                <input id="newSrvPHH" type="number" value="20" min="0" max="100" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-xs font-bold" />
-              </div>
-            </div>
-            <button onclick="tambahMaster('layanan')" class="w-full py-3 bg-blue-800 hover:bg-blue-900 text-white font-bold rounded-xl text-xs shadow-sm transition">
-              Simpan Layanan
-            </button>
-          </div>
+    <div class="panel">
+      <h3>💸 Catat Pengeluaran Operasional</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Tanggal</label>
+          <input type="date" id="expDate" />
         </div>
-
-        <div class="pt-3 border-t border-slate-100 space-y-2.5">
-          <p class="text-xs font-bold text-slate-700">Daftar Biodata Terapis Aktif</p>
-          <div id="listBiodataTerapisAdmin" class="space-y-2"></div>
+        <div class="form-group">
+          <label>Keterangan Pengeluaran</label>
+          <input type="text" id="expDesc" placeholder="Contoh: Minyak aromaterapi, laundry handuk, listrik" />
+        </div>
+        <div class="form-group">
+          <label>Nominal (Rp)</label>
+          <input type="number" id="expAmount" min="0" step="1000" placeholder="50000" />
         </div>
       </div>
-    </section>
+      <button class="btn btn-danger" onclick="addExpense()">➕ Catat Pengeluaran</button>
 
-  </main>
+      <div class="table-wrap" style="margin-top:14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Keterangan</th>
+              <th class="text-right">Nominal</th>
+            </tr>
+          </thead>
+          <tbody id="expenseTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-  <script>
-    const STORAGE_KEYS = {
-      DATA: "hhs_cached_appdata_v3",
-      QUEUE: "hhs_offline_queue_v3",
-      USERS: "hhs_cached_users_v3",
-      THERMAL: "hhs_auto_thermal",
-      TERAPIS_PHOTOS: "hhs_terapis_photos_v1",
-      TERAPIS_DUTY: "hhs_terapis_duty_v1"
-    };
+</div>
 
-    const DEFAULT_USERS_FALLBACK = [
-      { username: "admin", pin: "1234", role: "Admin", nama: "Pengelola" },
-      { username: "kasir", pin: "1111", role: "Kasir", nama: "Kasir" },
-      { username: "guest", pin: "0000", role: "Guest", nama: "Resepsionis" }
-    ];
+<div id="configModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h3>⚙️ Sinkronisasi Google Sheets (Apps Script)</h3>
+    <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+      Masukkan URL Web App Google Apps Script untuk sinkronisasi otomatis ke database Google Sheets Happy House Spa Bitung. Jika dikosongkan, aplikasi tetap berjalan penuh secara lokal (offline-first).
+    </p>
+    <div class="form-group" style="margin-bottom:14px;">
+      <label>URL Google Apps Script Web App:</label>
+      <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/AKfycbwIZaPX0WLGudEQRL3mN771TmOjarLNFCPT7Kn4RzKkB56nOC71-ssCGDkftlIRXz-kCg/exec" />
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn" onclick="closeConfigModal()">Tutup</button>
+      <button class="btn btn-primary" onclick="saveGasUrl()">Simpan & Sinkronkan</button>
+    </div>
+  </div>
+</div>
 
-    let currentUser = null;
-    let appData = null;
-    let selectedTrx = null;
-    let posCartAddOns = {};
-    let posCashInput = "";
-    let isNewExpenseItem = false;
-    let isSyncingNow = false;
-    let currentExpenseMatches = [];
-    let pendingPhotoTerapisAlias = null;
-    let chart1 = null, chart2 = null;
+<script>
+  const STORAGE_KEY = 'happy_house_spa_bitung_v2';
 
-    const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+  function getTodayLocal() {
+    const now = new Date();
+    const offset = now.getTimezoneOffset() * 60000;
+    return new Date(now - offset).toISOString().split('T')[0];
+  }
 
-    function escHtml(str) {
-      return String(str ?? "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
+  function getDateDaysAgo(days) {
+    const d = new Date();
+    d.setDate(d.getDate() - days);
+    const offset = d.getTimezoneOffset() * 60000;
+    return new Date(d - offset).toISOString().split('T')[0];
+  }
 
-    async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        return await fetch(url, { ...options, signal: controller.signal });
-      } finally {
-        clearTimeout(timer);
+  const defaultData = {
+    gasUrl: '',
+    isAlertMuted: false,
+    role: 'pengelola',
+    terapis: [
+      { id: 'TRP-01', fullName: 'Bella Anastasya', alias: 'Bella', dob: 'Bitung, 12 Mar 1998', status: 'Aktif' },
+      { id: 'TRP-02', fullName: 'Sari Wulandari', alias: 'Sari', dob: 'Manado, 25 Agu 1997', status: 'Aktif' },
+      { id: 'TRP-03', fullName: 'Nadia Putri', alias: 'Nadia', dob: 'Bitung, 04 Nov 1999', status: 'Aktif' },
+      { id: 'TRP-04', fullName: 'Citra Maharani', alias: 'Citra', dob: 'Tomohon, 19 Jan 1996', status: 'Aktif' },
+      { id: 'TRP-05', fullName: 'Dina Kalesaran', alias: 'Dina', dob: 'Bitung, 30 Sep 1998', status: 'Off' }
+    ],
+    services: [
+      { id: 'SRV-01', name: 'Traditional Full Body Massage (60 Menit)', duration: 60, price: 150000, houseCut: 30000 },
+      { id: 'SRV-02', name: 'Traditional Full Body Massage (90 Menit)', duration: 90, price: 200000, houseCut: 40000 },
+      { id: 'SRV-03', name: 'Aromatherapy Relaxing Spa (90 Menit)', duration: 90, price: 250000, houseCut: 50000 },
+      { id: 'SRV-04', name: 'Hot Stone & Body Scrub Package (120 Menit)', duration: 120, price: 320000, houseCut: 64000 },
+      { id: 'SRV-05', name: 'Foot Reflexology & Back Massage (60 Menit)', duration: 60, price: 120000, houseCut: 24000 }
+    ],
+    transactions: [
+      {
+        id: 'TRX-1001', date: getTodayLocal(), time: '10:30', guest: 'Bpk. Hendra (Room 1)',
+        terapisId: 'TRP-01', terapisAlias: 'Bella', serviceName: 'Traditional Full Body Massage (90 Menit)',
+        fnb: 25000, totalOmzet: 225000, houseShare: 40000, terapisIncome: 185000, method: 'Tunai'
+      },
+      {
+        id: 'TRX-1002', date: getTodayLocal(), time: '13:15', guest: 'Ibu Grace (Room 3)',
+        terapisId: 'TRP-02', terapisAlias: 'Sari', serviceName: 'Aromatherapy Relaxing Spa (90 Menit)',
+        fnb: 0, totalOmzet: 250000, houseShare: 50000, terapisIncome: 200000, method: 'QRIS'
+      },
+      {
+        id: 'TRX-1003', date: getTodayLocal(), time: '15:00', guest: 'Bpk. Kevin (Room 2)',
+        terapisId: 'TRP-03', terapisAlias: 'Nadia', serviceName: 'Hot Stone & Body Scrub Package (120 Menit)',
+        fnb: 30000, totalOmzet: 350000, houseShare: 64000, terapisIncome: 286000, method: 'Transfer'
+      },
+      {
+        id: 'TRX-1004', date: getDateDaysAgo(2), time: '16:20', guest: 'Bpk. Ronal (Room 4)',
+        terapisId: 'TRP-01', terapisAlias: 'Bella', serviceName: 'Traditional Full Body Massage (60 Menit)',
+        fnb: 15000, totalOmzet: 165000, houseShare: 30000, terapisIncome: 135000, method: 'Tunai'
+      },
+      {
+        id: 'TRX-1005', date: getDateDaysAgo(5), time: '14:00', guest: 'Ibu Meylan (VIP)',
+        terapisId: 'TRP-04', terapisAlias: 'Citra', serviceName: 'Aromatherapy Relaxing Spa (90 Menit)',
+        fnb: 20000, totalOmzet: 270000, houseShare: 50000, terapisIncome: 220000, method: 'QRIS'
       }
-    }
+    ],
+    expenses: [
+      { id: 'EXP-01', date: getTodayLocal(), desc: 'Minyak Aromaterapi Lavender & Jahe', amount: 85000 },
+      { id: 'EXP-02', date: getDateDaysAgo(3), desc: 'Laundry Handuk & Sprei Spa', amount: 65000 }
+    ],
+    activeTimers: [
+      { id: 'TMR-1', guest: 'Bpk. Mario (Room 2)', terapis: 'Bella', service: 'Massage 90 Menit', endTime: Date.now() + 38 * 60000, alerted: false },
+      { id: 'TMR-2', guest: 'Ibu Selvi (Room 1)', terapis: 'Sari', service: 'Aromatherapy 90 Menit', endTime: Date.now() + 4 * 60000, alerted: false }
+    ],
+    announcerHistory: [
+      'Perhatian. Kepada terapis Bella, dimohon segera menuju ke meja resepsionis untuk persiapan layanan tamu. Terima kasih.'
+    ]
+  };
 
-    function getLocalDateStr() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
+  let appState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData;
 
-    function getLocalTimeStr() {
-      const d = new Date();
-      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
-    }
+  const filterState = {
+    dash: { type: 'daily', start: getTodayLocal(), end: getTodayLocal() },
+    tp: { type: 'daily', start: getTodayLocal(), end: getTodayLocal() }
+  };
 
-    function getRoleCapabilities(user) {
-      const r = String(user?.role || "").trim().toLowerCase();
-      const isManager = ["admin", "pengelola", "manajer", "owner"].includes(r);
-      const isCashier = isManager || r === "kasir";
-      const isReception = isCashier || ["guest", "resepsionis"].includes(r);
-      return { isManager, isCashier, isReception };
-    }
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  }
 
-    function formatUserDisplayLabel(user) {
-      const nama = String(user?.nama || "").trim();
-      const role = String(user?.role || "").trim();
-      if (nama && role && nama.toLowerCase() !== role.toLowerCase() && role.toLowerCase() !== "admin") {
-        return `${nama} • ${role}`;
-      }
-      return nama || role;
-    }
+  function formatRupiah(num) {
+    return 'Rp ' + (Number(num) || 0).toLocaleString('id-ID');
+  }
 
-    function getOfflineQueue() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.QUEUE) || "[]"); } catch { return []; }
-    }
-
-    function saveOfflineQueue(queue) {
-      localStorage.setItem(STORAGE_KEYS.QUEUE, JSON.stringify(queue));
-      updateNetworkAndQueueUI();
-    }
-
-    function enqueueOfflineAction(actionObj) {
-      const q = getOfflineQueue();
-      q.push({ queueId: "Q-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6), payload: actionObj });
-      saveOfflineQueue(q);
-    }
-
-    function saveCachedAppData(data) {
-      try { localStorage.setItem(STORAGE_KEYS.DATA, JSON.stringify(data)); } catch (e) {}
-    }
-
-    function loadCachedAppData() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.DATA) || "null"); } catch { return null; }
-    }
-
-    /* PENYIMPANAN FOTO & JADWAL HADIR TERAPIS HARI INI */
-    function getTerapisPhotosMap() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.TERAPIS_PHOTOS) || "{}"); } catch { return {}; }
-    }
-
-    function saveTerapisPhoto(alias, dataUrl) {
-      const map = getTerapisPhotosMap();
-      map[alias] = dataUrl;
-      try { localStorage.setItem(STORAGE_KEYS.TERAPIS_PHOTOS, JSON.stringify(map)); } catch (e) {
-        alert("Memori perangkat penuh untuk menyimpan foto terlalu besar.");
-      }
-    }
-
-    function getTodayDutyAliases() {
-      const today = getLocalDateStr();
-      try {
-        const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.TERAPIS_DUTY) || "null");
-        if (stored && stored.date === today && Array.isArray(stored.aliases)) {
-          return stored.aliases;
-        }
-      } catch (e) {}
-      return null; // null artinya belum dipilih khusus hari ini
-    }
-
-    function saveTodayDutyAliases(aliases) {
-      localStorage.setItem(STORAGE_KEYS.TERAPIS_DUTY, JSON.stringify({
-        date: getLocalDateStr(),
-        aliases
-      }));
-      updateDutyStats();
-    }
-
-    function updateDutyStats() {
-      if (!appData) return;
-      const allTerapis = appData.terapis || [];
-      const duty = getTodayDutyAliases();
-      const activeCount = duty === null ? allTerapis.length : allTerapis.filter(t => duty.includes(t.Nama_Alias)).length;
-      const elHome = document.getElementById("homeStatTerapis");
-      const elBadge = document.getElementById("badgeTerapisHadirCount");
-      if (elHome) elHome.innerText = activeCount;
-      if (elBadge) elBadge.innerText = `${activeCount} Terapis Hadir`;
-    }
-
-    function updateNetworkAndQueueUI() {
-      const online = navigator.onLine;
-      const badge = document.getElementById("netStatusBadge");
-      const banner = document.getElementById("offlineBanner");
-      const btnSync = document.getElementById("btnSyncQueue");
-      const q = getOfflineQueue();
-
-      if (badge) {
-        badge.innerText = online ? "● Online" : "● Offline";
-        badge.className = online
-          ? "text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-sky-50 text-sky-700 border border-sky-200"
-          : "text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800 border border-amber-300";
-      }
-      if (banner) banner.classList.toggle("hidden", online);
-      if (btnSync) {
-        if (q.length > 0) {
-          btnSync.classList.remove("hidden");
-          btnSync.innerText = isSyncingNow ? `↻ Mengirim (${q.length})...` : `⏳ ${q.length} Tertunda`;
-        } else {
-          btnSync.classList.add("hidden");
-        }
-      }
-    }
-
-    window.addEventListener("online", () => { updateNetworkAndQueueUI(); syncOfflineQueue(false); });
-    window.addEventListener("offline", updateNetworkAndQueueUI);
-
-    window.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("chkAutoThermal").checked = localStorage.getItem(STORAGE_KEYS.THERMAL) === "true";
-      updateNetworkAndQueueUI();
+  function navigateTo(viewName) {
+    const views = ['dashboard', 'terapisIncome', 'kasir', 'announcer', 'masterData'];
+    views.forEach(v => {
+      document.getElementById('view-' + v).classList.toggle('hidden', v !== viewName);
+    });
+    document.querySelectorAll('.menu-card').forEach(card => {
+      card.classList.toggle('active', card.dataset.view === viewName);
     });
 
-    function saveThermalPref() {
-      localStorage.setItem(STORAGE_KEYS.THERMAL, document.getElementById("chkAutoThermal").checked);
+    if (viewName === 'dashboard') renderDashboard();
+    if (viewName === 'terapisIncome') renderTerapisIncome();
+    if (viewName === 'kasir') renderKasir();
+    if (viewName === 'announcer') renderAnnouncer();
+    if (viewName === 'masterData') renderMasterData();
+  }
+
+  function scrollToMenu() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function changeRole(role) {
+    appState.role = role;
+    saveState();
+    const dashCard = document.querySelector('[data-view="dashboard"]');
+    if (role === 'resepsionis') {
+      dashCard.classList.add('hidden');
+      navigateTo('announcer');
+    } else {
+      dashCard.classList.remove('hidden');
+      if (role === 'kasir') navigateTo('kasir');
+      else navigateTo('dashboard');
+    }
+  }
+
+  function setPeriodFilter(target, type, pillEl) {
+    filterState[target].type = type;
+    const containerId = target === 'dash' ? 'dashFilterPills' : 'tpFilterPills';
+    document.querySelectorAll('#' + containerId + ' .pill').forEach(p => p.classList.remove('active'));
+    if (pillEl) pillEl.classList.add('active');
+
+    const today = getTodayLocal();
+    const startInput = document.getElementById(target + 'StartDate');
+    const endInput = document.getElementById(target + 'EndDate');
+
+    if (type === 'daily') {
+      startInput.value = today;
+      endInput.value = today;
+    } else if (type === 'weekly') {
+      startInput.value = getDateDaysAgo(6);
+      endInput.value = today;
+    } else if (type === 'monthly') {
+      startInput.value = today.slice(0, 8) + '01';
+      endInput.value = today;
+    } else if (type === 'all') {
+      startInput.value = '';
+      endInput.value = '';
     }
 
-    function onNewServiceCategoryChange() {
-      const isTrt = document.getElementById("newSrvKat").value === "Treatment";
-      document.getElementById("newSrvPTerapis").value = isTrt ? 20 : 0;
-      document.getElementById("newSrvPHH").value = isTrt ? 20 : 0;
+    filterState[target].start = startInput.value;
+    filterState[target].end = endInput.value;
+
+    if (target === 'dash') renderDashboard();
+    else renderTerapisIncome();
+  }
+
+  function onCustomDateChange(target) {
+    filterState[target].type = 'custom';
+    const containerId = target === 'dash' ? 'dashFilterPills' : 'tpFilterPills';
+    const pills = document.querySelectorAll('#' + containerId + ' .pill');
+    pills.forEach(p => p.classList.remove('active'));
+    pills[pills.length - 1].classList.add('active');
+
+    filterState[target].start = document.getElementById(target + 'StartDate').value;
+    filterState[target].end = document.getElementById(target + 'EndDate').value;
+
+    if (target === 'dash') renderDashboard();
+    else renderTerapisIncome();
+  }
+
+  function filterItemsByDate(items, target) {
+    const f = filterState[target];
+    if (f.type === 'all') return items;
+
+    const today = getTodayLocal();
+    if (f.type === 'daily') return items.filter(item => item.date === today);
+    if (f.type === 'weekly') {
+      const minDate = getDateDaysAgo(6);
+      return items.filter(item => item.date >= minDate && item.date <= today);
     }
-
-    /* SINKRONISASI ANTREAN OFFLINE */
-    async function syncOfflineQueue(isManual = false) {
-      if (isSyncingNow) return;
-      if (!navigator.onLine) {
-        if (isManual) alert("Perangkat masih offline. Transaksi akan otomatis dikirim saat internet menyala.");
-        return;
-      }
-      let queue = getOfflineQueue();
-      if (queue.length === 0) {
-        if (isManual) alert("Semua data sudah tersinkron dengan Google Sheets.");
-        return;
-      }
-
-      isSyncingNow = true;
-      updateNetworkAndQueueUI();
-      const idMap = {};
-      let successCount = 0;
-
-      try {
-        while (queue.length > 0) {
-          const item = queue[0];
-          const payload = { ...item.payload };
-          if (payload.action === "selesaiBayar" && idMap[payload.idTrx]) {
-            payload.idTrx = idMap[payload.idTrx];
-          }
-          const res = await fetchWithTimeout(GAS_URL, { method: "POST", body: JSON.stringify(payload) }, 15000);
-          const json = await res.json();
-          if (json.status === "success") {
-            if (payload.action === "tambahTamu" && item.payload._localId && json.idTrx) {
-              idMap[item.payload._localId] = json.idTrx;
-            }
-            queue.shift();
-            saveOfflineQueue(queue);
-            successCount++;
-          } else {
-            throw new Error(json.message || "Gagal sinkron");
-          }
-        }
-        if (successCount > 0) {
-          await loadData(true);
-          if (isManual) alert(`${successCount} data offline berhasil dikirim ke Google Sheets!`);
-        }
-      } catch (err) {
-        if (isManual) alert("Sebagian data tertunda gagal dikirim karena koneksi tidak stabil. Akan dicoba ulang otomatis.");
-      } finally {
-        isSyncingNow = false;
-        updateNetworkAndQueueUI();
-      }
+    if (f.type === 'monthly') {
+      const monthPrefix = today.slice(0, 7);
+      return items.filter(item => item.date.startsWith(monthPrefix));
     }
-
-    /* LOGIN */
-    async function handleLogin() {
-      const username = document.getElementById("loginUser").value.trim();
-      const pin = document.getElementById("loginPin").value.trim();
-      if (!username || !pin) return alert("Isi username dan PIN akses!");
-
-      const btn = document.getElementById("btnLogin");
-      btn.innerText = "Memeriksa..."; btn.disabled = true;
-
-      const finishLoginSuccess = async (userObj) => {
-        currentUser = userObj;
-        document.getElementById("loginView").classList.add("hidden");
-        document.getElementById("navbar").classList.remove("hidden");
-        document.getElementById("appContainer").classList.remove("hidden");
-        document.getElementById("userBadge").innerText = formatUserDisplayLabel(currentUser);
-        document.getElementById("homeWelcomeTitle").innerText = `Halo, ${currentUser.nama || currentUser.role}`;
-        document.getElementById("adminPanelHeading").innerText = `Dashboard ${currentUser.nama || currentUser.role}`;
-        updateNetworkAndQueueUI();
-        renderMenuByRole();
-        await loadData();
-      };
-
-      try {
-        if (navigator.onLine) {
-          const res = await fetchWithTimeout(GAS_URL, {
-            method: "POST",
-            body: JSON.stringify({ action: "login", username, pin })
-          }, 10000);
-          const json = await res.json();
-          if (json.status === "success") {
-            const cachedUsers = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || JSON.stringify(DEFAULT_USERS_FALLBACK));
-            const idx = cachedUsers.findIndex(u => u.username.toLowerCase() === json.user.username.toLowerCase());
-            const entry = { username: json.user.username, pin, role: json.user.role, nama: json.user.nama };
-            if (idx >= 0) cachedUsers[idx] = entry; else cachedUsers.push(entry);
-            localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(cachedUsers));
-            await finishLoginSuccess(json.user);
-            return;
-          } else {
-            alert(json.message);
-            return;
-          }
-        }
-        throw new Error("Offline");
-      } catch (e) {
-        const cachedUsers = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || JSON.stringify(DEFAULT_USERS_FALLBACK));
-        const found = cachedUsers.find(u => u.username.toLowerCase() === username.toLowerCase() && String(u.pin) === String(pin));
-        if (found) {
-          await finishLoginSuccess({ username: found.username, role: found.role, nama: found.nama });
-        } else if (!navigator.onLine) {
-          alert("Mode Offline: Username atau PIN akses tidak cocok dengan data tersimpan di perangkat ini.");
-        } else {
-          alert("Gagal terhubung ke server. Pastikan URL Google Apps Script sudah benar.");
-        }
-      } finally {
-        btn.innerText = "Masuk"; btn.disabled = false;
-      }
-    }
-
-    function logout() {
-      currentUser = null;
-      location.reload();
-    }
-
-    /* RENDER CARD MENU ALA MOBILE APP SPA */
-    function renderMenuByRole() {
-      const caps = getRoleCapabilities(currentUser);
-      const grid = document.getElementById("menuGrid");
-      const managerLabel = currentUser?.nama || "Pengelola";
-      let cards = [];
-
-      if (caps.isCashier) {
-        cards.push({
-          id: "panelTerapis",
-          title: "Terapis Hari Ini",
-          desc: "Pilih terapis bertugas & galeri foto",
-          badge: "Terapis",
-          badgeClass: "bg-cyan-50 text-cyan-800 border-cyan-200",
-          svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><rect x="4" y="4" width="56" height="56" rx="18" fill="#0369a1"/><circle cx="25" cy="24" r="5.5" stroke="#ffffff" stroke-width="2.4"/><path d="M15 43c2-6.5 6-9.5 10-9.5s8 3 10 9.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/><circle cx="42" cy="22" r="4.5" stroke="#bae6fd" stroke-width="2.2"/><path d="M37 41c1.5-5 4.5-7 7.5-7 2 0 4 .8 5.5 2.5" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round"/></svg>`
-        });
-      }
-      if (caps.isReception) {
-        cards.push({
-          id: "panelGuest",
-          title: "Input Tamu",
-          desc: "Registrasi tamu & pilih terapis",
-          badge: "Resepsionis",
-          badgeClass: "bg-sky-50 text-sky-700 border-sky-200",
-          svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><rect x="4" y="4" width="56" height="56" rx="18" fill="#0284c7"/><circle cx="32" cy="21" r="6.5" stroke="#ffffff" stroke-width="2.5"/><path d="M18 44c2.5-8 8-12 14-12s11.5 4 14 12" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/><path d="M23 30c3-2 6-2.5 9-2.5s6 .5 9 2.5" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round"/></svg>`
-        });
-      }
-      if (caps.isCashier) {
-        cards.push({
-          id: "panelKasir",
-          title: "Kasir & POS",
-          desc: "Keranjang, numpad & cetak nota",
-          badge: "Pembayaran",
-          badgeClass: "bg-blue-50 text-blue-800 border-blue-200",
-          svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><rect x="4" y="4" width="56" height="56" rx="18" fill="#154c79"/><rect x="17" y="15" width="30" height="34" rx="5" stroke="#ffffff" stroke-width="2.4"/><rect x="22" y="20" width="20" height="7" rx="2" fill="#7dd3fc"/><circle cx="24" cy="34" r="2" fill="#ffffff"/><circle cx="32" cy="34" r="2" fill="#ffffff"/><circle cx="40" cy="34" r="2" fill="#ffffff"/><circle cx="24" cy="41" r="2" fill="#ffffff"/><circle cx="32" cy="41" r="2" fill="#ffffff"/><rect x="38" y="39" width="4" height="5" rx="1" fill="#7dd3fc"/></svg>`
-        });
-        cards.push({
-          id: "panelPengeluaran",
-          title: "Pengeluaran",
-          desc: "Belanja perlengkapan & foto nota",
-          badge: "Operasional",
-          badgeClass: "bg-teal-50 text-teal-800 border-teal-200",
-          svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><rect x="4" y="4" width="56" height="56" rx="18" fill="#0e7490"/><path d="M20 16h24v32l-4-3-4 3-4-3-4 3-4-3-4 3V16z" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/><line x1="25" y1="24" x2="39" y2="24" stroke="#a5f3fc" stroke-width="2.4" stroke-linecap="round"/><line x1="25" y1="31" x2="35" y2="31" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/><line x1="25" y1="38" x2="39" y2="38" stroke="#a5f3fc" stroke-width="2.2" stroke-linecap="round"/></svg>`
-        });
-      }
-      if (caps.isManager) {
-        cards.push({
-          id: "panelAdmin",
-          title: `Dashboard ${managerLabel}`,
-          desc: "Grafik laba, terapis & audit",
-          badge: managerLabel,
-          badgeClass: "bg-indigo-50 text-indigo-800 border-indigo-200",
-          svg: `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><rect x="4" y="4" width="56" height="56" rx="18" fill="#0d2b45"/><rect x="18" y="34" width="6" height="13" rx="2" fill="#7dd3fc"/><rect x="29" y="26" width="6" height="21" rx="2" fill="#ffffff"/><rect x="40" y="19" width="6" height="28" rx="2" fill="#38bdf8"/><path d="M18 24l11-6 11-3" stroke="#bae6fd" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
-        });
-      }
-
-      grid.innerHTML = cards.map(c => `
-        <button onclick="openPanel('${c.id}')" class="spa-menu-card p-5 text-left flex flex-col justify-between group">
-          <div class="flex justify-between items-start gap-2 mb-4">
-            <div class="shadow-sm rounded-2xl transition-transform duration-200 group-hover:scale-105">${c.svg}</div>
-            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full border ${c.badgeClass}">${escHtml(c.badge)}</span>
-          </div>
-          <div>
-            <div class="font-bold text-slate-900 text-base leading-snug">${escHtml(c.title)}</div>
-            <div class="text-xs text-slate-500 mt-1 leading-relaxed">${escHtml(c.desc)}</div>
-          </div>
-        </button>
-      `).join("");
-
-      if (!caps.isCashier && caps.isReception) openPanel("panelGuest");
-      else showHome();
-    }
-
-    function showHome() {
-      ["panelTerapis", "panelGuest", "panelKasir", "panelPengeluaran", "panelAdmin"].forEach(id => document.getElementById(id).classList.add("hidden"));
-      document.getElementById("homeSection").classList.remove("hidden");
-    }
-
-    function openPanel(panelId) {
-      document.getElementById("homeSection").classList.add("hidden");
-      ["panelTerapis", "panelGuest", "panelKasir", "panelPengeluaran", "panelAdmin"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== panelId));
-      if (panelId === "panelTerapis" && appData) {
-        renderTerapisRosterPanel();
-      }
-      if (panelId === "panelKasir" && appData) {
-        renderPosAntrean();
-        renderPosMenuCatalog();
-      }
-      if (panelId === "panelGuest" && appData) {
-        populateTerapisSelectInGuest();
-      }
-    }
-
-    /* LOAD DATA */
-    async function loadData(skipQueueSync = false) {
-      updateNetworkAndQueueUI();
-      if (navigator.onLine && !skipQueueSync && getOfflineQueue().length > 0) {
-        await syncOfflineQueue(false);
-        return;
-      }
-
-      let fetchedOnline = false;
-      if (navigator.onLine) {
-        try {
-          const res = await fetchWithTimeout(GAS_URL + "?action=getInitialData", {}, 10000);
-          const serverData = await res.json();
-          if (serverData.status === "success") {
-            appData = serverData;
-            saveCachedAppData(appData);
-            fetchedOnline = true;
-          }
-        } catch (e) { fetchedOnline = false; }
-      }
-
-      if (!fetchedOnline) {
-        const cached = loadCachedAppData();
-        if (cached) {
-          appData = cached;
-        } else {
-          appData = {
-            status: "success",
-            today: getLocalDateStr(),
-            nextTamuLabel: "Tamu 1",
-            layanan: [
-              { ID_Layanan: "SRV-01", Nama_Layanan: "Pijat Tradisional", Kategori: "Treatment", Harga_Jual: 150000, Persen_Terapis: 0.20, Persen_HappyHouse: 0.20, Status: "Aktif" },
-              { ID_Layanan: "SRV-02", Nama_Layanan: "Air Mineral Botol", Kategori: "Minuman", Harga_Jual: 10000, Persen_Terapis: 0, Persen_HappyHouse: 0, Status: "Aktif" }
-            ],
-            terapis: [],
-            masterPengeluaran: [],
-            antreanProses: [],
-            transaksi: [],
-            pengeluaran: []
-          };
-        }
-      }
-
-      const todayStr = getLocalDateStr();
-      appData.today = todayStr;
-      const trxHariIni = (appData.transaksi || []).filter(t => String(t.Tanggal || "").startsWith(todayStr));
-      appData.nextTamuLabel = "Tamu " + (trxHariIni.length + 1);
-      appData.antreanProses = (appData.transaksi || []).filter(t => t.Status_Bayar === "Proses");
-
-      document.getElementById("homeDateText").innerText = `Operasional Tanggal ${todayStr}`;
-      document.getElementById("homeStatAntrean").innerText = appData.antreanProses.length;
-      document.getElementById("homeStatSelesai").innerText = trxHariIni.filter(t => t.Status_Bayar === "Lunas").length;
-      updateDutyStats();
-
-      renderAllAppViews();
-    }
-
-    function renderAllAppViews() {
-      const dateInput = document.getElementById("adminFilterDate");
-      const monthInput = document.getElementById("adminFilterMonth");
-      const kasirDateInput = document.getElementById("kasirHistoryDate");
-      if (!dateInput.value) dateInput.value = appData.today;
-      if (!monthInput.value) monthInput.value = appData.today.slice(0, 7);
-      if (!kasirDateInput.value) kasirDateInput.value = appData.today;
-
-      document.getElementById("inNomorTamu").value = appData.nextTamuLabel;
-      document.getElementById("inAliasTamu").value = "";
-
-      const treatments = (appData.layanan || []).filter(l => l.Kategori === "Treatment");
-      document.getElementById("inTreatment").innerHTML = treatments.map(t => `<option value="${escHtml(t.ID_Layanan)}">${escHtml(t.Nama_Layanan)} (${rupiah(t.Harga_Jual)})</option>`).join("");
-
-      populateTerapisSelectInGuest();
-      renderTerapisRosterPanel();
-
-      if (appData.antreanProses.length > 0) {
-        const stillExists = selectedTrx && appData.antreanProses.find(t => t.ID_Transaksi === selectedTrx.ID_Transaksi);
-        if (!stillExists) pilihTamuPosById(appData.antreanProses[0].ID_Transaksi);
-      } else {
-        selectedTrx = null;
-        posCartAddOns = {};
-        posCashInput = "";
-      }
-
-      renderPosAntrean();
-      renderPosMenuCatalog();
-      renderPosCart();
-      renderKasirHistory();
-      if (currentUser && getRoleCapabilities(currentUser).isManager) renderAdminDashboard();
-    }
-
-    /* ============================================================================
-       MENU TERAPIS HARI INI: THUMBNAIL FOTO + NAMA OVERLAY DI BAWAH FOTO (DALAM KOTAK)
-       ============================================================================ */
-    function populateTerapisSelectInGuest() {
-      const selectTerapis = document.getElementById("inTerapis");
-      const msgKosong = document.getElementById("msgTerapisKosong");
-      const dutyNote = document.getElementById("infoTerapisDutyNote");
-      const allTerapis = appData.terapis || [];
-
-      if (allTerapis.length === 0) {
-        selectTerapis.innerHTML = `<option value="">-- Belum ada terapis terdaftar --</option>`;
-        msgKosong.classList.remove("hidden");
-        dutyNote.innerText = "";
-        return;
-      }
-
-      msgKosong.classList.add("hidden");
-      const duty = getTodayDutyAliases();
-      const filtered = (duty !== null && duty.length > 0)
-        ? allTerapis.filter(t => duty.includes(t.Nama_Alias))
-        : allTerapis;
-
-      if (duty !== null && duty.length > 0) {
-        dutyNote.innerText = `${filtered.length} terapis hadir hari ini`;
-      } else {
-        dutyNote.innerText = `Semua terapis (${allTerapis.length})`;
-      }
-
-      selectTerapis.innerHTML = filtered.map(t => `<option value="${escHtml(t.Nama_Alias)}">${escHtml(t.Nama_Alias)}</option>`).join("");
-    }
-
-    function toggleTerapisDuty(alias) {
-      const allAliases = (appData.terapis || []).map(t => t.Nama_Alias);
-      let currentDuty = getTodayDutyAliases();
-      if (currentDuty === null) {
-        // Awalnya belum difilter, saat pertama kali diklik mulai daftar pilihan hari ini
-        currentDuty = [alias];
-      } else if (currentDuty.includes(alias)) {
-        currentDuty = currentDuty.filter(a => a !== alias);
-      } else {
-        currentDuty.push(alias);
-      }
-      saveTodayDutyAliases(currentDuty);
-      renderTerapisRosterPanel();
-      populateTerapisSelectInGuest();
-    }
-
-    function setAllTerapisToday(selectAll) {
-      if (selectAll) {
-        const allAliases = (appData.terapis || []).map(t => t.Nama_Alias);
-        saveTodayDutyAliases(allAliases);
-      } else {
-        saveTodayDutyAliases([]);
-      }
-      renderTerapisRosterPanel();
-      populateTerapisSelectInGuest();
-    }
-
-    function triggerTerapisPhotoUpload(event, alias) {
-      event.stopPropagation();
-      pendingPhotoTerapisAlias = alias;
-      const picker = document.getElementById("terapisPhotoPicker");
-      picker.value = "";
-      picker.click();
-    }
-
-    async function handleTerapisPhotoSelected(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file || !pendingPhotoTerapisAlias) return;
-      const compressedDataUrl = await compressImage(file, 480, 0.8);
-      saveTerapisPhoto(pendingPhotoTerapisAlias, compressedDataUrl);
-
-      // Otomatis tandai terapis ini hadir hari ini saat fotonya dipilih/diklik
-      let currentDuty = getTodayDutyAliases();
-      if (currentDuty === null) currentDuty = [pendingPhotoTerapisAlias];
-      else if (!currentDuty.includes(pendingPhotoTerapisAlias)) currentDuty.push(pendingPhotoTerapisAlias);
-      saveTodayDutyAliases(currentDuty);
-
-      pendingPhotoTerapisAlias = null;
-      renderTerapisRosterPanel();
-      populateTerapisSelectInGuest();
-      if (currentUser && getRoleCapabilities(currentUser).isManager) renderAdminDashboard();
-    }
-
-    function renderTerapisRosterPanel() {
-      if (!appData) return;
-      const allTerapis = appData.terapis || [];
-      const chipsWrap = document.getElementById("terapisQuickChips");
-      const gridWrap = document.getElementById("terapisThumbnailGrid");
-      const photosMap = getTerapisPhotosMap();
-      const duty = getTodayDutyAliases();
-
-      updateDutyStats();
-
-      if (allTerapis.length === 0) {
-        chipsWrap.innerHTML = `<p class="text-xs text-slate-400">Belum ada data terapis terdaftar.</p>`;
-        gridWrap.innerHTML = "";
-        return;
-      }
-
-      // Render tombol pilihan cepat nama-nama terapis
-      chipsWrap.innerHTML = allTerapis.map(t => {
-        const isActive = duty === null ? true : duty.includes(t.Nama_Alias);
-        const btnClass = isActive
-          ? "bg-sky-700 text-white border-sky-700 shadow-sm"
-          : "bg-slate-50 text-slate-600 border-slate-200 hover:border-sky-300";
-        return `
-          <button onclick="toggleTerapisDuty('${escHtml(t.Nama_Alias)}')" class="px-3.5 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition ${btnClass}">
-            <span>${isActive ? "✓" : "+"}</span>
-            <span>${escHtml(t.Nama_Alias)}</span>
-          </button>`;
-      }).join("");
-
-      // Render Grid Thumbnail Foto dengan Nama menimpa bagian bawah foto (di dalam kotak thumbnail)
-      gridWrap.innerHTML = allTerapis.map(t => {
-        const isActive = duty === null ? true : duty.includes(t.Nama_Alias);
-        const photoSrc = photosMap[t.Nama_Alias] || t.Foto_URL || t.Link_Foto || "";
-        const ringClass = isActive
-          ? "ring-4 ring-sky-400 border-2 border-sky-600 shadow-lg shadow-sky-900/15"
-          : "border border-slate-200 opacity-65 grayscale-[30%]";
-
-        const visualContent = photoSrc
-          ? `<img src="${escHtml(photoSrc)}" alt="${escHtml(t.Nama_Alias)}" class="w-full h-full object-cover" />`
-          : `<div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-sky-100 via-sky-200 to-blue-300 text-sky-900 pb-8">
-               <svg viewBox="0 0 64 64" class="w-16 h-16 opacity-80" fill="none">
-                 <circle cx="32" cy="22" r="10" fill="#0369a1"/>
-                 <path d="M14 52c3-11 10-16 18-16s15 5 18 16" fill="#0369a1"/>
-               </svg>
-               <span class="text-[10px] font-bold text-sky-900/75 mt-1">Ketuk 📷 untuk foto</span>
-             </div>`;
-
-        return `
-          <div onclick="toggleTerapisDuty('${escHtml(t.Nama_Alias)}')" class="terapis-thumb ${ringClass}">
-            ${visualContent}
-
-            <!-- TOMBOL KAMERA UNTUK UNGGAH / GANTI FOTO -->
-            <button type="button" onclick="triggerTerapisPhotoUpload(event, '${escHtml(t.Nama_Alias)}')" title="Pasang / Ganti Foto" class="absolute top-2.5 left-2.5 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-md flex items-center justify-center text-xs transition">
-              📷
-            </button>
-
-            <!-- BADGE STATUS HADIR -->
-            <span class="absolute top-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold shadow ${isActive ? 'bg-sky-600 text-white' : 'bg-white/90 text-slate-600'}">
-              ${isActive ? '✓ Hadir' : 'Libur'}
-            </span>
-
-            <!-- NAMA TERAPIS MENIMPA BAGIAN BAWAH FOTO (MASIH DI DALAM KOTAK THUMBNAIL) -->
-            <div class="terapis-thumb-overlay">
-              <div class="text-white font-extrabold text-base leading-tight tracking-wide truncate">${escHtml(t.Nama_Alias)}</div>
-              <div class="text-sky-200 text-[10px] font-medium truncate mt-0.5">${escHtml(t.Nama_Lengkap || 'Terapis Spa')}</div>
-            </div>
-          </div>`;
-      }).join("");
-    }
-
-    /* INPUT TAMU */
-    async function submitTamuBaru() {
-      const nomorTamu = document.getElementById("inNomorTamu").value.trim();
-      const aliasTamu = document.getElementById("inAliasTamu").value.trim();
-      const idLayanan = document.getElementById("inTreatment").value;
-      const namaTerapis = document.getElementById("inTerapis").value;
-      if (!namaTerapis) return alert("Terapis belum tersedia! Tambahkan nama terapis terlebih dahulu.");
-
-      const namaTamuFinal = aliasTamu ? `${nomorTamu} (${aliasTamu})` : nomorTamu;
-      const srv = appData.layanan.find(s => s.ID_Layanan === idLayanan);
-      const localTrxId = "TRX-OFF-" + Date.now();
-
-      const applyLocalTamu = () => {
-        const harga = Number(srv.Harga_Jual);
-        const hakTerapis = harga * Number(srv.Persen_Terapis || 0);
-        const hakHH = harga * Number(srv.Persen_HappyHouse || 0);
-        appData.transaksi.push({
-          ID_Transaksi: localTrxId,
-          Tanggal: getLocalDateStr(),
-          Jam_Masuk: getLocalTimeStr(),
-          Jam_Selesai: "",
-          Nama_Tamu: namaTamuFinal,
-          Nama_Terapis: namaTerapis,
-          ID_Layanan: srv.ID_Layanan,
-          Treatment_Utama: srv.Nama_Layanan,
-          Harga_Treatment: harga,
-          Daftar_AddOn: "",
-          Total_AddOn: 0,
-          Grand_Total_Bayar: harga,
-          Hak_Terapis: hakTerapis,
-          Setoran_Happy_House: hakHH,
-          Bersih_Pengelola: harga - hakTerapis - hakHH,
-          Status_Bayar: "Proses"
-        });
-        saveCachedAppData(appData);
-        enqueueOfflineAction({ action: "tambahTamu", _localId: localTrxId, namaTamu: namaTamuFinal, idLayanan, namaTerapis });
-      };
-
-      const btn = document.getElementById("btnMulaiLayanan");
-      btn.innerText = "Menyimpan..."; btn.disabled = true;
-
-      try {
-        if (navigator.onLine && getOfflineQueue().length === 0) {
-          const res = await fetchWithTimeout(GAS_URL, {
-            method: "POST",
-            body: JSON.stringify({ action: "tambahTamu", namaTamu: namaTamuFinal, idLayanan, namaTerapis })
-          }, 10000);
-          const json = await res.json();
-          alert(json.message);
-          await loadData();
-        } else {
-          applyLocalTamu();
-          alert("Tamu berhasil masuk antrean (Mode Offline — akan otomatis sinkron saat internet menyala).");
-          await loadData(true);
-        }
-      } catch (err) {
-        applyLocalTamu();
-        alert("Koneksi lambat/terputus: Tamu tetap masuk antrean secara lokal dan akan otomatis tersinkron.");
-        await loadData(true);
-      } finally {
-        btn.innerText = "✓ Mulai Layanan Pijat"; btn.disabled = false;
-      }
-    }
-
-    /* KASIR POS */
-    function renderPosAntrean() {
-      const wrap = document.getElementById("listAntrean");
-      const list = appData.antreanProses || [];
-      document.getElementById("badgeAntreanCount").innerText = `${list.length} Tamu`;
-
-      if (!list.length) {
-        wrap.innerHTML = `<p class="text-xs text-slate-400 text-center py-5 col-span-full">Tidak ada tamu dalam antrean saat ini.</p>`;
-        return;
-      }
-
-      wrap.innerHTML = list.map(t => {
-        const isSelected = selectedTrx && selectedTrx.ID_Transaksi === t.ID_Transaksi;
-        const activeClass = isSelected
-          ? "border-sky-600 bg-sky-50/90 ring-2 ring-sky-500/30 shadow-sm"
-          : "border-slate-200 bg-slate-50/80 hover:bg-white hover:border-sky-300";
-        return `
-          <button onclick="pilihTamuPosById('${escHtml(t.ID_Transaksi)}')" class="p-3.5 rounded-xl border text-left transition ${activeClass}">
-            <div class="flex justify-between items-center">
-              <span class="font-extrabold text-sm text-sky-900">${escHtml(t.Nama_Tamu)}</span>
-              <span class="text-[11px] font-semibold text-slate-500 bg-white px-2 py-0.5 rounded-md border border-slate-200">${escHtml(t.Jam_Masuk)}</span>
-            </div>
-            <div class="text-xs text-slate-800 font-bold mt-1">${escHtml(t.Treatment_Utama)}</div>
-            <div class="text-[11px] text-sky-700 font-semibold mt-0.5">Terapis: ${escHtml(t.Nama_Terapis)}</div>
-          </button>`;
-      }).join("");
-    }
-
-    function pilihTamuPosById(idTrx) {
-      const trx = (appData.antreanProses || []).find(t => t.ID_Transaksi === idTrx);
-      if (!trx) return;
-      selectedTrx = trx;
-      posCartAddOns = {};
-      posCashInput = "";
-      renderPosAntrean();
-      renderPosCart();
-    }
-
-    function renderPosMenuCatalog() {
-      const wrap = document.getElementById("posMenuCatalog");
-      const addons = (appData.layanan || []).filter(l => l.Kategori !== "Treatment");
-      if (!addons.length) {
-        wrap.innerHTML = `<p class="text-xs text-slate-400 col-span-full">Belum ada menu makanan/minuman.</p>`;
-        return;
-      }
-      wrap.innerHTML = addons.map(item => `
-        <button onclick="tambahItemKeranjangById('${escHtml(item.ID_Layanan)}')" class="p-3 bg-slate-50 hover:bg-white active:scale-95 border border-slate-200 hover:border-sky-400 rounded-xl text-left transition shadow-sm">
-          <div class="text-[10px] uppercase font-extrabold ${item.Kategori === 'Makanan' ? 'text-amber-700' : 'text-sky-700'}">${escHtml(item.Kategori)}</div>
-          <div class="text-xs font-bold text-slate-800 mt-0.5 leading-snug">${escHtml(item.Nama_Layanan)}</div>
-          <div class="text-xs font-extrabold text-sky-800 mt-1.5">${rupiah(item.Harga_Jual)}</div>
-        </button>`).join("");
-    }
-
-    function tambahItemKeranjangById(idLayanan) {
-      if (!selectedTrx) return alert("Pilih tamu dari antrean terlebih dahulu sebelum menambahkan menu!");
-      const item = (appData.layanan || []).find(l => l.ID_Layanan === idLayanan);
-      if (!item) return;
-      if (!posCartAddOns[item.ID_Layanan]) {
-        posCartAddOns[item.ID_Layanan] = { id: item.ID_Layanan, nama: item.Nama_Layanan, harga: Number(item.Harga_Jual), qty: 1 };
-      } else {
-        posCartAddOns[item.ID_Layanan].qty += 1;
-      }
-      renderPosCart();
-    }
-
-    function ubahQtyKeranjang(idLayanan, delta) {
-      if (!posCartAddOns[idLayanan]) return;
-      posCartAddOns[idLayanan].qty += delta;
-      if (posCartAddOns[idLayanan].qty <= 0) delete posCartAddOns[idLayanan];
-      renderPosCart();
-    }
-
-    function getPosTotals() {
-      if (!selectedTrx) return { treatment: 0, addOn: 0, grand: 0 };
-      const treatment = Number(selectedTrx.Harga_Treatment || 0);
-      const addOn = Object.values(posCartAddOns).reduce((sum, item) => sum + (item.harga * item.qty), 0);
-      return { treatment, addOn, grand: treatment + addOn };
-    }
-
-    function renderPosCart() {
-      const headerEl = document.getElementById("posTamuHeader");
-      const trpBadge = document.getElementById("posTerapisBadge");
-      const itemsWrap = document.getElementById("posCartItems");
-
-      if (!selectedTrx) {
-        headerEl.innerText = "Belum ada tamu dipilih";
-        trpBadge.classList.add("hidden");
-        itemsWrap.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Klik salah satu kartu tamu di atas untuk memuat keranjang tagihannya.</p>`;
-        document.getElementById("posSubtotalTreatment").innerText = "Rp 0";
-        document.getElementById("posSubtotalAddOn").innerText = "Rp 0";
-        document.getElementById("posGrandTotal").innerText = "Rp 0";
-        updateCashAndChangeDisplay();
-        return;
-      }
-
-      headerEl.innerText = `${selectedTrx.Nama_Tamu} • ${selectedTrx.ID_Transaksi}`;
-      trpBadge.innerText = `Terapis: ${selectedTrx.Nama_Terapis}`;
-      trpBadge.classList.remove("hidden");
-
-      let html = `
-        <div class="bg-sky-50/80 p-3.5 rounded-xl border border-sky-200 flex justify-between items-center">
-          <div>
-            <span class="text-[10px] bg-sky-200/80 text-sky-900 px-2 py-0.5 rounded font-extrabold">TREATMENT UTAMA</span>
-            <div class="text-sm font-bold text-slate-900 mt-1">${escHtml(selectedTrx.Treatment_Utama)}</div>
-          </div>
-          <div class="text-sm font-extrabold text-sky-900">${rupiah(selectedTrx.Harga_Treatment)}</div>
-        </div>`;
-
-      const addOnList = Object.values(posCartAddOns);
-      if (addOnList.length > 0) {
-        html += addOnList.map(item => `
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex justify-between items-center gap-2">
-            <div>
-              <div class="text-xs font-bold text-slate-800">${escHtml(item.nama)}</div>
-              <div class="text-[11px] text-slate-500">${rupiah(item.harga)} x ${item.qty}</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="ubahQtyKeranjang('${escHtml(item.id)}', -1)" class="w-7 h-7 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-bold text-sm">-</button>
-              <span class="text-xs font-extrabold w-4 text-center text-slate-800">${item.qty}</span>
-              <button onclick="ubahQtyKeranjang('${escHtml(item.id)}', 1)" class="w-7 h-7 bg-sky-100 hover:bg-sky-200 text-sky-800 rounded-lg font-bold text-sm">+</button>
-              <span class="text-xs font-extrabold text-sky-800 w-20 text-right">${rupiah(item.harga * item.qty)}</span>
-            </div>
-          </div>`).join("");
-      }
-
-      itemsWrap.innerHTML = html;
-      const totals = getPosTotals();
-      document.getElementById("posSubtotalTreatment").innerText = rupiah(totals.treatment);
-      document.getElementById("posSubtotalAddOn").innerText = rupiah(totals.addOn);
-      document.getElementById("posGrandTotal").innerText = rupiah(totals.grand);
-      updateCashAndChangeDisplay();
-    }
-
-    function pressNumpad(digit) {
-      if (!selectedTrx) return alert("Pilih tamu terlebih dahulu!");
-      if (posCashInput.length >= 10) return;
-      if (posCashInput === "" && (digit === "0" || digit === "000")) return;
-      posCashInput += digit;
-      updateCashAndChangeDisplay();
-    }
-    function backspaceNumpad() { posCashInput = posCashInput.slice(0, -1); updateCashAndChangeDisplay(); }
-    function clearNumpad() { posCashInput = ""; updateCashAndChangeDisplay(); }
-    function setUangPas() {
-      if (!selectedTrx) return alert("Pilih tamu terlebih dahulu!");
-      posCashInput = String(getPosTotals().grand);
-      updateCashAndChangeDisplay();
-    }
-    function addQuickCash(amount) {
-      if (!selectedTrx) return alert("Pilih tamu terlebih dahulu!");
-      posCashInput = String(Number(posCashInput || 0) + amount);
-      updateCashAndChangeDisplay();
-    }
-    function setExactQuickCash(amount) {
-      if (!selectedTrx) return alert("Pilih tamu terlebih dahulu!");
-      posCashInput = String(amount);
-      updateCashAndChangeDisplay();
-    }
-
-    function updateCashAndChangeDisplay() {
-      const cash = Number(posCashInput || 0);
-      const totals = getPosTotals();
-      const diff = cash - totals.grand;
-      document.getElementById("posCashDisplay").innerText = rupiah(cash);
-
-      const labelEl = document.getElementById("posChangeLabel");
-      const valEl = document.getElementById("posChangeDisplay");
-
-      if (!selectedTrx || cash === 0) {
-        labelEl.innerText = "Kembalian:";
-        labelEl.className = "text-xs font-semibold text-sky-100";
-        valEl.innerText = "Rp 0";
-        valEl.className = "text-2xl font-bold text-slate-300 font-mono";
-      } else if (diff < 0) {
-        labelEl.innerText = "Kurang Bayar:";
-        labelEl.className = "text-xs font-bold text-amber-300";
-        valEl.innerText = rupiah(Math.abs(diff));
-        valEl.className = "text-2xl font-bold text-amber-300 font-mono";
-      } else {
-        labelEl.innerText = "Uang Kembalian:";
-        labelEl.className = "text-xs font-bold text-sky-200";
-        valEl.innerText = rupiah(diff);
-        valEl.className = "text-2xl font-bold text-sky-200 font-mono";
-      }
-    }
-
-    async function konfirmasiLunas() {
-      if (!selectedTrx) return alert("Pilih tamu dari antrean terlebih dahulu!");
-      const totals = getPosTotals();
-      const cash = Number(posCashInput || 0);
-      if (cash > 0 && cash < totals.grand) {
-        return alert(`Uang yang diberikan (${rupiah(cash)}) masih kurang dari total tagihan (${rupiah(totals.grand)})!`);
-      }
-
-      const addOnList = Object.values(posCartAddOns);
-      const daftarAddOnStr = addOnList.map(i => i.qty > 1 ? `${i.nama} (${i.qty}x)` : i.nama).join(", ");
-      const kembalian = cash > 0 ? cash - totals.grand : 0;
-      const paidTrxId = selectedTrx.ID_Transaksi;
-
-      const applyLocalLunas = () => {
-        const idx = appData.transaksi.findIndex(t => t.ID_Transaksi === paidTrxId);
-        if (idx >= 0) {
-          const t = appData.transaksi[idx];
-          const hargaTreatment = Number(t.Harga_Treatment || 0);
-          t.Jam_Selesai = getLocalTimeStr();
-          t.Daftar_AddOn = daftarAddOnStr || "-";
-          t.Total_AddOn = totals.addOn;
-          t.Grand_Total_Bayar = hargaTreatment + totals.addOn;
-          t.Bersih_Pengelola = (hargaTreatment - Number(t.Hak_Terapis || 0) - Number(t.Setoran_Happy_House || 0)) + totals.addOn;
-          t.Status_Bayar = "Lunas";
-        }
-        saveCachedAppData(appData);
-        enqueueOfflineAction({ action: "selesaiBayar", idTrx: paidTrxId, daftarAddOn: daftarAddOnStr, totalAddOn: totals.addOn });
-      };
-
-      const btn = document.getElementById("btnKonfirmasiLunas");
-      btn.innerText = "Memproses Pembayaran..."; btn.disabled = true;
-
-      try {
-        if (navigator.onLine && getOfflineQueue().length === 0) {
-          const res = await fetchWithTimeout(GAS_URL, {
-            method: "POST",
-            body: JSON.stringify({ action: "selesaiBayar", idTrx: paidTrxId, daftarAddOn: daftarAddOnStr, totalAddOn: totals.addOn })
-          }, 10000);
-          const json = await res.json();
-          await loadData();
-          const updatedTrx = appData.transaksi.find(t => t.ID_Transaksi === paidTrxId);
-          if (updatedTrx && document.getElementById("chkAutoThermal").checked) {
-            cetakNota(updatedTrx, "thermal", cash, kembalian);
-          } else {
-            const infoKembali = cash > 0 ? `\nUang Diterima: ${rupiah(cash)}\nKembalian: ${rupiah(kembalian)}` : "";
-            alert(json.message + infoKembali);
-          }
-        } else {
-          applyLocalLunas();
-          const updatedTrx = appData.transaksi.find(t => t.ID_Transaksi === paidTrxId);
-          await loadData(true);
-          if (updatedTrx && document.getElementById("chkAutoThermal").checked) {
-            cetakNota(updatedTrx, "thermal", cash, kembalian);
-          } else {
-            const infoKembali = cash > 0 ? `\nUang Diterima: ${rupiah(cash)}\nKembalian: ${rupiah(kembalian)}` : "";
-            alert("Pembayaran Lunas tercatat (Mode Offline — akan otomatis sinkron saat internet menyala)." + infoKembali);
-          }
-        }
-      } catch (err) {
-        applyLocalLunas();
-        const updatedTrx = appData.transaksi.find(t => t.ID_Transaksi === paidTrxId);
-        await loadData(true);
-        if (updatedTrx && document.getElementById("chkAutoThermal").checked) {
-          cetakNota(updatedTrx, "thermal", cash, kembalian);
-        } else {
-          alert("Koneksi terputus: Pembayaran Lunas tetap tersimpan lokal dan siap dicetak.");
-        }
-      } finally {
-        btn.innerText = "✓ Selesaikan & Bayar Lunas"; btn.disabled = false;
-      }
-    }
-
-    /* RIWAYAT & CETAK NOTA */
-    function onKasirHistoryFilterChange() {
-      const isDate = document.getElementById("kasirHistoryMode").value === "tanggal_tertentu";
-      document.getElementById("kasirHistoryDate").classList.toggle("hidden", !isDate);
-      document.getElementById("kasirHistorySearch").classList.toggle("sm:col-span-2", !isDate);
-      renderKasirHistory();
-    }
-
-    function renderKasirHistory() {
-      if (!appData) return;
-      const mode = document.getElementById("kasirHistoryMode").value;
-      const targetDate = document.getElementById("kasirHistoryDate").value;
-      const keyword = document.getElementById("kasirHistorySearch").value.trim().toLowerCase();
-
-      const filtered = (appData.transaksi || []).filter(t => {
-        if (t.Status_Bayar !== "Lunas") return false;
-        const tgl = String(t.Tanggal || "");
-        if (mode === "hari_ini" && !tgl.startsWith(appData.today)) return false;
-        if (mode === "tanggal_tertentu" && targetDate && !tgl.startsWith(targetDate)) return false;
-        if (keyword && !`${t.ID_Transaksi} ${t.Nama_Tamu} ${t.Nama_Terapis} ${t.Treatment_Utama}`.toLowerCase().includes(keyword)) return false;
+    if (f.type === 'custom') {
+      return items.filter(item => {
+        if (f.start && item.date < f.start) return false;
+        if (f.end && item.date > f.end) return false;
         return true;
       });
+    }
+    return items;
+  }
 
-      const wrap = document.getElementById("listRiwayatNota");
-      if (!filtered.length) {
-        wrap.innerHTML = `<p class="text-xs text-slate-400 text-center py-5">Tidak ada transaksi lunas ditemukan pada filter ini.</p>`;
+  function getPeriodLabelText(target) {
+    const f = filterState[target];
+    if (f.type === 'daily') return 'Periode: Harian (' + getTodayLocal() + ')';
+    if (f.type === 'weekly') return 'Periode: Mingguan (' + getDateDaysAgo(6) + ' s/d ' + getTodayLocal() + ')';
+    if (f.type === 'monthly') return 'Periode: Bulan Berjalan (' + getTodayLocal().slice(0, 7) + ')';
+    if (f.type === 'all') return 'Periode: Keseluruhan (Semua Waktu)';
+    return 'Periode: ' + (f.start || 'Awal') + ' s/d ' + (f.end || 'Sekarang');
+  }
+
+  function renderDashboard() {
+    const filteredTx = filterItemsByDate(appState.transactions, 'dash');
+    const filteredExp = filterItemsByDate(appState.expenses, 'dash');
+
+    const totalOmzet = filteredTx.reduce((sum, t) => sum + Number(t.totalOmzet || 0), 0);
+    const totalSetoranHouse = filteredTx.reduce((sum, t) => sum + Number(t.houseShare || 0), 0);
+    const totalPengeluaran = filteredExp.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+    const netIncome = totalSetoranHouse - totalPengeluaran;
+
+    const aktifCount = appState.terapis.filter(t => t.status === 'Aktif').length;
+    const totalTerapis = appState.terapis.length;
+
+    document.getElementById('kpiOmzet').textContent = formatRupiah(totalOmzet);
+    document.getElementById('kpiOmzetSub').textContent = filteredTx.length + ' Transaksi Layanan';
+    document.getElementById('kpiSetoranHouse').textContent = formatRupiah(totalSetoranHouse);
+    document.getElementById('kpiPengeluaran').textContent = formatRupiah(totalPengeluaran);
+    document.getElementById('kpiPengeluaranSub').textContent = filteredExp.length + ' Catatan Biaya';
+    document.getElementById('kpiNetIncome').textContent = formatRupiah(netIncome);
+    document.getElementById('kpiAktifTerapis').textContent = aktifCount + ' / ' + totalTerapis + ' Terapis';
+    document.getElementById('dashPeriodLabel').textContent = getPeriodLabelText('dash');
+
+    const tbody = document.getElementById('dashTxTableBody');
+    if (filteredTx.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">Belum ada transaksi pada periode ini.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filteredTx.map(tx => `
+      <tr>
+        <td>${tx.date} ${tx.time || ''}</td>
+        <td><strong>${tx.id}</strong></td>
+        <td>${tx.guest}</td>
+        <td><span class="badge badge-active">${tx.terapisAlias}</span></td>
+        <td>${tx.serviceName}${tx.fnb > 0 ? ' + F&B (' + formatRupiah(tx.fnb) + ')' : ''}</td>
+        <td class="text-right">${formatRupiah(tx.totalOmzet)}</td>
+        <td class="text-right" style="color:#34d399; font-weight:600;">${formatRupiah(tx.terapisIncome)}</td>
+        <td class="text-right" style="color:#38bdf8; font-weight:600;">${formatRupiah(tx.houseShare)}</td>
+      </tr>
+    `).join('');
+  }
+
+  function populateTerapisDropdowns() {
+    const selectFilter = document.getElementById('tpNameFilter');
+    const currentFilterVal = selectFilter.value || 'ALL';
+    selectFilter.innerHTML = '<option value="ALL">-- Semua Terapis --</option>' +
+      appState.terapis.map(t => `<option value="${t.id}">${t.alias} (${t.fullName})</option>`).join('');
+    selectFilter.value = currentFilterVal;
+
+    const txSelect = document.getElementById('txTerapis');
+    const aktifTerapis = appState.terapis.filter(t => t.status === 'Aktif');
+    txSelect.innerHTML = aktifTerapis.map(t => `<option value="${t.id}">${t.alias} — ${t.fullName}</option>`).join('');
+
+    const annSelect = document.getElementById('announcerTerapisSelect');
+    annSelect.innerHTML = appState.terapis.map(t => `<option value="${t.alias}">${t.alias} (${t.status})</option>`).join('');
+  }
+
+  function renderTerapisIncome() {
+    populateTerapisDropdowns();
+    const selectedTpId = document.getElementById('tpNameFilter').value;
+    const periodTx = filterItemsByDate(appState.transactions, 'tp');
+
+    const finalTx = selectedTpId === 'ALL'
+      ? periodTx
+      : periodTx.filter(t => t.terapisId === selectedTpId);
+
+    const totalSesi = finalTx.length;
+    const totalHak = finalTx.reduce((s, t) => s + Number(t.terapisIncome || 0), 0);
+    const totalHouse = finalTx.reduce((s, t) => s + Number(t.houseShare || 0), 0);
+
+    const selectedObj = appState.terapis.find(t => t.id === selectedTpId);
+    document.getElementById('tpSelectedTitle').textContent = selectedObj
+      ? `${selectedObj.alias} (${selectedObj.fullName})`
+      : 'Semua Terapis';
+    document.getElementById('tpPeriodSubtitle').textContent = getPeriodLabelText('tp');
+    document.getElementById('tpTotalSesi').textContent = totalSesi + ' Sesi';
+    document.getElementById('tpTotalHak').textContent = formatRupiah(totalHak);
+    document.getElementById('tpTotalHouse').textContent = formatRupiah(totalHouse);
+
+    const summaryPanel = document.getElementById('tpSummaryPanel');
+    const resetBtn = document.getElementById('btnResetTerapisFilter');
+    if (selectedTpId === 'ALL') {
+      summaryPanel.classList.remove('hidden');
+      resetBtn.classList.add('hidden');
+      document.getElementById('tpDetailHeading').textContent = 'Rincian Seluruh Transaksi Terapis';
+    } else {
+      summaryPanel.classList.add('hidden');
+      resetBtn.classList.remove('hidden');
+      document.getElementById('tpDetailHeading').textContent = 'Rincian Pemasukan: ' + (selectedObj ? selectedObj.alias : '');
+    }
+
+    const summaryBody = document.getElementById('tpSummaryBody');
+    summaryBody.innerHTML = appState.terapis.map((tp, idx) => {
+      const tpTx = periodTx.filter(t => t.terapisId === tp.id);
+      const omzet = tpTx.reduce((s, t) => s + Number(t.totalOmzet || 0), 0);
+      const hak = tpTx.reduce((s, t) => s + Number(t.terapisIncome || 0), 0);
+      const house = tpTx.reduce((s, t) => s + Number(t.houseShare || 0), 0);
+
+      return `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${tp.alias}</strong></td>
+          <td>${tp.fullName}</td>
+          <td><span class="badge ${tp.status === 'Aktif' ? 'badge-active' : 'badge-off'}">${tp.status}</span></td>
+          <td class="text-right">${tpTx.length} Sesi</td>
+          <td class="text-right">${formatRupiah(omzet)}</td>
+          <td class="text-right" style="color:#34d399; font-weight:700;">${formatRupiah(hak)}</td>
+          <td class="text-right" style="color:#38bdf8;">${formatRupiah(house)}</td>
+          <td>
+            <button class="btn" style="padding:4px 9px; font-size:12px;" onclick="selectSingleTerapis('${tp.id}')">
+              Lihat Detail
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    const detailBody = document.getElementById('tpDetailBody');
+    if (finalTx.length === 0) {
+      detailBody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">Tidak ada data pemasukan terapis pada filter ini.</td></tr>';
+    } else {
+      detailBody.innerHTML = finalTx.map(tx => `
+        <tr>
+          <td>${tx.date} ${tx.time || ''}</td>
+          <td>${tx.id}</td>
+          <td><strong>${tx.terapisAlias}</strong></td>
+          <td>${tx.guest}</td>
+          <td>${tx.serviceName}</td>
+          <td class="text-right">${formatRupiah(tx.totalOmzet)}</td>
+          <td class="text-right" style="color:#34d399; font-weight:700;">${formatRupiah(tx.terapisIncome)}</td>
+          <td class="text-right" style="color:#38bdf8;">${formatRupiah(tx.houseShare)}</td>
+        </tr>
+      `).join('');
+    }
+  }
+
+  function selectSingleTerapis(tpId) {
+    document.getElementById('tpNameFilter').value = tpId;
+    renderTerapisIncome();
+  }
+
+  function resetTerapisNameFilter() {
+    document.getElementById('tpNameFilter').value = 'ALL';
+    renderTerapisIncome();
+  }
+
+  function exportTerapisCSV() {
+    const selectedTpId = document.getElementById('tpNameFilter').value;
+    const periodTx = filterItemsByDate(appState.transactions, 'tp');
+    const rows = selectedTpId === 'ALL' ? periodTx : periodTx.filter(t => t.terapisId === selectedTpId);
+
+    let csv = 'Tanggal,Jam,No_Struk,Terapis,Tamu,Layanan,Total_Omzet,Pendapatan_Terapis,Setoran_House\n';
+    rows.forEach(r => {
+      csv += `"${r.date}","${r.time || ''}","${r.id}","${r.terapisAlias}","${r.guest}","${r.serviceName}",${r.totalOmzet},${r.terapisIncome},${r.houseShare}\n`;
+    });
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `Rekap_Pendapatan_Terapis_${getTodayLocal()}.csv`;
+    link.click();
+  }
+
+  function updateMuteButtonUI() {
+    const btn = document.getElementById('btnMuteToggle');
+    const hint = document.getElementById('muteHintText');
+    if (appState.isAlertMuted) {
+      btn.className = 'btn btn-muted';
+      btn.innerHTML = '🔇 Suara Peringatan: MUTE';
+      if (hint) hint.textContent = 'Mode Senyap Aktif — Alarm timer dibisukan';
+    } else {
+      btn.className = 'btn btn-unmuted';
+      btn.innerHTML = '🔊 Suara Peringatan: AKTIF';
+      if (hint) hint.textContent = 'Suara peringatan otomatis berbunyi saat sesi selesai';
+    }
+  }
+
+  function toggleMuteAlert() {
+    appState.isAlertMuted = !appState.isAlertMuted;
+    saveState();
+    updateMuteButtonUI();
+  }
+
+  function playTimerAlertBeep(forceTest = false) {
+    if (appState.isAlertMuted && !forceTest) return;
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [880, 1108.73, 880];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.25);
+        gain.gain.setValueAtTime(0.25, ctx.currentTime + i * 0.25);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.25 + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.25);
+        osc.stop(ctx.currentTime + i * 0.25 + 0.23);
+      });
+    } catch (e) {
+      console.warn('AudioContext error:', e);
+    }
+  }
+
+  function testTimerAlertSound() {
+    if (appState.isAlertMuted) {
+      alert('Status Suara Peringatan saat ini sedang MUTE. Klik tombol "Suara Peringatan: MUTE" di kanan atas untuk mengaktifkannya kembali.');
+      return;
+    }
+    playTimerAlertBeep(true);
+  }
+
+  let audioCtxAirport = null;
+
+  function getAirportAudioContext() {
+    if (!audioCtxAirport) {
+      audioCtxAirport = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtxAirport.state === 'suspended') {
+      audioCtxAirport.resume();
+    }
+    return audioCtxAirport;
+  }
+
+  function playAirportIntroChime() {
+    return new Promise(resolve => {
+      const ctx = getAirportAudioContext();
+      const freqs = [349.23, 440.00, 523.25, 698.46];
+      const step = 0.42;
+
+      freqs.forEach((f, idx) => {
+        const start = ctx.currentTime + idx * step;
+        const duration = idx === freqs.length - 1 ? 1.35 : 0.85;
+
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const subGain = ctx.createGain();
+
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(f, start);
+        osc2.frequency.setValueAtTime(f * 2, start);
+
+        subGain.gain.setValueAtTime(0.08, start);
+        osc2.connect(subGain);
+
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.32, start + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, start + duration);
+
+        osc1.connect(gain);
+        subGain.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(start);
+        osc2.start(start);
+        osc1.stop(start + duration);
+        osc2.stop(start + duration);
+      });
+
+      setTimeout(resolve, freqs.length * step * 1000 + 600);
+    });
+  }
+
+  function playAirportOutroChime() {
+    return new Promise(resolve => {
+      const ctx = getAirportAudioContext();
+      const freqs = [523.25, 440.00, 349.23];
+      const step = 0.40;
+
+      freqs.forEach((f, idx) => {
+        const start = ctx.currentTime + idx * step;
+        const duration = idx === freqs.length - 1 ? 1.25 : 0.75;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, start);
+
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.28, start + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, start + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + duration);
+      });
+
+      setTimeout(resolve, freqs.length * step * 1000 + 550);
+    });
+  }
+
+  function speakAuthoritativeIndonesian(text) {
+    return new Promise(resolve => {
+      if (!('speechSynthesis' in window)) {
+        resolve();
         return;
       }
+      window.speechSynthesis.cancel();
 
-      wrap.innerHTML = [...filtered].reverse().map(t => `
-        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div>
-            <div class="font-bold text-slate-900">${escHtml(t.Nama_Tamu)} • <span class="text-sky-800">${escHtml(t.Treatment_Utama)}</span></div>
-            <div class="text-slate-500 text-[11px] mt-0.5">${escHtml(t.Tanggal)} (${escHtml(t.Jam_Selesai || t.Jam_Masuk)}) • Terapis: ${escHtml(t.Nama_Terapis)} • Total: <span class="text-sky-700 font-extrabold">${rupiah(t.Grand_Total_Bayar)}</span></div>
-            <div class="text-[10px] text-slate-400 font-mono mt-0.5">${escHtml(t.ID_Transaksi)}</div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button onclick="cetakNotaById('${escHtml(t.ID_Transaksi)}', 'thermal')" class="px-3 py-2 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-xl font-bold transition">🖨️ Thermal</button>
-            <button onclick="cetakNotaById('${escHtml(t.ID_Transaksi)}', 'pdf')" class="px-3 py-2 bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 rounded-xl font-bold transition">📄 PDF</button>
-          </div>
-        </div>`).join("");
-    }
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'id-ID';
 
-    function cetakNotaById(idTrx, mode) {
-      const trx = (appData.transaksi || []).find(t => t.ID_Transaksi === idTrx);
-      if (trx) cetakNota(trx, mode, 0, 0);
-    }
-
-    function cetakNota(trx, mode, uangDiterima = 0, kembalian = 0) {
-      const printArea = document.getElementById("printArea");
-      const addOnText = trx.Daftar_AddOn && trx.Daftar_AddOn !== "-" ? trx.Daftar_AddOn : "Tidak ada tambahan";
-      const originalTitle = document.title;
-      printArea.classList.remove("mode-thermal", "mode-pdf", "hidden");
-
-      const barisTunai = uangDiterima > 0
-        ? `<div style="display:flex;justify-content:space-between;"><span>Tunai</span><span>${rupiah(uangDiterima)}</span></div><div style="display:flex;justify-content:space-between;"><span>Kembali</span><span>${rupiah(kembalian)}</span></div>`
-        : "";
-
-      if (mode === "thermal") {
-        printArea.classList.add("mode-thermal");
-        printArea.innerHTML = `
-          <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:6px;margin-bottom:6px;">
-            <strong style="font-size:13px;">HAPPY HOUSE SPA</strong><br/><span>Kota Bitung, Sulawesi Utara</span><br/><span>==============================</span>
-          </div>
-          <div>
-            No   : ${escHtml(trx.ID_Transaksi)}<br/>
-            Tgl  : ${escHtml(trx.Tanggal)} ${escHtml(trx.Jam_Selesai || trx.Jam_Masuk)}<br/>
-            Tamu : ${escHtml(trx.Nama_Tamu)}<br/>
-            Trps : ${escHtml(trx.Nama_Terapis)}<br/>
-            ------------------------------<br/>
-            <strong>${escHtml(trx.Treatment_Utama)}</strong><br/>
-            <div style="text-align:right;">${rupiah(trx.Harga_Treatment)}</div>
-            Add-On: ${escHtml(addOnText)}<br/>
-            <div style="text-align:right;">${rupiah(trx.Total_AddOn || 0)}</div>
-            ------------------------------<br/>
-            <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:12px;"><span>TOTAL BAYAR</span><span>${rupiah(trx.Grand_Total_Bayar)}</span></div>
-            ${barisTunai}
-            ------------------------------<br/>
-            <div style="text-align:center;margin-top:6px;">Status: LUNAS<br/>Terima kasih atas kunjungan Anda</div>
-          </div>`;
+      const preset = document.getElementById('announcerTonePreset').value;
+      if (preset === 'authoritative') {
+        utter.pitch = 0.90;
+        utter.rate = 0.88;
+      } else if (preset === 'warm') {
+        utter.pitch = 0.98;
+        utter.rate = 0.92;
       } else {
-        printArea.classList.add("mode-pdf");
-        document.title = `Nota_${trx.ID_Transaksi}_${trx.Nama_Tamu}`;
-        printArea.innerHTML = `
-          <div style="border:1.5px solid #cbd5e1;padding:24px;border-radius:12px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0d2b45;padding-bottom:14px;margin-bottom:18px;">
-              <div style="display:flex;align-items:center;gap:12px;">
-                <img src="Logo.png" onerror="this.style.display='none'" style="height:48px;width:auto;object-fit:contain;" />
-                <div>
-                  <h2 style="margin:0;font-size:18px;font-weight:bold;color:#0d2b45;">HAPPY HOUSE SPA BITUNG</h2>
-                  <p style="margin:2px 0 0 0;font-size:11px;color:#475569;">Bukti Pembayaran Layanan & Perawatan</p>
-                </div>
-              </div>
-              <div style="text-align:right;font-size:11px;">
-                <strong>NO. NOTA: ${escHtml(trx.ID_Transaksi)}</strong><br/>Tanggal: ${escHtml(trx.Tanggal)}<br/>Jam Selesai: ${escHtml(trx.Jam_Selesai || trx.Jam_Masuk)} WITA
-              </div>
-            </div>
-            <table style="width:100%;font-size:12px;margin-bottom:16px;">
-              <tr>
-                <td style="width:130px;color:#475569;">Nama / No. Tamu</td><td>: <strong>${escHtml(trx.Nama_Tamu)}</strong></td>
-                <td style="width:110px;color:#475569;">Terapis</td><td>: <strong>${escHtml(trx.Nama_Terapis)}</strong></td>
-              </tr>
-            </table>
-            <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:16px;">
-              <thead><tr style="background:#f8fafc;border-top:1px solid #94a3b8;border-bottom:1px solid #94a3b8;"><th style="text-align:left;padding:10px;">Deskripsi Layanan / Item</th><th style="text-align:right;padding:10px;">Nominal</th></tr></thead>
-              <tbody>
-                <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:10px;">${escHtml(trx.Treatment_Utama)}</td><td style="text-align:right;padding:10px;">${rupiah(trx.Harga_Treatment)}</td></tr>
-                <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:10px;">Tambahan (Add-On): ${escHtml(addOnText)}</td><td style="text-align:right;padding:10px;">${rupiah(trx.Total_AddOn || 0)}</td></tr>
-              </tbody>
-              <tfoot><tr style="background:#f8fafc;font-weight:bold;font-size:14px;"><td style="padding:12px;border-top:2px solid #0d2b45;">TOTAL PEMBAYARAN (LUNAS)</td><td style="text-align:right;padding:12px;border-top:2px solid #0d2b45;">${rupiah(trx.Grand_Total_Bayar)}</td></tr></tfoot>
-            </table>
-            <div style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-top:24px;">
-              <div>Dicetak oleh: ${escHtml(currentUser ? (currentUser.nama || currentUser.role) : "Kasir")}</div>
-              <div>Terima kasih atas kepercayaan Anda.</div>
-            </div>
-          </div>`;
+        utter.pitch = 0.86;
+        utter.rate = 0.94;
+      }
+      utter.volume = 1.0;
+
+      const voices = window.speechSynthesis.getVoices();
+      const idVoice = voices.find(v => v.lang.toLowerCase().includes('id'));
+      if (idVoice) utter.voice = idVoice;
+
+      utter.onend = () => resolve();
+      utter.onerror = () => resolve();
+      window.speechSynthesis.speak(utter);
+    });
+  }
+
+  async function broadcastAirportAnnouncement() {
+    const text = document.getElementById('announcerText').value.trim();
+    if (!text) return;
+
+    const statusEl = document.getElementById('announcerStatusText');
+    statusEl.textContent = '🎵 Membunyikan Nada Pembuka Bandara...';
+    await playAirportIntroChime();
+
+    statusEl.textContent = '🎙️ Sedang membacakan pengumuman dengan intonasi berwibawa...';
+    await speakAuthoritativeIndonesian(text);
+
+    statusEl.textContent = '🎵 Membunyikan Nada Penutup Bandara...';
+    await playAirportOutroChime();
+
+    statusEl.textContent = '✅ Pengumuman selesai disiarkan.';
+
+    if (!appState.announcerHistory.includes(text)) {
+      appState.announcerHistory.unshift(text);
+      appState.announcerHistory = appState.announcerHistory.slice(0, 6);
+      saveState();
+      renderAnnouncer();
+    }
+  }
+
+  function stopAnnouncement() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    document.getElementById('announcerStatusText').textContent = '⏹️ Pengumuman dihentikan.';
+  }
+
+  function applyAnnouncerTemplate(type) {
+    const nama = document.getElementById('announcerTerapisSelect').value || 'Bella';
+    const templates = {
+      call_terapis: `Perhatian. Kepada terapis ${nama}, dimohon segera menuju ke meja resepsionis untuk melayani tamu. Sekali lagi, kepada terapis ${nama}, dimohon segera menuju ke meja resepsionis. Terima kasih.`,
+      room_ready: `Perhatian untuk tim operasional. Kepada terapis ${nama}, dimohon menyiapkan ruang terapi beserta perlengkapan handuk dan aromaterapi. Terima kasih atas kerja samanya.`,
+      session_end: `Perhatian. Waktu layanan sesi terapi atas nama terapis ${nama} telah memasuki lima menit terakhir. Dimohon mempersiapkan penyelesaian sesi dengan nyaman dan penuh keramahan. Terima kasih.`,
+      vip_welcome: `Selamat datang di Happy House Spa Bitung. Kepada tamu terhormat kami, ruang perawatan Anda telah siap. Terapis ${nama} akan segera mendampingi Anda. Selamat menikmati relaksasi Anda.`,
+      closing: `Perhatian kepada seluruh staf dan terapis Happy House Spa Bitung. Waktu operasional hari ini akan segera berakhir dalam lima belas menit. Dimohon merapikan seluruh peralatan dan ruangan sebelum meninggalkan area kerja. Terima kasih.`
+    };
+    document.getElementById('announcerText').value = templates[type] || '';
+  }
+
+  function updateTemplateWithTerapis() {
+    const current = document.getElementById('announcerText').value;
+    if (current.includes('Kepada terapis')) {
+      applyAnnouncerTemplate('call_terapis');
+    }
+  }
+
+  function renderAnnouncer() {
+    populateTerapisDropdowns();
+    const list = document.getElementById('announcerHistoryList');
+    list.innerHTML = appState.announcerHistory.map((item, i) => `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--bg); padding:10px 12px; border-radius:8px; border:1px solid var(--border);">
+        <span style="font-size:13px;">${item}</span>
+        <button class="btn btn-accent" style="white-space:nowrap;" onclick="replayHistory(${i})">🔊 Siarkan Ulang</button>
+      </div>
+    `).join('');
+  }
+
+  function replayHistory(idx) {
+    document.getElementById('announcerText').value = appState.announcerHistory[idx];
+    broadcastAirportAnnouncement();
+  }
+
+  function renderKasir() {
+    populateTerapisDropdowns();
+    const srvSelect = document.getElementById('txService');
+    srvSelect.innerHTML = appState.services.map(s =>
+      `<option value="${s.id}">${s.name} — ${formatRupiah(s.price)}</option>`
+    ).join('');
+    calculatePosTotal();
+    renderTimers();
+  }
+
+  function calculatePosTotal() {
+    const srvId = document.getElementById('txService').value;
+    const srv = appState.services.find(s => s.id === srvId) || appState.services[0];
+    const fnb = Number(document.getElementById('txFnb').value || 0);
+    const total = (srv ? srv.price : 0) + fnb;
+    document.getElementById('txTotalDisplay').value = formatRupiah(total);
+    calculateChange();
+  }
+
+  function calculateChange() {
+    const srvId = document.getElementById('txService').value;
+    const srv = appState.services.find(s => s.id === srvId) || appState.services[0];
+    const fnb = Number(document.getElementById('txFnb').value || 0);
+    const total = (srv ? srv.price : 0) + fnb;
+    const paid = Number(document.getElementById('txPaid').value || 0);
+    const change = Math.max(0, paid - total);
+    document.getElementById('txChangeDisplay').value = formatRupiah(change);
+  }
+
+  function submitTransaction() {
+    const guest = document.getElementById('txGuest').value.trim() || 'Tamu Walk-In';
+    const tpId = document.getElementById('txTerapis').value;
+    const tp = appState.terapis.find(t => t.id === tpId);
+    const srvId = document.getElementById('txService').value;
+    const srv = appState.services.find(s => s.id === srvId);
+    const fnb = Number(document.getElementById('txFnb').value || 0);
+    const method = document.getElementById('txMethod').value;
+
+    if (!tp || !srv) {
+      alert('Pastikan terapis dan layanan telah dipilih.');
+      return;
+    }
+
+    const totalOmzet = srv.price + fnb;
+    const houseShare = srv.houseCut;
+    const terapisIncome = srv.price - srv.houseCut;
+
+    const now = new Date();
+    const timeStr = now.toTimeString().slice(0, 5);
+    const newTx = {
+      id: 'TRX-' + (1001 + appState.transactions.length),
+      date: getTodayLocal(),
+      time: timeStr,
+      guest,
+      terapisId: tp.id,
+      terapisAlias: tp.alias,
+      serviceName: srv.name,
+      fnb,
+      totalOmzet,
+      houseShare,
+      terapisIncome,
+      method
+    };
+
+    appState.transactions.unshift(newTx);
+    appState.activeTimers.push({
+      id: 'TMR-' + Date.now(),
+      guest,
+      terapis: tp.alias,
+      service: srv.name,
+      endTime: Date.now() + srv.duration * 60000,
+      alerted: false
+    });
+
+    saveState();
+    syncToGoogleSheets('addTransaction', newTx);
+    document.getElementById('txGuest').value = '';
+    document.getElementById('txFnb').value = 0;
+    document.getElementById('txPaid').value = 0;
+    calculatePosTotal();
+    renderTimers();
+    alert('Transaksi ' + newTx.id + ' berhasil disimpan & timer sesi dimulai!');
+  }
+
+  function announceNewSessionFromKasir() {
+    const tpId = document.getElementById('txTerapis').value;
+    const tp = appState.terapis.find(t => t.id === tpId);
+    const guest = document.getElementById('txGuest').value.trim() || 'tamu';
+    navigateTo('announcer');
+    if (tp) {
+      document.getElementById('announcerTerapisSelect').value = tp.alias;
+      document.getElementById('announcerText').value =
+        `Perhatian. Kepada terapis ${tp.alias}, dimohon segera menuju ke meja resepsionis untuk mendampingi ${guest}. Sekali lagi, kepada terapis ${tp.alias}, dimohon segera menuju ke meja resepsionis. Terima kasih.`;
+      broadcastAirportAnnouncement();
+    }
+  }
+
+  function renderTimers() {
+    const grid = document.getElementById('activeTimersGrid');
+    if (appState.activeTimers.length === 0) {
+      grid.innerHTML = '<div style="color:var(--text-muted); font-size:13px;">Tidak ada sesi terapi yang sedang berjalan.</div>';
+      return;
+    }
+
+    grid.innerHTML = appState.activeTimers.map(tmr => {
+      const diff = tmr.endTime - Date.now();
+      const mins = Math.max(0, Math.floor(diff / 60000));
+      const secs = Math.max(0, Math.floor((diff % 60000) / 1000));
+      const formatted = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+      const cls = diff <= 0 ? 'done' : (mins <= 5 ? 'warning' : '');
+
+      if (diff <= 0 && !tmr.alerted) {
+        tmr.alerted = true;
+        saveState();
+        playTimerAlertBeep(false);
       }
 
-      window.print();
-      setTimeout(() => { printArea.classList.add("hidden"); document.title = originalTitle; }, 500);
+      return `
+        <div class="timer-card">
+          <div>
+            <div style="font-weight:700; font-size:14px;">${tmr.guest}</div>
+            <div style="font-size:12px; color:var(--text-muted);">Terapis: <strong>${tmr.terapis}</strong> • ${tmr.service}</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="timer-clock ${cls}">${diff <= 0 ? 'SELESAI' : formatted}</div>
+            <button class="btn" style="padding:3px 8px; font-size:11px; margin-top:4px;" onclick="removeTimer('${tmr.id}')">Tutup</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function removeTimer(id) {
+    appState.activeTimers = appState.activeTimers.filter(t => t.id !== id);
+    saveState();
+    renderTimers();
+  }
+
+  setInterval(() => {
+    if (!document.getElementById('view-kasir').classList.contains('hidden')) {
+      renderTimers();
+    }
+  }, 1000);
+
+  function renderMasterData() {
+    document.getElementById('expDate').value = getTodayLocal();
+    const tpBody = document.getElementById('masterTerapisBody');
+    tpBody.innerHTML = appState.terapis.map(t => `
+      <tr>
+        <td>${t.id}</td>
+        <td><strong>${t.alias}</strong></td>
+        <td>${t.fullName}</td>
+        <td>${t.dob}</td>
+        <td><span class="badge ${t.status === 'Aktif' ? 'badge-active' : 'badge-off'}">${t.status}</span></td>
+        <td>
+          <button class="btn" style="padding:4px 9px; font-size:12px;" onclick="toggleTerapisStatus('${t.id}')">
+            Set ${t.status === 'Aktif' ? 'Off' : 'Aktif'}
+          </button>
+        </td>
+      </tr>
+    `).join('');
+
+    const expBody = document.getElementById('expenseTableBody');
+    expBody.innerHTML = appState.expenses.map(e => `
+      <tr>
+        <td>${e.date}</td>
+        <td>${e.desc}</td>
+        <td class="text-right" style="color:#f87171; font-weight:600;">${formatRupiah(e.amount)}</td>
+      </tr>
+    `).join('');
+  }
+
+  function addTerapis() {
+    const fullName = document.getElementById('newTpFull').value.trim();
+    const alias = document.getElementById('newTpAlias').value.trim();
+    const dob = document.getElementById('newTpDob').value.trim() || '-';
+    const status = document.getElementById('newTpStatus').value;
+
+    if (!fullName || !alias) {
+      alert('Nama lengkap dan nama alias terapis wajib diisi.');
+      return;
     }
 
-    /* PENGELUARAN */
-    function filterMasterPengeluaran() {
-      const raw = document.getElementById("outSearch").value.trim();
-      const q = raw.toLowerCase();
-      const box = document.getElementById("outSuggestions");
-      if (!q) { box.innerHTML = ""; return; }
+    const newTp = {
+      id: 'TRP-0' + (appState.terapis.length + 1),
+      fullName,
+      alias,
+      dob,
+      status
+    };
+    appState.terapis.push(newTp);
+    saveState();
+    syncToGoogleSheets('addTerapis', newTp);
+    document.getElementById('newTpFull').value = '';
+    document.getElementById('newTpAlias').value = '';
+    document.getElementById('newTpDob').value = '';
+    renderMasterData();
+    populateTerapisDropdowns();
+  }
 
-      currentExpenseMatches = (appData.masterPengeluaran || []).filter(m => String(m.Nama_Barang_dan_Merek).toLowerCase().includes(q));
-      let html = currentExpenseMatches.map((m, idx) => `
-        <button onclick="pilihItemPengeluaranByIndex(${idx})" class="w-full text-left px-3.5 py-2.5 bg-white hover:bg-sky-50 border border-slate-200 rounded-xl text-xs flex justify-between shadow-sm">
-          <span class="text-slate-800"><strong>${escHtml(m.Nama_Barang_dan_Merek)}</strong> (${escHtml(m.Kategori)})</span>
-          <span class="text-sky-800 font-bold">${rupiah(m.Harga_Terakhir)}</span>
-        </button>`).join("");
+  function toggleTerapisStatus(id) {
+    const tp = appState.terapis.find(t => t.id === id);
+    if (tp) {
+      tp.status = tp.status === 'Aktif' ? 'Off' : 'Aktif';
+      saveState();
+      renderMasterData();
+      populateTerapisDropdowns();
+    }
+  }
 
-      html += `
-        <button onclick="pilihItemPengeluaranBaru()" class="w-full text-left px-3.5 py-2.5 bg-amber-50 border border-amber-300 text-amber-900 rounded-xl text-xs font-bold">
-          + Item "${escHtml(raw)}" belum ada? Klik untuk tambah item baru
-        </button>`;
-      box.innerHTML = html;
+  function addExpense() {
+    const date = document.getElementById('expDate').value || getTodayLocal();
+    const desc = document.getElementById('expDesc').value.trim();
+    const amount = Number(document.getElementById('expAmount').value || 0);
+
+    if (!desc || amount <= 0) {
+      alert('Isi keterangan dan nominal pengeluaran dengan benar.');
+      return;
     }
 
-    function pilihItemPengeluaranByIndex(idx) {
-      const item = currentExpenseMatches[idx];
-      if (!item) return;
-      isNewExpenseItem = false;
-      document.getElementById("outSuggestions").innerHTML = "";
-      document.getElementById("outDetailForm").classList.remove("hidden");
-      document.getElementById("badgeItemBaru").classList.add("hidden");
-      const inputNama = document.getElementById("outNamaMerek");
-      inputNama.value = item.Nama_Barang_dan_Merek || "";
-      inputNama.readOnly = true;
-      document.getElementById("outKategori").value = item.Kategori;
-      document.getElementById("outHarga").value = item.Harga_Terakhir;
-    }
+    const newExp = { id: 'EXP-' + Date.now(), date, desc, amount };
+    appState.expenses.unshift(newExp);
+    saveState();
+    syncToGoogleSheets('addExpense', newExp);
+    document.getElementById('expDesc').value = '';
+    document.getElementById('expAmount').value = '';
+    renderMasterData();
+  }
 
-    function pilihItemPengeluaranBaru() {
-      isNewExpenseItem = true;
-      document.getElementById("outSuggestions").innerHTML = "";
-      document.getElementById("outDetailForm").classList.remove("hidden");
-      document.getElementById("badgeItemBaru").classList.remove("hidden");
-      const inputNama = document.getElementById("outNamaMerek");
-      inputNama.value = document.getElementById("outSearch").value.trim();
-      inputNama.readOnly = false;
-      document.getElementById("outHarga").value = "";
-    }
+  function openConfigModal() {
+    document.getElementById('gasUrlInput').value = appState.gasUrl || '';
+    document.getElementById('configModal').classList.remove('hidden');
+  }
 
-    function toggleBuktiMode() {
-      const tanpaBukti = document.getElementById("chkTanpaBukti").checked;
-      document.getElementById("wrapFotoBukti").classList.toggle("hidden", tanpaBukti);
-      document.getElementById("wrapAlasanBukti").classList.toggle("hidden", !tanpaBukti);
-    }
+  function closeConfigModal() {
+    document.getElementById('configModal').classList.add('hidden');
+  }
 
-    function compressImage(file, maxW = 800, quality = 0.7) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement("canvas");
-            const scale = Math.min(1, maxW / img.width);
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
-            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
+  function saveGasUrl() {
+    appState.gasUrl = document.getElementById('gasUrlInput').value.trim();
+    saveState();
+    closeConfigModal();
+    if (appState.gasUrl) {
+      syncFromGoogleSheets();
+    }
+  }
+
+  async function syncToGoogleSheets(action, payload) {
+    if (!appState.gasUrl) return;
+    try {
+      document.getElementById('syncStatusText').textContent = 'Menyinkronkan ke Google Sheets...';
+      await fetch(appState.gasUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, payload })
       });
+      document.getElementById('syncStatusText').textContent = 'Tersinkron ke Google Sheets • ' + new Date().toTimeString().slice(0, 5);
+    } catch (e) {
+      document.getElementById('syncStatusText').textContent = 'Tersimpan di Cache Lokal (Offline)';
     }
+  }
 
-    async function submitPengeluaran() {
-      const kategori = document.getElementById("outKategori").value;
-      const namaItemMerek = document.getElementById("outNamaMerek").value.trim();
-      const qty = Number(document.getElementById("outQty").value);
-      const hargaSatuan = Number(document.getElementById("outHarga").value);
-      const tanpaBukti = document.getElementById("chkTanpaBukti").checked;
-      const alasan = document.getElementById("outAlasan").value;
-      const catatan = document.getElementById("outCatatan").value.trim();
-      const fileInput = document.getElementById("outFotoInput");
-
-      if (!namaItemMerek || !hargaSatuan) return alert("Nama barang/merek dan harga wajib diisi!");
-      let fotoBase64 = "";
-      if (tanpaBukti) {
-        if (!alasan) return alert("Pilih alasan kenapa tidak ada foto bukti!");
-      } else {
-        if (!fileInput.files.length) return alert("Wajib ambil foto bukti atau centang 'Tidak ada foto bukti'!");
-        fotoBase64 = await compressImage(fileInput.files[0]);
-      }
-
-      const payload = {
-        action: "tambahPengeluaran",
-        isItemBaru: isNewExpenseItem,
-        kategori, namaItemMerek, qty, hargaSatuan,
-        statusBukti: tanpaBukti ? "Tanpa Bukti" : "Ada Foto",
-        fotoBase64,
-        alasanTanpaBukti: alasan,
-        catatan,
-        diinputOleh: currentUser.nama || currentUser.role
-      };
-
-      const applyLocalPengeluaran = () => {
-        if (isNewExpenseItem) {
-          appData.masterPengeluaran.push({ ID_Item: "ITM-OFF-" + Date.now(), Kategori: kategori, Nama_Barang_dan_Merek: namaItemMerek, Satuan: "Pcs", Harga_Terakhir: hargaSatuan });
-        }
-        appData.pengeluaran.push({
-          ID_Pengeluaran: "OUT-OFF-" + Date.now(),
-          Tanggal: getLocalDateStr(),
-          Jam: getLocalTimeStr(),
-          Kategori: kategori,
-          Nama_Item_Merek: namaItemMerek,
-          Qty: qty,
-          Harga_Satuan: hargaSatuan,
-          Total_Keluar: qty * hargaSatuan,
-          Status_Bukti: payload.statusBukti,
-          Link_Foto_atau_Alasan: tanpaBukti ? alasan : "(Menunggu Unggah Foto Saat Online)",
-          Catatan_Tambahan: catatan,
-          Diinput_Oleh: payload.diinputOleh
-        });
-        saveCachedAppData(appData);
-        enqueueOfflineAction(payload);
-      };
-
-      const btn = document.getElementById("btnSimpanOut");
-      btn.innerText = "Menyimpan..."; btn.disabled = true;
-
-      try {
-        if (navigator.onLine && getOfflineQueue().length === 0) {
-          const res = await fetchWithTimeout(GAS_URL, { method: "POST", body: JSON.stringify(payload) }, 15000);
-          const json = await res.json();
-          alert(json.message);
-          document.getElementById("outDetailForm").classList.add("hidden");
-          document.getElementById("outSearch").value = "";
-          await loadData();
-        } else {
-          applyLocalPengeluaran();
-          alert("Pengeluaran tersimpan (Mode Offline — foto & data otomatis terunggah saat internet kembali menyala).");
-          document.getElementById("outDetailForm").classList.add("hidden");
-          document.getElementById("outSearch").value = "";
-          await loadData(true);
-        }
-      } catch (err) {
-        applyLocalPengeluaran();
-        alert("Koneksi terputus: Pengeluaran tetap tersimpan lokal dan akan otomatis terunggah.");
-        document.getElementById("outDetailForm").classList.add("hidden");
-        document.getElementById("outSearch").value = "";
-        await loadData(true);
-      } finally {
-        btn.innerText = "Simpan Pengeluaran"; btn.disabled = false;
-      }
+  async function syncFromGoogleSheets() {
+    if (!appState.gasUrl) return;
+    try {
+      document.getElementById('syncStatusText').textContent = 'Mengambil data dari Google Sheets...';
+      const res = await fetch(appState.gasUrl + '?action=getAll');
+      const data = await res.json();
+      if (data.terapis && data.terapis.length) appState.terapis = data.terapis;
+      if (data.transactions && data.transactions.length) appState.transactions = data.transactions;
+      if (data.expenses && data.expenses.length) appState.expenses = data.expenses;
+      saveState();
+      renderDashboard();
+      document.getElementById('syncStatusText').textContent = 'Google Sheets Terhubung • ' + new Date().toTimeString().slice(0, 5);
+    } catch (e) {
+      document.getElementById('syncStatusText').textContent = 'Gagal terhubung ke Sheets — Menggunakan Cache Lokal';
     }
+  }
 
-    /* DASHBOARD */
-    function onFilterModeChange() {
-      const mode = document.getElementById("adminFilterMode").value;
-      document.getElementById("adminFilterDate").classList.toggle("hidden", mode !== "harian");
-      document.getElementById("adminFilterMonth").classList.toggle("hidden", mode !== "bulanan");
-      renderAdminDashboard();
+  window.addEventListener('DOMContentLoaded', () => {
+    const today = getTodayLocal();
+    document.getElementById('dashStartDate').value = today;
+    document.getElementById('dashEndDate').value = today;
+    document.getElementById('tpStartDate').value = today;
+    document.getElementById('tpEndDate').value = today;
+    document.getElementById('roleSelect').value = appState.role || 'pengelola';
+
+    updateMuteButtonUI();
+    populateTerapisDropdowns();
+    renderDashboard();
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
     }
-
-    function matchPeriode(tanggalStr) {
-      const mode = document.getElementById("adminFilterMode").value;
-      const tgl = String(tanggalStr || "");
-      if (mode === "harian") return tgl.startsWith(document.getElementById("adminFilterDate").value);
-      if (mode === "bulanan") return tgl.startsWith(document.getElementById("adminFilterMonth").value);
-      return true;
-    }
-
-    function renderAdminDashboard() {
-      const mode = document.getElementById("adminFilterMode").value;
-      const badge = document.getElementById("adminPeriodeBadge");
-      badge.innerText = mode === "harian" ? "Tanggal: " + document.getElementById("adminFilterDate").value : mode === "bulanan" ? "Bulan: " + document.getElementById("adminFilterMonth").value : "Semua Periode";
-
-      const lunas = (appData.transaksi || []).filter(t => t.Status_Bayar === "Lunas" && matchPeriode(t.Tanggal));
-      const pengeluaranFiltered = (appData.pengeluaran || []).filter(p => matchPeriode(p.Tanggal));
-
-      const omzet = lunas.reduce((s, t) => s + Number(t.Grand_Total_Bayar || 0), 0);
-      const hakTrp = lunas.reduce((s, t) => s + Number(t.Hak_Terapis || 0), 0);
-      const hakHH = lunas.reduce((s, t) => s + Number(t.Setoran_Happy_House || 0), 0);
-      const bersih = lunas.reduce((s, t) => s + Number(t.Bersih_Pengelola || 0), 0);
-      const keluar = pengeluaranFiltered.reduce((s, p) => s + Number(p.Total_Keluar || 0), 0);
-
-      document.getElementById("statOmzet").innerText = rupiah(omzet);
-      document.getElementById("statTerapis").innerText = rupiah(hakTrp);
-      document.getElementById("statHappyHouse").innerText = rupiah(hakHH);
-      document.getElementById("statBersihKotor").innerText = rupiah(bersih);
-      document.getElementById("statKeluar").innerText = rupiah(keluar);
-      document.getElementById("statProfitRiil").innerText = rupiah(bersih - keluar);
-
-      if (typeof Chart !== "undefined") {
-        if (chart1) chart1.destroy();
-        chart1 = new Chart(document.getElementById("chartKeuangan"), {
-          type: "bar",
-          data: {
-            labels: ["Omzet", "Terapis 20%", "Happy House 20%", "Bersih 60%", "Pengeluaran", "Laba Riil"],
-            datasets: [{ label: "Rupiah", data: [omzet, hakTrp, hakHH, bersih, keluar, bersih - keluar], backgroundColor: ["#64748b", "#0284c7", "#d97706", "#0d9488", "#4f46e5", "#0d2b45"], borderRadius: 6 }]
-          },
-          options: { plugins: { legend: { display: false } } }
-        });
-
-        const mapTrp = {};
-        lunas.forEach(t => { mapTrp[t.Nama_Terapis] = (mapTrp[t.Nama_Terapis] || 0) + 1; });
-        if (chart2) chart2.destroy();
-        chart2 = new Chart(document.getElementById("chartTerapis"), {
-          type: "doughnut",
-          data: {
-            labels: Object.keys(mapTrp).length ? Object.keys(mapTrp) : ["Belum ada data"],
-            datasets: [{ data: Object.values(mapTrp).length ? Object.values(mapTrp) : [1], backgroundColor: Object.keys(mapTrp).length ? ["#0284c7", "#154c79", "#38bdf8", "#0d9488"] : ["#cbd5e1"] }]
-          }
-        });
-      }
-
-      const bioWrap = document.getElementById("listBiodataTerapisAdmin");
-      const photosMap = getTerapisPhotosMap();
-      bioWrap.innerHTML = (!appData.terapis || !appData.terapis.length)
-        ? `<p class="text-xs text-slate-400">Belum ada terapis yang didaftarkan.</p>`
-        : appData.terapis.map(t => {
-          const hasPhoto = Boolean(photosMap[t.Nama_Alias] || t.Foto_URL || t.Link_Foto);
-          return `
-            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-              <div>
-                <span class="px-2.5 py-0.5 bg-sky-100 text-sky-900 border border-sky-200 rounded-md font-bold mr-1.5">Alias: ${escHtml(t.Nama_Alias)}</span>
-                <span class="font-bold text-slate-900">${escHtml(t.Nama_Lengkap)}</span>
-                <div class="text-slate-500 text-[11px] mt-1">TTL: ${escHtml(t.Tempat_Tgl_Lahir || "-")} • ID: ${escHtml(t.ID_Terapis)}</div>
-              </div>
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="triggerTerapisPhotoUpload(event, '${escHtml(t.Nama_Alias)}')" class="px-3 py-1.5 bg-white hover:bg-sky-50 text-sky-800 border border-sky-200 rounded-xl font-bold transition">
-                  📷 ${hasPhoto ? "Ganti Foto" : "Pasang Foto"}
-                </button>
-                <span class="text-[11px] text-sky-800 bg-sky-50 px-2.5 py-1.5 rounded-xl border border-sky-200 font-bold">${escHtml(t.Status)}</span>
-              </div>
-            </div>`;
-        }).join("");
-
-      const auditBox = document.getElementById("listAuditPengeluaran");
-      auditBox.innerHTML = !pengeluaranFiltered.length
-        ? `<p class="text-xs text-slate-400">Tidak ada catatan pengeluaran pada periode ini.</p>`
-        : [...pengeluaranFiltered].reverse().map(p => `
-          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex justify-between items-center gap-2 text-xs">
-            <div>
-              <div class="font-bold text-slate-900">${escHtml(p.Nama_Item_Merek)} (${p.Qty}x) — <span class="text-indigo-700">${rupiah(p.Total_Keluar)}</span></div>
-              <div class="text-slate-500 text-[11px]">${escHtml(p.Tanggal)} ${escHtml(p.Jam)} • Oleh: ${escHtml(p.Diinput_Oleh)} ${p.Catatan_Tambahan ? "• " + escHtml(p.Catatan_Tambahan) : ""}</div>
-            </div>
-            <div>
-              ${p.Status_Bukti === "Ada Foto" && String(p.Link_Foto_atau_Alasan).startsWith("http")
-                ? `<a href="${escHtml(p.Link_Foto_atau_Alasan)}" target="_blank" class="px-3 py-1.5 bg-sky-100 text-sky-900 border border-sky-200 rounded-xl font-bold">Lihat Foto</a>`
-                : `<span class="px-3 py-1.5 bg-amber-50 text-amber-900 border border-amber-200 rounded-xl font-semibold">${escHtml(p.Link_Foto_atau_Alasan)}</span>`}
-            </div>
-          </div>`).join("");
-    }
-
-    async function tambahMaster(target) {
-      let body = { action: "tambahMasterData", target };
-      if (target === "layanan") {
-        body.nama = document.getElementById("newSrvNama").value.trim();
-        body.kategori = document.getElementById("newSrvKat").value;
-        body.harga = document.getElementById("newSrvHarga").value;
-        body.persenTerapis = document.getElementById("newSrvPTerapis").value;
-        body.persenHH = document.getElementById("newSrvPHH").value;
-        if (!body.nama || !body.harga) return alert("Nama layanan dan harga wajib diisi!");
-      } else {
-        body.namaLengkap = document.getElementById("newTrpLengkap").value.trim();
-        body.namaAlias = document.getElementById("newTrpAlias").value.trim();
-        body.ttl = document.getElementById("newTrpTTL").value.trim();
-        if (!body.namaLengkap || !body.namaAlias || !body.ttl) return alert("Nama Lengkap, Nama Alias, dan Tempat/Tanggal Lahir wajib diisi semua!");
-      }
-
-      const applyLocalMaster = () => {
-        if (target === "layanan") {
-          appData.layanan.push({ ID_Layanan: "SRV-OFF-" + Date.now(), Nama_Layanan: body.nama, Kategori: body.kategori, Harga_Jual: Number(body.harga), Persen_Terapis: Number(body.persenTerapis) / 100, Persen_HappyHouse: Number(body.persenHH) / 100, Status: "Aktif" });
-        } else {
-          appData.terapis.push({ ID_Terapis: "TRP-OFF-" + Date.now(), Nama_Lengkap: body.namaLengkap, Nama_Alias: body.namaAlias, Tempat_Tgl_Lahir: body.ttl, Status: "Aktif" });
-        }
-        saveCachedAppData(appData);
-        enqueueOfflineAction(body);
-      };
-
-      try {
-        if (navigator.onLine && getOfflineQueue().length === 0) {
-          const res = await fetchWithTimeout(GAS_URL, { method: "POST", body: JSON.stringify(body) }, 10000);
-          const json = await res.json();
-          alert(json.message);
-          await loadData();
-        } else {
-          applyLocalMaster();
-          alert("Data master tersimpan (Mode Offline — akan otomatis sinkron ke Google Sheets).");
-          await loadData(true);
-        }
-      } catch (err) {
-        applyLocalMaster();
-        alert("Koneksi terputus: Data master tetap tersimpan lokal dan akan otomatis sinkron.");
-        await loadData(true);
-      }
-
-      if (target === "terapis") {
-        document.getElementById("newTrpLengkap").value = "";
-        document.getElementById("newTrpAlias").value = "";
-        document.getElementById("newTrpTTL").value = "";
-      } else {
-        document.getElementById("newSrvNama").value = "";
-        document.getElementById("newSrvHarga").value = "";
-      }
-    }
-  </script>
+  });
+</script>
 </body>
 </html>
