@@ -6,20 +6,76 @@
   <title>Happy House Spa Bitung - Sistem Operasional & POS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { background-color: #0f172a; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
-    .card { background-color: #1e293b; border: 1px solid #334155; border-radius: 1rem; }
+    :root {
+      --bg-sand: #faf8f5;
+      --bg-cream: #f2ede4;
+      --brand-navy: #0b1320;
+      --brand-gold: #c6973f;
+      --brand-emerald: #0f766e;
+    }
+    body {
+      background: linear-gradient(145deg, #fcfaf7 0%, #f3eee5 55%, #ece5d8 100%);
+      color: #1e293b;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    .font-serif-brand {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .card {
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(214, 203, 184, 0.75);
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(198, 151, 63, 0.08);
+    }
+    .card-hover {
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px -10px rgba(15, 23, 42, 0.1), 0 6px 14px -4px rgba(198, 151, 63, 0.16);
+      border-color: #c6973f;
+    }
+    .input-modern {
+      background-color: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      color: #0f172a;
+      transition: all 0.18s ease;
+    }
+    .input-modern:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #c6973f;
+      box-shadow: 0 0 0 3px rgba(198, 151, 63, 0.16);
+    }
     .numpad-btn {
-      background-color: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 0.75rem;
-      font-weight: 700;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid #e2e8f0;
+      border-radius: 0.9rem;
+      font-weight: 800;
       font-size: 1.15rem;
       padding: 0.85rem 0;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
       transition: all 0.1s;
       user-select: none;
     }
-    .numpad-btn:active { transform: scale(0.96); background-color: #334155; }
+    .numpad-btn:hover {
+      border-color: #cbd5e1;
+      background: #f1f5f9;
+    }
+    .numpad-btn:active {
+      transform: scale(0.95);
+      background: #e2e8f0;
+    }
+    .logo-frame {
+      background-color: #0b1320;
+      border: 2px solid #d4af37;
+      box-shadow: 0 8px 20px -4px rgba(11, 19, 32, 0.25);
+    }
 
     /* CSS CETAK DUA MODE: THERMAL 58MM ATAU PDF / DOKUMEN A4 */
     @media print {
@@ -42,7 +98,7 @@
       #printArea.mode-pdf {
         width: 100%;
         max-width: 180mm;
-        font-family: Arial, Helvetica, sans-serif;
+        font-family: 'Plus Jakarta Sans', Arial, sans-serif;
         font-size: 13px;
         line-height: 1.5;
         padding: 12mm;
@@ -50,7 +106,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen pb-16">
+<body class="min-h-screen pb-16 antialiased selection:bg-amber-200 selection:text-slate-900">
 
   <!-- KONFIGURASI URL GOOGLE APPS SCRIPT -->
   <script>
@@ -60,206 +116,268 @@
   <!-- AREA TERSEMBUNYI KHUSUS CETAK THERMAL / PDF -->
   <div id="printArea" class="hidden"></div>
 
-  <!-- NAVBAR -->
-  <header id="navbar" class="hidden sticky top-0 z-40 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3 flex justify-between items-center">
-    <div class="flex items-center gap-3">
-      <img src="Logo.png" onerror="this.style.display='none'" alt="Logo" class="w-9 h-9 rounded-lg object-cover bg-amber-500/20" />
-      <div>
-        <h1 class="font-bold text-amber-400 text-sm leading-tight">HAPPY HOUSE SPA</h1>
-        <p id="userBadge" class="text-xs text-slate-400">Bitung • Pengelola</p>
+  <!-- NAVBAR MODERN -->
+  <header id="navbar" class="hidden sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200/80 px-4 py-3 shadow-sm">
+    <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl logo-frame overflow-hidden flex items-center justify-center shrink-0">
+          <img src="Logo.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="HA SPA" class="w-full h-full object-cover" />
+          <div style="display:none" class="w-full h-full flex-col items-center justify-center text-[#d4af37] leading-none">
+            <span class="font-serif-brand font-bold text-sm tracking-tighter">HA</span>
+            <span class="text-[7px] tracking-widest mt-0.5">SPA</span>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif-brand font-bold text-slate-900 text-base tracking-wide leading-tight">HAPPY HOUSE SPA</h1>
+            <span id="netStatusBadge" class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-700 border border-emerald-200">● Online</span>
+          </div>
+          <p id="userBadge" class="text-xs text-slate-500 font-medium">Bitung • Pengelola</p>
+        </div>
       </div>
-    </div>
-    <div class="flex gap-2">
-      <button onclick="loadData()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs font-medium">↻ Refresh</button>
-      <button onclick="logout()" class="px-3 py-1.5 bg-rose-600/20 text-rose-400 hover:bg-rose-600/30 rounded-lg text-xs font-medium">Keluar</button>
+
+      <div class="flex items-center gap-2">
+        <button id="btnSyncQueue" onclick="syncOfflineQueue(true)" class="hidden px-3 py-1.5 bg-amber-100 border border-amber-300 text-amber-800 hover:bg-amber-200 rounded-xl text-xs font-bold transition">
+          ⏳ 0 Tertunda
+        </button>
+        <button onclick="loadData()" class="px-3.5 py-2 bg-stone-100 hover:bg-stone-200 text-slate-700 border border-stone-200 rounded-xl text-xs font-semibold transition">
+          ↻ Sync
+        </button>
+        <button onclick="logout()" class="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-xl text-xs font-semibold transition">
+          Keluar
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- 1. HALAMAN LOGIN -->
-  <section id="loginView" class="max-w-md mx-auto px-4 pt-16">
-    <div class="card p-6 shadow-xl text-center">
-      <img src="Logo.png" onerror="this.src='https://placehold.co/96x96/1e293b/fbbf24?text=HA'" alt="Logo Happy House Spa" class="w-24 h-24 mx-auto rounded-2xl mb-4 object-cover border border-amber-500/30" />
-      <h2 class="text-xl font-bold text-amber-400">Happy House Spa Bitung</h2>
-      <p class="text-xs text-slate-400 mb-6">Masuk sesuai tugas operasional harian</p>
+  <!-- 1. HALAMAN LOGIN (MODERN LUXURY RESORT) -->
+  <section id="loginView" class="max-w-md mx-auto px-4 pt-12 sm:pt-16">
+    <div class="card p-7 sm:p-8 text-center relative overflow-hidden">
+      <!-- Dekorasi Garis Emas Atas -->
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0b1320] via-[#d4af37] to-[#0f766e]"></div>
+
+      <!-- LOGO MONOGRAM HA SPA -->
+      <div class="w-28 h-28 mx-auto rounded-3xl logo-frame overflow-hidden mb-5 flex items-center justify-center">
+        <img src="Logo.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Logo HA Spa" class="w-full h-full object-cover" />
+        <div style="display:none" class="w-full h-full flex-col items-center justify-center text-[#d4af37]">
+          <span class="font-serif-brand font-bold text-4xl tracking-tight">HA</span>
+          <span class="text-xs tracking-[0.35em] mt-1 font-semibold">SPA</span>
+        </div>
+      </div>
+
+      <span class="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-amber-700 bg-amber-50 border border-amber-200/80 px-3 py-1 rounded-full mb-2">
+        Bitung • Wellness & Massage
+      </span>
+      <h2 class="font-serif-brand text-2xl font-bold text-slate-900">Happy House Spa</h2>
+      <p class="text-xs text-slate-500 mt-1 mb-6">Portal Operasional & Point of Sale (Online & Offline)</p>
 
       <div class="space-y-4 text-left">
         <div>
-          <label class="text-xs text-slate-400 block mb-1">Username</label>
-          <input id="loginUser" type="text" placeholder="admin / kasir / guest" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm focus:outline-none focus:border-amber-400" />
+          <label class="text-xs font-semibold text-slate-600 block mb-1.5">Username</label>
+          <input id="loginUser" type="text" placeholder="admin / kasir / guest" class="w-full px-4 py-3 input-modern rounded-xl text-sm font-medium" />
         </div>
         <div>
-          <label class="text-xs text-slate-400 block mb-1">PIN Akses</label>
-          <input id="loginPin" type="password" inputmode="numeric" placeholder="••••" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm focus:outline-none focus:border-amber-400" />
+          <label class="text-xs font-semibold text-slate-600 block mb-1.5">PIN Akses</label>
+          <input id="loginPin" type="password" inputmode="numeric" placeholder="••••" class="w-full px-4 py-3 input-modern rounded-xl text-sm font-medium tracking-widest" />
         </div>
-        <button id="btnLogin" onclick="handleLogin()" class="w-full py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl text-sm transition">Masuk Aplikasi</button>
+        <button id="btnLogin" onclick="handleLogin()" class="w-full py-3.5 bg-gradient-to-r from-[#0b1320] to-[#1e293b] hover:from-[#162338] hover:to-[#0f172a] text-[#f3d078] font-bold rounded-xl text-sm shadow-md transition">
+          Masuk ke Sistem →
+        </button>
       </div>
-      <p class="text-[11px] text-slate-500 mt-5">Default PIN — Guest: 0000 | Kasir: 1111 | Admin / Pengelola: 1234</p>
+
+      <div class="mt-6 pt-4 border-t border-stone-200/80 flex justify-center gap-3 text-[11px] text-slate-500">
+        <span>Guest: <strong class="text-slate-700">0000</strong></span>
+        <span>•</span>
+        <span>Kasir: <strong class="text-slate-700">1111</strong></span>
+        <span>•</span>
+        <span>Pengelola: <strong class="text-slate-700">1234</strong></span>
+      </div>
     </div>
   </section>
 
   <!-- CONTAINER UTAMA SETELAH LOGIN -->
-  <main id="appContainer" class="hidden max-w-5xl mx-auto px-4 pt-5 space-y-6">
+  <main id="appContainer" class="hidden max-w-5xl mx-auto px-4 pt-6 space-y-6">
 
-    <!-- MENU NAVIGASI SUBMENU (4 KARTU) -->
-    <div id="menuGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+    <!-- BANNER PERINGATAN MODE OFFLINE -->
+    <div id="offlineBanner" class="hidden bg-amber-50 border border-amber-300 text-amber-900 px-4 py-3.5 rounded-2xl text-xs shadow-sm flex items-start gap-3">
+      <span class="text-lg leading-none">📡</span>
+      <div>
+        <strong class="text-amber-800 block font-bold">Mode Offline Aktif (Koneksi Internet Terputus)</strong>
+        <span class="text-amber-700">Seluruh input tamu, kasir POS, dan pengeluaran tetap berjalan normal menggunakan database lokal perangkat dan otomatis terkirim ke Google Sheets saat sinyal kembali.</span>
+      </div>
+    </div>
+
+    <!-- MENU NAVIGASI SUBMENU (4 KARTU MODERN) -->
+    <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
     <!-- PANEL A: INPUT TAMU BARU (NOMOR TERKUNCI + ALIAS OPSIONAL) -->
-    <section id="panelGuest" class="hidden card p-5 space-y-4 max-w-2xl mx-auto">
-      <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-        <h3 class="font-bold text-amber-400">Input Tamu Masuk</h3>
-        <button onclick="showHome()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg">← Menu Utama</button>
+    <section id="panelGuest" class="hidden card p-6 space-y-5 max-w-2xl mx-auto">
+      <div class="flex justify-between items-center border-b border-stone-200 pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Resepsionis</span>
+          <h3 class="font-serif-brand font-bold text-slate-900 text-xl">Input Tamu Masuk</h3>
+        </div>
+        <button onclick="showHome()" class="text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-slate-700 px-3.5 py-2 rounded-xl border border-stone-200 transition">
+          ← Menu Utama
+        </button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="text-xs text-slate-400 block mb-1">Nomor Urut Tamu (Otomatis Terkunci)</label>
-          <input id="inNomorTamu" type="text" readonly class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm font-bold text-amber-400 cursor-not-allowed select-none" />
+          <label class="text-xs font-semibold text-slate-600 block mb-1.5">Nomor Urut Tamu (Otomatis Terkunci)</label>
+          <input id="inNomorTamu" type="text" readonly class="w-full px-4 py-3 bg-amber-50/80 border border-amber-300 rounded-xl text-sm font-extrabold text-amber-900 cursor-not-allowed select-none" />
         </div>
         <div>
-          <label class="text-xs text-slate-400 block mb-1">Nama Alias / Panggilan (Opsional)</label>
-          <input id="inAliasTamu" type="text" placeholder="Kosongkan jika tidak perlu..." class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-amber-400" />
+          <label class="text-xs font-semibold text-slate-600 block mb-1.5">Nama Alias / Panggilan (Opsional)</label>
+          <input id="inAliasTamu" type="text" placeholder="Kosongkan jika tidak perlu..." class="w-full px-4 py-3 input-modern rounded-xl text-sm" />
         </div>
       </div>
 
       <div>
-        <label class="text-xs text-slate-400 block mb-1">Pilih Treatment Utama</label>
-        <select id="inTreatment" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm"></select>
+        <label class="text-xs font-semibold text-slate-600 block mb-1.5">Pilih Treatment Utama</label>
+        <select id="inTreatment" class="w-full px-4 py-3 input-modern rounded-xl text-sm font-medium"></select>
       </div>
 
       <div>
-        <label class="text-xs text-slate-400 block mb-1">Pilih Terapis (Nama Alias)</label>
-        <select id="inTerapis" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm"></select>
-        <p id="msgTerapisKosong" class="hidden text-[11px] text-rose-400 mt-1">Belum ada terapis aktif. Minta Pengelola/Admin menambahkan data terapis terlebih dahulu.</p>
+        <label class="text-xs font-semibold text-slate-600 block mb-1.5">Pilih Terapis (Nama Alias)</label>
+        <select id="inTerapis" class="w-full px-4 py-3 input-modern rounded-xl text-sm font-medium"></select>
+        <p id="msgTerapisKosong" class="hidden text-xs text-rose-600 font-medium mt-1.5 bg-rose-50 px-3 py-2 rounded-lg border border-rose-200">
+          Belum ada terapis aktif. Minta Pengelola/Admin menambahkan data terapis terlebih dahulu.
+        </p>
       </div>
 
-      <button id="btnMulaiLayanan" onclick="submitTamuBaru()" class="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl text-sm">Mulai Layanan Pijat</button>
+      <button id="btnMulaiLayanan" onclick="submitTamuBaru()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-md shadow-emerald-600/20 transition">
+        ✓ Mulai Layanan Pijat
+      </button>
     </section>
 
     <!-- PANEL B: MESIN KASIR POS (KIRI: KERANJANG & MENU | KANAN: NUMPAD & KEMBALIAN) -->
     <section id="panelKasir" class="hidden space-y-5">
       <!-- HEADER KASIR -->
-      <div class="card p-4 flex flex-wrap justify-between items-center gap-3">
+      <div class="card p-4 sm:p-5 flex flex-wrap justify-between items-center gap-3">
         <div>
-          <h3 class="font-bold text-amber-400 text-base">Kasir & Point of Sale (POS)</h3>
-          <p class="text-[11px] text-slate-400">Pilih tamu dari antrean, tambahkan menu makanan/minuman ke keranjang, lalu hitung pembayaran</p>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Point of Sale</span>
+          <h3 class="font-serif-brand font-bold text-slate-900 text-xl">Kasir & Pembayaran Tamu</h3>
         </div>
-        <div class="flex items-center gap-2">
-          <label class="flex items-center gap-2 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800 cursor-pointer text-xs">
-            <input id="chkAutoThermal" type="checkbox" onchange="saveThermalPref()" class="w-3.5 h-3.5 accent-amber-500 rounded" />
-            <span class="text-slate-300">Auto-Thermal</span>
+        <div class="flex items-center gap-2.5">
+          <label class="flex items-center gap-2 bg-stone-100 px-3.5 py-2 rounded-xl border border-stone-200 cursor-pointer text-xs font-semibold text-slate-700">
+            <input id="chkAutoThermal" type="checkbox" onchange="saveThermalPref()" class="w-4 h-4 accent-emerald-600 rounded" />
+            <span>Auto-Thermal</span>
           </label>
-          <button onclick="showHome()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg font-medium">← Menu Utama</button>
+          <button onclick="showHome()" class="text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-slate-700 px-3.5 py-2 rounded-xl border border-stone-200 transition">
+            ← Menu Utama
+          </button>
         </div>
       </div>
 
-      <!-- ANTREAN TAMU AKTIF (PILIH TAMU UNTUK MASUK KE KERANJANG POS) -->
-      <div class="card p-4 space-y-2.5">
+      <!-- ANTREAN TAMU AKTIF -->
+      <div class="card p-4 sm:p-5 space-y-3">
         <div class="flex justify-between items-center">
-          <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">1. Pilih Tamu dari Antrean Layanan</span>
-          <span id="badgeAntreanCount" class="text-[11px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-semibold">0 Tamu</span>
+          <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">1. Pilih Tamu dari Antrean Layanan</span>
+          <span id="badgeAntreanCount" class="text-xs bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-0.5 rounded-full font-bold">0 Tamu</span>
         </div>
-        <div id="listAntrean" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        <div id="listAntrean" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
-      <!-- AREA POS UTAMA: 2 KOLOM (KIRI: KERANJANG & TAMBAH MENU | KANAN: NUMPAD ANGKA & KEMBALIAN) -->
-      <div id="posWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- AREA POS UTAMA: 2 KOLOM -->
+      <div id="posWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         
-        <!-- KOLOM KIRI (7 KOLOM): KERANJANG TAGIHAN + KATALOG MAKANAN & MINUMAN -->
-        <div class="lg:col-span-7 space-y-4">
-          <!-- KERANJANG BELANJA TAMU -->
-          <div class="card p-4 space-y-3 border-amber-500/30">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-2.5">
+        <!-- KOLOM KIRI: KERANJANG TAGIHAN + KATALOG MAKANAN & MINUMAN -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="card p-5 space-y-4 border-amber-300/70">
+            <div class="flex justify-between items-center border-b border-stone-200 pb-3">
               <div>
-                <span class="text-[11px] text-slate-400 block">Keranjang Tagihan Aktif</span>
-                <h4 id="posTamuHeader" class="font-bold text-amber-400 text-sm">Belum ada tamu dipilih</h4>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Keranjang Tagihan Aktif</span>
+                <h4 id="posTamuHeader" class="font-bold text-slate-900 text-base">Belum ada tamu dipilih</h4>
               </div>
-              <span id="posTerapisBadge" class="hidden text-xs bg-slate-800 text-sky-300 px-2.5 py-1 rounded-lg font-medium">Terapis: -</span>
+              <span id="posTerapisBadge" class="hidden text-xs bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1 rounded-full font-bold">Terapis: -</span>
             </div>
 
-            <!-- DAFTAR ITEM DI KERANJANG -->
-            <div id="posCartItems" class="space-y-2 min-h-[110px]">
-              <p class="text-xs text-slate-500 text-center py-8">Klik salah satu kartu tamu di atas untuk memuat keranjang tagihannya.</p>
+            <div id="posCartItems" class="space-y-2.5 min-h-[120px]">
+              <p class="text-xs text-slate-400 text-center py-8">Klik salah satu kartu tamu di atas untuk memuat keranjang tagihannya.</p>
             </div>
 
-            <!-- RINGKASAN SUBTOTAL KERANJANG -->
-            <div class="pt-3 border-t border-slate-800 space-y-1 text-xs">
-              <div class="flex justify-between text-slate-400">
+            <div class="pt-3 border-t border-stone-200 space-y-1.5 text-xs">
+              <div class="flex justify-between text-slate-500 font-medium">
                 <span>Treatment Utama</span>
-                <span id="posSubtotalTreatment">Rp 0</span>
+                <span id="posSubtotalTreatment" class="text-slate-700 font-semibold">Rp 0</span>
               </div>
-              <div class="flex justify-between text-slate-400">
+              <div class="flex justify-between text-slate-500 font-medium">
                 <span>Tambahan Makanan & Minuman</span>
-                <span id="posSubtotalAddOn">Rp 0</span>
+                <span id="posSubtotalAddOn" class="text-slate-700 font-semibold">Rp 0</span>
               </div>
-              <div class="flex justify-between items-center pt-2 border-t border-slate-800/80 text-base font-bold">
-                <span class="text-white">TOTAL TAGIHAN</span>
-                <span id="posGrandTotal" class="text-amber-400 text-xl">Rp 0</span>
+              <div class="flex justify-between items-center pt-2.5 border-t border-stone-200 text-base font-extrabold">
+                <span class="text-slate-800">TOTAL TAGIHAN</span>
+                <span id="posGrandTotal" class="text-amber-700 text-2xl">Rp 0</span>
               </div>
             </div>
           </div>
 
-          <!-- KATALOG MENU TAMBAHAN (MAKANAN & MINUMAN) UNTUK DIKLIK MASUK KERANJANG -->
-          <div class="card p-4 space-y-3">
+          <!-- KATALOG MENU TAMBAHAN -->
+          <div class="card p-5 space-y-3">
             <div class="flex justify-between items-center">
-              <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider">2. Tambah Menu Makanan & Minuman</h4>
-              <span class="text-[11px] text-slate-400">Klik menu untuk tambah ke keranjang</span>
+              <h4 class="text-xs font-bold text-emerald-700 uppercase tracking-wider">2. Tambah Menu Makanan & Minuman</h4>
+              <span class="text-[11px] text-slate-400">Ketuk menu untuk tambah</span>
             </div>
-            <div id="posMenuCatalog" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+            <div id="posMenuCatalog" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
           </div>
         </div>
 
-        <!-- KOLOM KANAN (5 KOLOM): TOMBOL ANGKA (NUMPAD), UANG DIBERIKAN & KEMBALIAN -->
-        <div class="lg:col-span-5 card p-4 flex flex-col justify-between space-y-3 border-emerald-500/30">
-          <div class="space-y-3">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-              <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">3. Pembayaran & Kembalian</span>
-              <button onclick="setUangPas()" class="text-[11px] bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 px-2.5 py-1 rounded-md font-bold">Uang Pas</button>
+        <!-- KOLOM KANAN: NUMPAD & KEMBALIAN -->
+        <div class="lg:col-span-5 card p-5 flex flex-col justify-between space-y-4 border-emerald-300/70">
+          <div class="space-y-3.5">
+            <div class="flex justify-between items-center border-b border-stone-200 pb-2.5">
+              <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider">3. Pembayaran & Kembalian</span>
+              <button onclick="setUangPas()" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 px-3 py-1 rounded-lg font-bold transition">
+                Uang Pas
+              </button>
             </div>
 
             <!-- LAYAR DISPLAY UANG DIBERIKAN & KEMBALIAN -->
-            <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-2.5">
+            <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-2.5 shadow-inner">
               <div class="flex justify-between items-center">
-                <span class="text-xs text-slate-400">Uang Diberikan:</span>
-                <span id="posCashDisplay" class="text-xl font-bold text-white font-mono">Rp 0</span>
+                <span class="text-xs text-slate-400 font-medium">Uang Diberikan:</span>
+                <span id="posCashDisplay" class="text-2xl font-bold text-white font-mono">Rp 0</span>
               </div>
-              <div class="flex justify-between items-center pt-2 border-t border-slate-800">
-                <span id="posChangeLabel" class="text-xs font-semibold text-slate-400">Kembalian:</span>
-                <span id="posChangeDisplay" class="text-xl font-bold text-emerald-400 font-mono">Rp 0</span>
+              <div class="flex justify-between items-center pt-2.5 border-t border-slate-800">
+                <span id="posChangeLabel" class="text-xs font-bold text-slate-400">Kembalian:</span>
+                <span id="posChangeDisplay" class="text-2xl font-bold text-emerald-400 font-mono">Rp 0</span>
               </div>
             </div>
 
             <!-- TOMBOL NOMINAL CEPAT -->
-            <div class="grid grid-cols-4 gap-1.5">
-              <button onclick="addQuickCash(50000)" class="py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-[11px] font-semibold text-slate-200">+50rb</button>
-              <button onclick="addQuickCash(100000)" class="py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-[11px] font-semibold text-slate-200">+100rb</button>
-              <button onclick="setExactQuickCash(150000)" class="py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-[11px] font-semibold text-amber-300">150rb</button>
-              <button onclick="setExactQuickCash(200000)" class="py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-[11px] font-semibold text-amber-300">200rb</button>
+            <div class="grid grid-cols-4 gap-2">
+              <button onclick="addQuickCash(50000)" class="py-2 bg-stone-100 hover:bg-stone-200 border border-stone-200 rounded-xl text-xs font-bold text-slate-700">+50rb</button>
+              <button onclick="addQuickCash(100000)" class="py-2 bg-stone-100 hover:bg-stone-200 border border-stone-200 rounded-xl text-xs font-bold text-slate-700">+100rb</button>
+              <button onclick="setExactQuickCash(150000)" class="py-2 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl text-xs font-bold text-amber-800">150rb</button>
+              <button onclick="setExactQuickCash(200000)" class="py-2 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl text-xs font-bold text-amber-800">200rb</button>
             </div>
 
-            <!-- KEYPAD ANGKA LAYAR SENTUH (NUMPAD) -->
+            <!-- KEYPAD ANGKA -->
             <div class="grid grid-cols-3 gap-2">
-              <button onclick="pressNumpad('7')" class="numpad-btn text-white">7</button>
-              <button onclick="pressNumpad('8')" class="numpad-btn text-white">8</button>
-              <button onclick="pressNumpad('9')" class="numpad-btn text-white">9</button>
+              <button onclick="pressNumpad('7')" class="numpad-btn text-slate-800">7</button>
+              <button onclick="pressNumpad('8')" class="numpad-btn text-slate-800">8</button>
+              <button onclick="pressNumpad('9')" class="numpad-btn text-slate-800">9</button>
 
-              <button onclick="pressNumpad('4')" class="numpad-btn text-white">4</button>
-              <button onclick="pressNumpad('5')" class="numpad-btn text-white">5</button>
-              <button onclick="pressNumpad('6')" class="numpad-btn text-white">6</button>
+              <button onclick="pressNumpad('4')" class="numpad-btn text-slate-800">4</button>
+              <button onclick="pressNumpad('5')" class="numpad-btn text-slate-800">5</button>
+              <button onclick="pressNumpad('6')" class="numpad-btn text-slate-800">6</button>
 
-              <button onclick="pressNumpad('1')" class="numpad-btn text-white">1</button>
-              <button onclick="pressNumpad('2')" class="numpad-btn text-white">2</button>
-              <button onclick="pressNumpad('3')" class="numpad-btn text-white">3</button>
+              <button onclick="pressNumpad('1')" class="numpad-btn text-slate-800">1</button>
+              <button onclick="pressNumpad('2')" class="numpad-btn text-slate-800">2</button>
+              <button onclick="pressNumpad('3')" class="numpad-btn text-slate-800">3</button>
 
-              <button onclick="clearNumpad()" class="numpad-btn text-rose-400 text-sm">C</button>
-              <button onclick="pressNumpad('0')" class="numpad-btn text-white">0</button>
-              <button onclick="pressNumpad('000')" class="numpad-btn text-amber-300 text-sm">000</button>
+              <button onclick="clearNumpad()" class="numpad-btn text-rose-600 text-sm">C</button>
+              <button onclick="pressNumpad('0')" class="numpad-btn text-slate-800">0</button>
+              <button onclick="pressNumpad('000')" class="numpad-btn text-amber-700 text-sm">000</button>
             </div>
           </div>
 
-          <!-- TOMBOL AKSI BAYAR LUNAS -->
           <div class="pt-2 space-y-2">
-            <button onclick="backspaceNumpad()" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold">⌫ Hapus 1 Digit</button>
-            <button id="btnKonfirmasiLunas" onclick="konfirmasiLunas()" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl text-sm shadow-lg transition">
+            <button onclick="backspaceNumpad()" class="w-full py-2.5 bg-stone-100 hover:bg-stone-200 text-slate-700 border border-stone-200 rounded-xl text-xs font-bold transition">
+              ⌫ Hapus 1 Digit
+            </button>
+            <button id="btnKonfirmasiLunas" onclick="konfirmasiLunas()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-md shadow-emerald-600/20 transition">
               ✓ Selesaikan & Bayar Lunas
             </button>
           </div>
@@ -268,51 +386,56 @@
 
       <!-- PANEL RIWAYAT TRANSAKSI & CETAK ULANG NOTA LAMPAU -->
       <div class="card p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 pb-3">
           <div>
-            <h4 class="text-sm font-bold text-emerald-400">Riwayat Transaksi & Cetak Ulang Nota</h4>
-            <p class="text-[11px] text-slate-400">Cetak nota hari ini maupun tanggal yang sudah lewat (Thermal 58mm atau PDF)</p>
+            <h4 class="text-base font-bold text-slate-900">Riwayat Transaksi & Cetak Ulang Nota</h4>
+            <p class="text-xs text-slate-500">Cetak nota hari ini maupun tanggal yang sudah lewat (Thermal 58mm atau PDF)</p>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <select id="kasirHistoryMode" onchange="onKasirHistoryFilterChange()" class="px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-amber-300 font-semibold">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <select id="kasirHistoryMode" onchange="onKasirHistoryFilterChange()" class="px-3.5 py-2.5 input-modern rounded-xl text-xs font-bold text-amber-800">
             <option value="hari_ini">Hari Ini</option>
             <option value="tanggal_tertentu">Pilih Tanggal Lampau</option>
             <option value="semua">Semua Riwayat Lunas</option>
           </select>
 
-          <input id="kasirHistoryDate" type="date" onchange="renderKasirHistory()" class="hidden px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white" />
+          <input id="kasirHistoryDate" type="date" onchange="renderKasirHistory()" class="hidden px-3.5 py-2.5 input-modern rounded-xl text-xs" />
 
-          <input id="kasirHistorySearch" oninput="renderKasirHistory()" type="text" placeholder="Cari No. TRX / Tamu / Terapis..." class="px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white sm:col-span-2" />
+          <input id="kasirHistorySearch" oninput="renderKasirHistory()" type="text" placeholder="Cari No. TRX / Tamu / Terapis..." class="px-3.5 py-2.5 input-modern rounded-xl text-xs sm:col-span-2" />
         </div>
 
-        <div id="listRiwayatNota" class="space-y-2 max-h-96 overflow-y-auto"></div>
+        <div id="listRiwayatNota" class="space-y-2.5 max-h-96 overflow-y-auto"></div>
       </div>
     </section>
 
     <!-- PANEL C: INPUT PENGELUARAN ANTI-DUPLIKAT + FOTO BUKTI -->
-    <section id="panelPengeluaran" class="hidden card p-5 space-y-4 max-w-2xl mx-auto">
-      <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-        <h3 class="font-bold text-amber-400">Catat Pengeluaran Operasional</h3>
-        <button onclick="showHome()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg">← Menu Utama</button>
+    <section id="panelPengeluaran" class="hidden card p-6 space-y-5 max-w-2xl mx-auto">
+      <div class="flex justify-between items-center border-b border-stone-200 pb-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600">Operasional</span>
+          <h3 class="font-serif-brand font-bold text-slate-900 text-xl">Catat Pengeluaran</h3>
+        </div>
+        <button onclick="showHome()" class="text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-slate-700 px-3.5 py-2 rounded-xl border border-stone-200 transition">
+          ← Menu Utama
+        </button>
       </div>
 
       <div>
-        <label class="text-xs text-slate-400 block mb-1">Cari Barang / Pengeluaran (Ketik dulu agar tidak ganda)</label>
-        <input id="outSearch" oninput="filterMasterPengeluaran()" type="text" placeholder="Ketik misal: tisu, minyak, sabun, parkir..." class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm" />
-        <div id="outSuggestions" class="mt-2 space-y-1 max-h-40 overflow-y-auto"></div>
+        <label class="text-xs font-semibold text-slate-600 block mb-1.5">Cari Barang / Pengeluaran (Ketik dulu agar tidak ganda)</label>
+        <input id="outSearch" oninput="filterMasterPengeluaran()" type="text" placeholder="Ketik misal: tisu, minyak, sabun, parkir..." class="w-full px-4 py-3 input-modern rounded-xl text-sm" />
+        <div id="outSuggestions" class="mt-2 space-y-1.5 max-h-44 overflow-y-auto"></div>
       </div>
 
-      <div id="outDetailForm" class="hidden space-y-3 bg-slate-900/80 p-4 rounded-xl border border-slate-700">
-        <div id="badgeItemBaru" class="hidden text-xs bg-amber-500/20 text-amber-300 px-3 py-1.5 rounded-lg">
+      <div id="outDetailForm" class="hidden space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200">
+        <div id="badgeItemBaru" class="hidden text-xs bg-amber-100 border border-amber-300 text-amber-900 px-3.5 py-2 rounded-xl">
           Item baru! Wajib tulis format: <strong>[Nama Barang] - [Merek & Ukuran]</strong>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label class="text-xs text-slate-400 block mb-1">Kategori</label>
-            <select id="outKategori" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm">
+            <label class="text-xs font-semibold text-slate-600 block mb-1">Kategori</label>
+            <select id="outKategori" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-sm">
               <option value="Perlengkapan Pijat">Perlengkapan Pijat (Tisu/Minyak)</option>
               <option value="Operasional Harian">Operasional Harian (Sabun/Air)</option>
               <option value="Belanja Stok Makan/Minum">Belanja Stok Makan/Minum</option>
@@ -321,36 +444,36 @@
             </select>
           </div>
           <div>
-            <label class="text-xs text-slate-400 block mb-1">Nama Barang & Merek</label>
-            <input id="outNamaMerek" type="text" placeholder="Contoh: Tisu Wajah - Paseo 250 Sheet" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm" />
+            <label class="text-xs font-semibold text-slate-600 block mb-1">Nama Barang & Merek</label>
+            <input id="outNamaMerek" type="text" placeholder="Contoh: Tisu Wajah - Paseo 250 Sheet" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-sm" />
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-3.5">
           <div>
-            <label class="text-xs text-slate-400 block mb-1">Jumlah (Qty)</label>
-            <input id="outQty" type="number" value="1" min="1" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm" />
+            <label class="text-xs font-semibold text-slate-600 block mb-1">Jumlah (Qty)</label>
+            <input id="outQty" type="number" value="1" min="1" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-sm" />
           </div>
           <div>
-            <label class="text-xs text-slate-400 block mb-1">Harga Satuan (Rp)</label>
-            <input id="outHarga" type="number" placeholder="15000" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm" />
+            <label class="text-xs font-semibold text-slate-600 block mb-1">Harga Satuan (Rp)</label>
+            <input id="outHarga" type="number" placeholder="15000" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-sm" />
           </div>
         </div>
 
-        <div class="pt-2 border-t border-slate-800 space-y-2">
-          <label class="flex items-center gap-2 text-xs text-amber-300 cursor-pointer">
-            <input id="chkTanpaBukti" type="checkbox" onchange="toggleBuktiMode()" class="rounded" />
+        <div class="pt-3 border-t border-stone-200 space-y-3">
+          <label class="flex items-center gap-2.5 text-xs font-semibold text-amber-800 cursor-pointer">
+            <input id="chkTanpaBukti" type="checkbox" onchange="toggleBuktiMode()" class="w-4 h-4 accent-amber-600 rounded" />
             <span>Tidak ada foto bukti / struk (misal: parkir / driver)</span>
           </label>
 
           <div id="wrapFotoBukti">
-            <label class="text-xs text-slate-400 block mb-1">Ambil Foto Nota / Barang (Wajib)</label>
-            <input id="outFotoInput" type="file" accept="image/*" capture="environment" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-slate-950 file:font-semibold" />
+            <label class="text-xs font-semibold text-slate-600 block mb-1.5">Ambil Foto Nota / Barang (Wajib)</label>
+            <input id="outFotoInput" type="file" accept="image/*" capture="environment" class="w-full text-xs text-slate-600 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:bg-amber-600 file:text-white file:font-bold hover:file:bg-amber-700" />
           </div>
 
           <div id="wrapAlasanBukti" class="hidden">
-            <label class="text-xs text-slate-400 block mb-1">Alasan Tidak Ada Bukti (Wajib Pilih)</label>
-            <select id="outAlasan" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm">
+            <label class="text-xs font-semibold text-slate-600 block mb-1.5">Alasan Tidak Ada Bukti (Wajib Pilih)</label>
+            <select id="outAlasan" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-sm">
               <option value="">-- Pilih Alasan --</option>
               <option value="Parkir / Retribusi Lapangan (Tidak ada karcis)">Parkir / Retribusi Lapangan (Tidak ada karcis)</option>
               <option value="Ongkos Driver / Kurir Lokal (Tanpa resi)">Ongkos Driver / Kurir Lokal (Tanpa resi)</option>
@@ -360,27 +483,34 @@
           </div>
 
           <div>
-            <label class="text-xs text-slate-400 block mb-1">Catatan Tambahan (Opsional)</label>
-            <input id="outCatatan" type="text" placeholder="Contoh: Beli di warung depan KEK" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm" />
+            <label class="text-xs font-semibold text-slate-600 block mb-1">Catatan Tambahan (Opsional)</label>
+            <input id="outCatatan" type="text" placeholder="Contoh: Beli di warung depan KEK" class="w-full px-3.5 py-2.5 input-modern rounded-xl text-sm" />
           </div>
         </div>
 
-        <button id="btnSimpanOut" onclick="submitPengeluaran()" class="w-full py-3 bg-rose-500 hover:bg-rose-400 text-white font-bold rounded-xl text-sm">Simpan Pengeluaran</button>
+        <button id="btnSimpanOut" onclick="submitPengeluaran()" class="w-full py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-sm shadow-md shadow-rose-600/20 transition">
+          Simpan Pengeluaran
+        </button>
       </div>
     </section>
 
     <!-- PANEL D: DASHBOARD PENGELOLA / ADMIN -->
     <section id="panelAdmin" class="hidden space-y-5">
-      <div class="flex justify-between items-center">
-        <h3 class="font-bold text-amber-400 text-lg">Dashboard Pengelola & Grafik</h3>
-        <button onclick="showHome()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg">← Menu Utama</button>
+      <div class="card p-4 sm:p-5 flex justify-between items-center">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Laporan & Manajemen</span>
+          <h3 class="font-serif-brand font-bold text-slate-900 text-xl">Dashboard Pengelola</h3>
+        </div>
+        <button onclick="showHome()" class="text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-slate-700 px-3.5 py-2 rounded-xl border border-stone-200 transition">
+          ← Menu Utama
+        </button>
       </div>
 
       <!-- BAR FILTER PERIODE HARIAN / BULANAN / SEMUA -->
       <div class="card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <span class="text-xs text-slate-400 font-medium">Filter Laporan:</span>
-          <select id="adminFilterMode" onchange="onFilterModeChange()" class="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs font-semibold text-amber-300">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xs text-slate-600 font-bold">Filter Laporan:</span>
+          <select id="adminFilterMode" onchange="onFilterModeChange()" class="px-3.5 py-2 input-modern rounded-xl text-xs font-bold text-amber-800">
             <option value="harian">Harian</option>
             <option value="bulanan">Bulanan</option>
             <option value="semua">Semua Waktu</option>
@@ -388,1018 +518,22 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <input id="adminFilterDate" type="date" onchange="renderAdminDashboard()" class="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white" />
-          <input id="adminFilterMonth" type="month" onchange="renderAdminDashboard()" class="hidden px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white" />
-          <span id="adminPeriodeBadge" class="text-[11px] bg-amber-500/10 text-amber-300 px-2.5 py-1 rounded-md border border-amber-500/20">Hari Ini</span>
+          <input id="adminFilterDate" type="date" onchange="renderAdminDashboard()" class="px-3.5 py-2 input-modern rounded-xl text-xs font-semibold" />
+          <input id="adminFilterMonth" type="month" onchange="renderAdminDashboard()" class="hidden px-3.5 py-2 input-modern rounded-xl text-xs font-semibold" />
+          <span id="adminPeriodeBadge" class="text-xs bg-amber-100 text-amber-800 px-3 py-1.5 rounded-xl border border-amber-200 font-bold">Hari Ini</span>
         </div>
       </div>
 
       <!-- KARTU RINGKASAN ANGKA -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
         <div class="card p-4">
-          <p class="text-xs text-slate-400">Omzet Kotor (Lunas)</p>
-          <p id="statOmzet" class="text-lg font-bold text-white mt-1">Rp 0</p>
-        </div>
-        <div class="card p-4">
-          <p class="text-xs text-slate-400">Hak Terapis (20%)</p>
-          <p id="statTerapis" class="text-lg font-bold text-sky-400 mt-1">Rp 0</p>
+          <p class="text-xs font-semibold text-slate-500">Omzet Kotor (Lunas)</p>
+          <p id="statOmzet" class="text-xl font-extrabold text-slate-900 mt-1">Rp 0</p>
         </div>
         <div class="card p-4">
-          <p class="text-xs text-slate-400">Setoran Happy House (20%)</p>
-          <p id="statHappyHouse" class="text-lg font-bold text-amber-400 mt-1">Rp 0</p>
+          <p class="text-xs font-semibold text-slate-500">Hak Terapis (20%)</p>
+          <p id="statTerapis" class="text-xl font-extrabold text-sky-600 mt-1">Rp 0</p>
         </div>
         <div class="card p-4">
-          <p class="text-xs text-slate-400">Pendapatan Bersih (60% + AddOn)</p>
-          <p id="statBersihKotor" class="text-lg font-bold text-emerald-300 mt-1">Rp 0</p>
-        </div>
-        <div class="card p-4">
-          <p class="text-xs text-slate-400">Total Pengeluaran</p>
-          <p id="statKeluar" class="text-lg font-bold text-rose-400 mt-1">Rp 0</p>
-        </div>
-        <div class="card p-4 border-emerald-500/50">
-          <p class="text-xs text-emerald-300">Laba Bersih Riil</p>
-          <p id="statProfitRiil" class="text-lg font-bold text-emerald-400 mt-1">Rp 0</p>
-        </div>
-      </div>
-
-      <!-- GRAFIK PENDAPATAN VS PENGELUARAN & PERFORMA TERAPIS -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="card p-4">
-          <h4 class="text-xs font-bold text-slate-300 mb-3">Grafik Arus Kas & Bagi Hasil</h4>
-          <canvas id="chartKeuangan" height="200"></canvas>
-        </div>
-        <div class="card p-4">
-          <h4 class="text-xs font-bold text-slate-300 mb-3">Jumlah Tamu per Terapis (Nama Alias)</h4>
-          <canvas id="chartTerapis" height="200"></canvas>
-        </div>
-      </div>
-
-      <!-- AUDIT BUKTI PENGELUARAN -->
-      <div class="card p-4 space-y-3">
-        <h4 class="text-sm font-bold text-amber-400">Audit Pengeluaran (Sesuai Filter)</h4>
-        <div id="listAuditPengeluaran" class="space-y-2 max-h-72 overflow-y-auto"></div>
-      </div>
-
-      <!-- MANAJEMEN MASTER DATA & BIODATA TERAPIS (KHUSUS PENGELOLA / ADMIN) -->
-      <div class="card p-4 space-y-4">
-        <h4 class="text-sm font-bold text-amber-400">Kelola Data Terapis & Layanan</h4>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- KOLOM KIRI: BIODATA TERAPIS -->
-          <div class="space-y-2.5 bg-slate-900 p-3.5 rounded-xl border border-sky-500/30">
-            <p class="text-xs font-bold text-sky-400">+ Daftarkan Terapis Baru (Rahasia Pengelola)</p>
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">Nama Lengkap Asli (Sesuai KTP)</label>
-              <input id="newTrpLengkap" type="text" placeholder="Contoh: Maria Magdalena Waworuntu" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs" />
-            </div>
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">Nama Alias / Panggilan Kerja (Tampil di Aplikasi)</label>
-              <input id="newTrpAlias" type="text" placeholder="Contoh: Lia / Chika" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs text-amber-300 font-semibold" />
-            </div>
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">Tempat, Tanggal Lahir</label>
-              <input id="newTrpTTL" type="text" placeholder="Contoh: Bitung, 14 Mei 1998" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs" />
-            </div>
-            <button onclick="tambahMaster('terapis')" class="w-full py-2.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-lg text-xs">Simpan Biodata Terapis</button>
-          </div>
-
-          <!-- KOLOM KANAN: TAMBAH TREATMENT / MENU BARU -->
-          <div class="space-y-2.5 bg-slate-900 p-3.5 rounded-xl border border-amber-500/30">
-            <p class="text-xs font-bold text-amber-400">+ Tambah Treatment / Menu Baru</p>
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">Nama Layanan / Menu</label>
-              <input id="newSrvNama" type="text" placeholder="Contoh: Pijat Lulur / Kopi Hitam" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs" />
-            </div>
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">Kategori Item</label>
-              <select id="newSrvKat" onchange="onNewServiceCategoryChange()" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs">
-                <option value="Treatment">Treatment (Ada Bagi Hasil)</option>
-                <option value="Minuman">Minuman (Add-On)</option>
-                <option value="Makanan">Makanan (Add-On)</option>
-              </select>
-            </div>
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">Harga Jual (Rp)</label>
-              <input id="newSrvHarga" type="number" placeholder="Contoh: 150000" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs" />
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="text-[11px] text-sky-300 block mb-1">Komisi Terapis (%)</label>
-                <input id="newSrvPTerapis" type="number" value="20" min="0" max="100" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs" />
-              </div>
-              <div>
-                <label class="text-[11px] text-amber-300 block mb-1">Setoran Happy House (%)</label>
-                <input id="newSrvPHH" type="number" value="20" min="0" max="100" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs" />
-              </div>
-            </div>
-            <button onclick="tambahMaster('layanan')" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg text-xs">Simpan Layanan</button>
-          </div>
-        </div>
-
-        <div class="pt-3 border-t border-slate-800 space-y-2">
-          <p class="text-xs font-bold text-slate-300">Daftar Biodata Terapis Aktif (Hanya Terlihat oleh Pengelola)</p>
-          <div id="listBiodataTerapisAdmin" class="space-y-2"></div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-    let currentUser = null;
-    let appData = null;
-    let selectedTrx = null;
-    let posCartAddOns = {}; // { ID_Layanan: { id, nama, harga, qty } }
-    let posCashInput = "";  // String angka dari numpad kasir
-    let isNewExpenseItem = false;
-    let chart1 = null, chart2 = null;
-
-    const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
-
-    window.addEventListener("DOMContentLoaded", () => {
-      const savedPref = localStorage.getItem("hhs_auto_thermal") === "true";
-      document.getElementById("chkAutoThermal").checked = savedPref;
-    });
-
-    function saveThermalPref() {
-      const checked = document.getElementById("chkAutoThermal").checked;
-      localStorage.setItem("hhs_auto_thermal", checked);
-    }
-
-    function onNewServiceCategoryChange() {
-      const kat = document.getElementById("newSrvKat").value;
-      const pTrp = document.getElementById("newSrvPTerapis");
-      const pHH = document.getElementById("newSrvPHH");
-      if (kat === "Treatment") {
-        pTrp.value = 20;
-        pHH.value = 20;
-      } else {
-        pTrp.value = 0;
-        pHH.value = 0;
-      }
-    }
-
-    async function handleLogin() {
-      const username = document.getElementById("loginUser").value.trim();
-      const pin = document.getElementById("loginPin").value.trim();
-      if (!username || !pin) return alert("Isi username dan PIN!");
-
-      const btn = document.getElementById("btnLogin");
-      btn.innerText = "Memeriksa..."; btn.disabled = true;
-
-      try {
-        const res = await fetch(GAS_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: "login", username, pin })
-        });
-        const json = await res.json();
-        if (json.status === "success") {
-          currentUser = json.user;
-          // Ubah label tampilan jika di sheet masih tertulis Owner
-          const displayNama = String(currentUser.nama || "").replace(/owner/gi, "Pengelola");
-          const displayRole = currentUser.role === "Admin" ? "Pengelola / Admin" : currentUser.role;
-
-          document.getElementById("loginView").classList.add("hidden");
-          document.getElementById("navbar").classList.remove("hidden");
-          document.getElementById("appContainer").classList.remove("hidden");
-          document.getElementById("userBadge").innerText = `${displayNama} • ${displayRole}`;
-          renderMenuByRole();
-          await loadData();
-        } else {
-          alert(json.message);
-        }
-      } catch (e) {
-        alert("Gagal terhubung ke Google Apps Script. Pastikan GAS_URL sudah benar.");
-      } finally {
-        btn.innerText = "Masuk Aplikasi"; btn.disabled = false;
-      }
-    }
-
-    function logout() {
-      currentUser = null;
-      location.reload();
-    }
-
-    function renderMenuByRole() {
-      const role = currentUser.role;
-      const grid = document.getElementById("menuGrid");
-      let cards = [];
-
-      if (role === "Guest" || role === "Kasir" || role === "Admin") {
-        cards.push({ id: "panelGuest", title: "Input Tamu", desc: "Tamu masuk & pilih terapis", color: "border-emerald-500/40 text-emerald-400" });
-      }
-      if (role === "Kasir" || role === "Admin") {
-        cards.push({ id: "panelKasir", title: "Kasir & POS", desc: "Keranjang, numpad, thermal & PDF", color: "border-amber-500/40 text-amber-400" });
-        cards.push({ id: "panelPengeluaran", title: "Input Pengeluaran", desc: "Belanja tisu, minyak, parkir", color: "border-rose-500/40 text-rose-400" });
-      }
-      if (role === "Admin") {
-        cards.push({ id: "panelAdmin", title: "Dashboard Pengelola", desc: "Grafik, biodata terapis & audit", color: "border-sky-500/40 text-sky-400" });
-      }
-
-      grid.innerHTML = cards.map(c => `
-        <button onclick="openPanel('${c.id}')" class="card p-4 text-left hover:bg-slate-800 transition border ${c.color}">
-          <div class="font-bold text-sm">${c.title}</div>
-          <div class="text-[11px] text-slate-400 mt-1">${c.desc}</div>
-        </button>
-      `).join("");
-
-      if (role === "Guest") openPanel("panelGuest");
-      else if (role === "Kasir") openPanel("panelKasir");
-      else showHome(); // Admin langsung melihat 4 kartu menu termasuk Kasir & POS
-    }
-
-    function showHome() {
-      ["panelGuest", "panelKasir", "panelPengeluaran", "panelAdmin"].forEach(id => {
-        document.getElementById(id).classList.add("hidden");
-      });
-      document.getElementById("menuGrid").classList.remove("hidden");
-    }
-
-    function openPanel(panelId) {
-      document.getElementById("menuGrid").classList.add("hidden");
-      ["panelGuest", "panelKasir", "panelPengeluaran", "panelAdmin"].forEach(id => {
-        document.getElementById(id).classList.toggle("hidden", id !== panelId);
-      });
-      if (panelId === "panelKasir" && appData) {
-        renderPosAntrean();
-        renderPosMenuCatalog();
-      }
-    }
-
-    async function loadData() {
-      const res = await fetch(GAS_URL + "?action=getInitialData");
-      appData = await res.json();
-      if (appData.status !== "success") return;
-
-      const dateInput = document.getElementById("adminFilterDate");
-      const monthInput = document.getElementById("adminFilterMonth");
-      const kasirDateInput = document.getElementById("kasirHistoryDate");
-      if (!dateInput.value) dateInput.value = appData.today;
-      if (!monthInput.value) monthInput.value = appData.today.slice(0, 7);
-      if (!kasirDateInput.value) kasirDateInput.value = appData.today;
-
-      document.getElementById("inNomorTamu").value = appData.nextTamuLabel;
-      document.getElementById("inAliasTamu").value = "";
-
-      const treatments = appData.layanan.filter(l => l.Kategori === "Treatment");
-      document.getElementById("inTreatment").innerHTML = treatments.map(t => `<option value="${t.ID_Layanan}">${t.Nama_Layanan} (${rupiah(t.Harga_Jual)})</option>`).join("");
-
-      const selectTerapis = document.getElementById("inTerapis");
-      const msgKosong = document.getElementById("msgTerapisKosong");
-      if (!appData.terapis || appData.terapis.length === 0) {
-        selectTerapis.innerHTML = `<option value="">-- Belum ada terapis terdaftar --</option>`;
-        msgKosong.classList.remove("hidden");
-      } else {
-        selectTerapis.innerHTML = appData.terapis.map(t => `<option value="${t.Nama_Alias}">${t.Nama_Alias}</option>`).join("");
-        msgKosong.classList.add("hidden");
-      }
-
-      // Auto-pilih tamu pertama di antrean jika belum ada yang dipilih atau tamu sebelumnya sudah lunas
-      if (appData.antreanProses.length > 0) {
-        const stillExists = selectedTrx && appData.antreanProses.find(t => t.ID_Transaksi === selectedTrx.ID_Transaksi);
-        if (!stillExists) {
-          pilihTamuPos(appData.antreanProses[0]);
-        }
-      } else {
-        selectedTrx = null;
-        posCartAddOns = {};
-        posCashInput = "";
-      }
-
-      renderPosAntrean();
-      renderPosMenuCatalog();
-      renderPosCart();
-      renderKasirHistory();
-
-      if (currentUser.role === "Admin") {
-        renderAdminDashboard();
-      }
-    }
-
-    async function submitTamuBaru() {
-      const nomorTamu = document.getElementById("inNomorTamu").value.trim();
-      const aliasTamu = document.getElementById("inAliasTamu").value.trim();
-      const idLayanan = document.getElementById("inTreatment").value;
-      const namaTerapis = document.getElementById("inTerapis").value;
-
-      if (!namaTerapis) return alert("Terapis belum tersedia! Pengelola/Admin harus menambahkan nama terapis terlebih dahulu.");
-
-      const namaTamuFinal = aliasTamu ? `${nomorTamu} (${aliasTamu})` : nomorTamu;
-
-      const btn = document.getElementById("btnMulaiLayanan");
-      btn.innerText = "Menyimpan..."; btn.disabled = true;
-
-      try {
-        const res = await fetch(GAS_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: "tambahTamu", namaTamu: namaTamuFinal, idLayanan, namaTerapis })
-        });
-        const json = await res.json();
-        alert(json.message);
-        await loadData();
-      } finally {
-        btn.innerText = "Mulai Layanan Pijat"; btn.disabled = false;
-      }
-    }
-
-    /* ============================================================================
-       LOGIKA MESIN KASIR POS (KERANJANG KIRI + NUMPAD & KEMBALIAN KANAN)
-       ============================================================================ */
-    function renderPosAntrean() {
-      const wrap = document.getElementById("listAntrean");
-      const badge = document.getElementById("badgeAntreanCount");
-      const list = appData.antreanProses || [];
-      badge.innerText = `${list.length} Tamu`;
-
-      if (!list.length) {
-        wrap.innerHTML = `<p class="text-xs text-slate-400 text-center py-4 col-span-full">Tidak ada tamu dalam antrean saat ini.</p>`;
-        return;
-      }
-
-      wrap.innerHTML = list.map(t => {
-        const isSelected = selectedTrx && selectedTrx.ID_Transaksi === t.ID_Transaksi;
-        const activeClass = isSelected
-          ? "border-amber-400 bg-amber-500/15 ring-1 ring-amber-400"
-          : "border-slate-800 bg-slate-900 hover:bg-slate-800/80";
-
-        return `
-          <button onclick='pilihTamuPos(${JSON.stringify(t)})' class="p-3 rounded-xl border text-left transition ${activeClass}">
-            <div class="flex justify-between items-center">
-              <span class="font-bold text-sm text-amber-300">${t.Nama_Tamu}</span>
-              <span class="text-[11px] text-slate-400">${t.Jam_Masuk}</span>
-            </div>
-            <div class="text-xs text-white font-medium mt-0.5">${t.Treatment_Utama}</div>
-            <div class="text-[11px] text-sky-400 mt-0.5">Terapis: ${t.Nama_Terapis}</div>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function pilihTamuPos(trx) {
-      selectedTrx = trx;
-      posCartAddOns = {};
-      posCashInput = "";
-      renderPosAntrean();
-      renderPosCart();
-    }
-
-    function renderPosMenuCatalog() {
-      const wrap = document.getElementById("posMenuCatalog");
-      const addons = (appData.layanan || []).filter(l => l.Kategori !== "Treatment");
-
-      if (!addons.length) {
-        wrap.innerHTML = `<p class="text-xs text-slate-500 col-span-full">Belum ada menu makanan/minuman.</p>`;
-        return;
-      }
-
-      wrap.innerHTML = addons.map(item => `
-        <button onclick='tambahItemKeranjang(${JSON.stringify(item)})' class="p-2.5 bg-slate-900 hover:bg-slate-800 active:scale-95 border border-slate-800 hover:border-emerald-500/40 rounded-xl text-left transition">
-          <div class="text-[10px] uppercase font-bold ${item.Kategori === 'Makanan' ? 'text-amber-400' : 'text-sky-400'}">${item.Kategori}</div>
-          <div class="text-xs font-bold text-white mt-0.5 leading-snug">${item.Nama_Layanan}</div>
-          <div class="text-xs font-semibold text-emerald-400 mt-1">${rupiah(item.Harga_Jual)}</div>
-        </button>
-      `).join("");
-    }
-
-    function tambahItemKeranjang(item) {
-      if (!selectedTrx) return alert("Pilih tamu dari antrean terlebih dahulu sebelum menambahkan menu!");
-      if (!posCartAddOns[item.ID_Layanan]) {
-        posCartAddOns[item.ID_Layanan] = {
-          id: item.ID_Layanan,
-          nama: item.Nama_Layanan,
-          harga: Number(item.Harga_Jual),
-          qty: 1
-        };
-      } else {
-        posCartAddOns[item.ID_Layanan].qty += 1;
-      }
-      renderPosCart();
-    }
-
-    function ubahQtyKeranjang(idLayanan, delta) {
-      if (!posCartAddOns[idLayanan]) return;
-      posCartAddOns[idLayanan].qty += delta;
-      if (posCartAddOns[idLayanan].qty <= 0) {
-        delete posCartAddOns[idLayanan];
-      }
-      renderPosCart();
-    }
-
-    function getPosTotals() {
-      if (!selectedTrx) return { treatment: 0, addOn: 0, grand: 0 };
-      const treatment = Number(selectedTrx.Harga_Treatment || 0);
-      const addOn = Object.values(posCartAddOns).reduce((sum, item) => sum + (item.harga * item.qty), 0);
-      return { treatment, addOn, grand: treatment + addOn };
-    }
-
-    function renderPosCart() {
-      const headerEl = document.getElementById("posTamuHeader");
-      const trpBadge = document.getElementById("posTerapisBadge");
-      const itemsWrap = document.getElementById("posCartItems");
-
-      if (!selectedTrx) {
-        headerEl.innerText = "Belum ada tamu dipilih";
-        trpBadge.classList.add("hidden");
-        itemsWrap.innerHTML = `<p class="text-xs text-slate-500 text-center py-8">Klik salah satu kartu tamu di atas untuk memuat keranjang tagihannya.</p>`;
-        document.getElementById("posSubtotalTreatment").innerText = "Rp 0";
-        document.getElementById("posSubtotalAddOn").innerText = "Rp 0";
-        document.getElementById("posGrandTotal").innerText = "Rp 0";
-        updateCashAndChangeDisplay();
-        return;
-      }
-
-      headerEl.innerText = `${selectedTrx.Nama_Tamu} (${selectedTrx.ID_Transaksi})`;
-      trpBadge.innerText = `Terapis: ${selectedTrx.Nama_Terapis}`;
-      trpBadge.classList.remove("hidden");
-
-      let html = `
-        <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800 flex justify-between items-center">
-          <div>
-            <span class="text-[10px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded font-bold">TREATMENT UTAMA</span>
-            <div class="text-sm font-bold text-white mt-0.5">${selectedTrx.Treatment_Utama}</div>
-          </div>
-          <div class="text-sm font-bold text-amber-400">${rupiah(selectedTrx.Harga_Treatment)}</div>
-        </div>
-      `;
-
-      const addOnList = Object.values(posCartAddOns);
-      if (addOnList.length > 0) {
-        html += addOnList.map(item => `
-          <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800 flex justify-between items-center gap-2">
-            <div>
-              <div class="text-xs font-bold text-slate-200">${item.nama}</div>
-              <div class="text-[11px] text-slate-400">${rupiah(item.harga)} x ${item.qty}</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="ubahQtyKeranjang('${item.id}', -1)" class="w-7 h-7 bg-slate-800 hover:bg-rose-500/30 text-rose-300 rounded-lg font-bold text-sm">-</button>
-              <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
-              <button onclick="ubahQtyKeranjang('${item.id}', 1)" class="w-7 h-7 bg-slate-800 hover:bg-emerald-500/30 text-emerald-300 rounded-lg font-bold text-sm">+</button>
-              <span class="text-xs font-bold text-emerald-400 w-20 text-right">${rupiah(item.harga * item.qty)}</span>
-            </div>
-          </div>
-        `).join("");
-      }
-
-      itemsWrap.innerHTML = html;
-
-      const totals = getPosTotals();
-      document.getElementById("posSubtotalTreatment").innerText = rupiah(totals.treatment);
-      document.getElementById("posSubtotalAddOn").innerText = rupiah(totals.addOn);
-      document.getElementById("posGrandTotal").innerText = rupiah(totals.grand);
-
-      updateCashAndChangeDisplay();
-    }
-
-    /* NUMPAD & KALKULATOR UANG DIBERIKAN / KEMBALIAN */
-    function pressNumpad(digit) {
-      if (!selectedTrx) return alert("Pilih tamu terlebih dahulu!");
-      if (posCashInput.length >= 10) return;
-      if (posCashInput === "" && (digit === "0" || digit === "000")) return;
-      posCashInput += digit;
-      updateCashAndChangeDisplay();
-    }
-
-    function backspaceNumpad() {
-      posCashInput = posCashInput.slice(0, -1);
-      updateCashAndChangeDisplay();
-    }
-
-    function clearNumpad() {
-      posCashInput = "";
-      updateCashAndChangeDisplay();
-    }
-
-    function setUangPas() {
-      if (!selectedTrx) return alert("Pilih tamu terlebih dahulu!");
-      const totals = getPosTotals();
-      posCashInput = String(totals.grand);
-      updateCashAndChangeDisplay();
-    }
-
-    function addQuickCash(amount) {
-      if (!selectedTrx) return alert("Pilih tamu terlebih dahulu!");
-      const current = Number(posCashInput || 0);
-      posCashInput = String(current + amount);
-      updateCashAndChangeDisplay();
-    }
-
-    function setExactQuickCash(amount) {
-      if (!selectedTrx) return alert("Pilih tamu terlebih dahulu!");
-      posCashInput = String(amount);
-      updateCashAndChangeDisplay();
-    }
-
-    function updateCashAndChangeDisplay() {
-      const cash = Number(posCashInput || 0);
-      const totals = getPosTotals();
-      const diff = cash - totals.grand;
-
-      document.getElementById("posCashDisplay").innerText = rupiah(cash);
-
-      const labelEl = document.getElementById("posChangeLabel");
-      const valEl = document.getElementById("posChangeDisplay");
-
-      if (!selectedTrx || cash === 0) {
-        labelEl.innerText = "Kembalian:";
-        labelEl.className = "text-xs font-semibold text-slate-400";
-        valEl.innerText = "Rp 0";
-        valEl.className = "text-xl font-bold text-slate-400 font-mono";
-      } else if (diff < 0) {
-        labelEl.innerText = "Kurang Bayar:";
-        labelEl.className = "text-xs font-semibold text-rose-400";
-        valEl.innerText = rupiah(Math.abs(diff));
-        valEl.className = "text-xl font-bold text-rose-400 font-mono";
-      } else {
-        labelEl.innerText = "Uang Kembalian:";
-        labelEl.className = "text-xs font-semibold text-emerald-300";
-        valEl.innerText = rupiah(diff);
-        valEl.className = "text-xl font-bold text-emerald-400 font-mono";
-      }
-    }
-
-    async function konfirmasiLunas() {
-      if (!selectedTrx) return alert("Pilih tamu dari antrean terlebih dahulu!");
-
-      const totals = getPosTotals();
-      const cash = Number(posCashInput || 0);
-
-      if (cash > 0 && cash < totals.grand) {
-        return alert(`Uang yang diberikan (${rupiah(cash)}) masih kurang dari total tagihan (${rupiah(totals.grand)})!`);
-      }
-
-      const addOnList = Object.values(posCartAddOns);
-      const daftarAddOnStr = addOnList.map(i => i.qty > 1 ? `${i.nama} (${i.qty}x)` : i.nama).join(", ");
-      const kembalian = cash > 0 ? cash - totals.grand : 0;
-
-      const btn = document.getElementById("btnKonfirmasiLunas");
-      btn.innerText = "Memproses Pembayaran..."; btn.disabled = true;
-
-      try {
-        const res = await fetch(GAS_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "selesaiBayar",
-            idTrx: selectedTrx.ID_Transaksi,
-            daftarAddOn: daftarAddOnStr,
-            totalAddOn: totals.addOn
-          })
-        });
-        const json = await res.json();
-        const paidTrxId = selectedTrx.ID_Transaksi;
-
-        await loadData();
-
-        const updatedTrx = appData.transaksi.find(t => t.ID_Transaksi === paidTrxId);
-        const autoThermal = document.getElementById("chkAutoThermal").checked;
-
-        if (updatedTrx && autoThermal) {
-          cetakNota(updatedTrx, "thermal", cash, kembalian);
-        } else {
-          const infoKembali = cash > 0 ? `\nUang Diterima: ${rupiah(cash)}\nKembalian: ${rupiah(kembalian)}` : "";
-          alert(json.message + infoKembali);
-        }
-      } finally {
-        btn.innerText = "✓ Selesaikan & Bayar Lunas"; btn.disabled = false;
-      }
-    }
-
-    /* ============================================================================
-       RIWAYAT & CETAK NOTA (THERMAL / PDF)
-       ============================================================================ */
-    function onKasirHistoryFilterChange() {
-      const mode = document.getElementById("kasirHistoryMode").value;
-      const dateEl = document.getElementById("kasirHistoryDate");
-      const searchEl = document.getElementById("kasirHistorySearch");
-
-      if (mode === "tanggal_tertentu") {
-        dateEl.classList.remove("hidden");
-        searchEl.classList.remove("sm:col-span-2");
-      } else {
-        dateEl.classList.add("hidden");
-        searchEl.classList.add("sm:col-span-2");
-      }
-      renderKasirHistory();
-    }
-
-    function renderKasirHistory() {
-      if (!appData) return;
-      const mode = document.getElementById("kasirHistoryMode").value;
-      const targetDate = document.getElementById("kasirHistoryDate").value;
-      const keyword = document.getElementById("kasirHistorySearch").value.trim().toLowerCase();
-
-      const filtered = appData.transaksi.filter(t => {
-        if (t.Status_Bayar !== "Lunas") return false;
-        const tgl = String(t.Tanggal || "");
-        if (mode === "hari_ini" && !tgl.startsWith(appData.today)) return false;
-        if (mode === "tanggal_tertentu" && targetDate && !tgl.startsWith(targetDate)) return false;
-
-        if (keyword) {
-          const hay = `${t.ID_Transaksi} ${t.Nama_Tamu} ${t.Nama_Terapis} ${t.Treatment_Utama}`.toLowerCase();
-          if (!hay.includes(keyword)) return false;
-        }
-        return true;
-      });
-
-      const wrap = document.getElementById("listRiwayatNota");
-      if (!filtered.length) {
-        wrap.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">Tidak ada transaksi lunas ditemukan pada filter ini.</p>`;
-        return;
-      }
-
-      wrap.innerHTML = [...filtered].reverse().map(t => `
-        <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div>
-            <div class="font-bold text-slate-200">${t.Nama_Tamu} • <span class="text-amber-300">${t.Treatment_Utama}</span></div>
-            <div class="text-slate-400 text-[11px] mt-0.5">
-              ${t.Tanggal} (${t.Jam_Selesai || t.Jam_Masuk}) • Terapis: ${t.Nama_Terapis} • Total: <span class="text-emerald-400 font-bold">${rupiah(t.Grand_Total_Bayar)}</span>
-            </div>
-            <div class="text-[10px] text-slate-500 font-mono mt-0.5">${t.ID_Transaksi}</div>
-          </div>
-
-          <div class="flex items-center gap-2 shrink-0">
-            <button onclick='cetakNota(${JSON.stringify(t)}, "thermal")' class="px-3 py-2 bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-amber-300 border border-amber-500/30 rounded-lg font-semibold transition">
-              🖨️ Thermal
-            </button>
-            <button onclick='cetakNota(${JSON.stringify(t)}, "pdf")' class="px-3 py-2 bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-sky-300 border border-sky-500/30 rounded-lg font-semibold transition">
-              📄 PDF
-            </button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function cetakNota(trx, mode, uangDiterima = 0, kembalian = 0) {
-      const printArea = document.getElementById("printArea");
-      const addOnText = trx.Daftar_AddOn && trx.Daftar_AddOn !== "-" ? trx.Daftar_AddOn : "Tidak ada tambahan";
-      const originalTitle = document.title;
-
-      printArea.classList.remove("mode-thermal", "mode-pdf", "hidden");
-
-      const barisTunaiThermal = uangDiterima > 0 ? `
-        <div style="display:flex; justify-content:space-between;">
-          <span>Tunai</span>
-          <span>${rupiah(uangDiterima)}</span>
-        </div>
-        <div style="display:flex; justify-content:space-between;">
-          <span>Kembali</span>
-          <span>${rupiah(kembalian)}</span>
-        </div>
-      ` : "";
-
-      if (mode === "thermal") {
-        printArea.classList.add("mode-thermal");
-        printArea.innerHTML = `
-          <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
-            <strong style="font-size:13px;">HAPPY HOUSE SPA</strong><br/>
-            <span>Kota Bitung, Sulawesi Utara</span><br/>
-            <span>==============================</span>
-          </div>
-          <div>
-            No   : ${trx.ID_Transaksi}<br/>
-            Tgl  : ${trx.Tanggal} ${trx.Jam_Selesai || trx.Jam_Masuk}<br/>
-            Tamu : ${trx.Nama_Tamu}<br/>
-            Trps : ${trx.Nama_Terapis}<br/>
-            ------------------------------<br/>
-            <strong>${trx.Treatment_Utama}</strong><br/>
-            <div style="text-align:right;">${rupiah(trx.Harga_Treatment)}</div>
-            Add-On: ${addOnText}<br/>
-            <div style="text-align:right;">${rupiah(trx.Total_AddOn || 0)}</div>
-            ------------------------------<br/>
-            <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:12px;">
-              <span>TOTAL BAYAR</span>
-              <span>${rupiah(trx.Grand_Total_Bayar)}</span>
-            </div>
-            ${barisTunaiThermal}
-            ------------------------------<br/>
-            <div style="text-align:center; margin-top:6px;">
-              Status: LUNAS<br/>
-              Terima kasih atas kunjungan Anda
-            </div>
-          </div>
-        `;
-      } else {
-        printArea.classList.add("mode-pdf");
-        document.title = `Nota_${trx.ID_Transaksi}_${trx.Nama_Tamu}`;
-        printArea.innerHTML = `
-          <div style="border:1px solid #cbd5e1; padding:20px; border-radius:8px;">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #0f172a; padding-bottom:12px; margin-bottom:16px;">
-              <div>
-                <h2 style="margin:0; font-size:18px; font-weight:bold;">HAPPY HOUSE SPA BITUNG</h2>
-                <p style="margin:2px 0 0 0; font-size:11px; color:#475569;">Bukti Pembayaran Layanan & Perawatan</p>
-              </div>
-              <div style="text-align:right; font-size:11px;">
-                <strong>NO. NOTA: ${trx.ID_Transaksi}</strong><br/>
-                Tanggal: ${trx.Tanggal}<br/>
-                Jam Selesai: ${trx.Jam_Selesai || trx.Jam_Masuk} WITA
-              </div>
-            </div>
-
-            <table style="width:100%; font-size:12px; margin-bottom:16px;">
-              <tr>
-                <td style="width:130px; color:#475569;">Nama / No. Tamu</td>
-                <td>: <strong>${trx.Nama_Tamu}</strong></td>
-                <td style="width:110px; color:#475569;">Terapis</td>
-                <td>: <strong>${trx.Nama_Terapis}</strong></td>
-              </tr>
-            </table>
-
-            <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:16px;">
-              <thead>
-                <tr style="background:#f1f5f9; border-top:1px solid #94a3b8; border-bottom:1px solid #94a3b8;">
-                  <th style="text-align:left; padding:8px;">Deskripsi Layanan / Item</th>
-                  <th style="text-align:right; padding:8px;">Nominal</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style="border-bottom:1px solid #e2e8f0;">
-                  <td style="padding:8px;">${trx.Treatment_Utama}</td>
-                  <td style="text-align:right; padding:8px;">${rupiah(trx.Harga_Treatment)}</td>
-                </tr>
-                <tr style="border-bottom:1px solid #e2e8f0;">
-                  <td style="padding:8px;">Tambahan (Add-On): ${addOnText}</td>
-                  <td style="text-align:right; padding:8px;">${rupiah(trx.Total_AddOn || 0)}</td>
-                </tr>
-              </tbody>
-              <tfoot>
-                <tr style="background:#f8fafc; font-weight:bold; font-size:14px;">
-                  <td style="padding:10px; border-top:2px solid #0f172a;">TOTAL PEMBAYARAN (LUNAS)</td>
-                  <td style="text-align:right; padding:10px; border-top:2px solid #0f172a;">${rupiah(trx.Grand_Total_Bayar)}</td>
-                </tr>
-              </tfoot>
-            </table>
-
-            <div style="display:flex; justify-content:space-between; font-size:11px; color:#64748b; margin-top:24px;">
-              <div>Dicetak oleh: ${currentUser ? currentUser.nama : "Kasir"}</div>
-              <div>Terima kasih atas kepercayaan Anda.</div>
-            </div>
-          </div>
-        `;
-      }
-
-      window.print();
-
-      setTimeout(() => {
-        printArea.classList.add("hidden");
-        document.title = originalTitle;
-      }, 500);
-    }
-
-    /* ============================================================================
-       PENGELUARAN & DASHBOARD PENGELOLA
-       ============================================================================ */
-    function filterMasterPengeluaran() {
-      const q = document.getElementById("outSearch").value.trim().toLowerCase();
-      const box = document.getElementById("outSuggestions");
-      if (!q) { box.innerHTML = ""; return; }
-
-      const matches = (appData.masterPengeluaran || []).filter(m => String(m.Nama_Barang_dan_Merek).toLowerCase().includes(q));
-      let html = matches.map(m => `
-        <button onclick='pilihItemPengeluaran(${JSON.stringify(m)}, false)' class="w-full text-left px-3 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs flex justify-between">
-          <span><strong>${m.Nama_Barang_dan_Merek}</strong> (${m.Kategori})</span>
-          <span class="text-amber-400">${rupiah(m.Harga_Terakhir)}</span>
-        </button>
-      `).join("");
-
-      html += `
-        <button onclick='pilihItemPengeluaran({Nama_Barang_dan_Merek: "${document.getElementById("outSearch").value.trim()}"}, true)' class="w-full text-left px-3 py-2 bg-amber-500/20 border border-amber-500/40 text-amber-300 rounded-lg text-xs font-semibold">
-          + Item "${document.getElementById("outSearch").value.trim()}" belum ada? Klik untuk tambah item baru
-        </button>
-      `;
-      box.innerHTML = html;
-    }
-
-    function pilihItemPengeluaran(item, isNew) {
-      isNewExpenseItem = isNew;
-      document.getElementById("outSuggestions").innerHTML = "";
-      document.getElementById("outDetailForm").classList.remove("hidden");
-      document.getElementById("badgeItemBaru").classList.toggle("hidden", !isNew);
-
-      const inputNama = document.getElementById("outNamaMerek");
-      inputNama.value = item.Nama_Barang_dan_Merek || "";
-      inputNama.readOnly = !isNew;
-
-      if (!isNew) {
-        document.getElementById("outKategori").value = item.Kategori;
-        document.getElementById("outHarga").value = item.Harga_Terakhir;
-      } else {
-        document.getElementById("outHarga").value = "";
-      }
-    }
-
-    function toggleBuktiMode() {
-      const tanpaBukti = document.getElementById("chkTanpaBukti").checked;
-      document.getElementById("wrapFotoBukti").classList.toggle("hidden", tanpaBukti);
-      document.getElementById("wrapAlasanBukti").classList.toggle("hidden", !tanpaBukti);
-    }
-
-    function compressImage(file) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement("canvas");
-            const maxW = 800;
-            const scale = Math.min(1, maxW / img.width);
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
-            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", 0.7));
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function submitPengeluaran() {
-      const kategori = document.getElementById("outKategori").value;
-      const namaItemMerek = document.getElementById("outNamaMerek").value.trim();
-      const qty = Number(document.getElementById("outQty").value);
-      const hargaSatuan = Number(document.getElementById("outHarga").value);
-      const tanpaBukti = document.getElementById("chkTanpaBukti").checked;
-      const alasan = document.getElementById("outAlasan").value;
-      const catatan = document.getElementById("outCatatan").value.trim();
-      const fileInput = document.getElementById("outFotoInput");
-
-      if (!namaItemMerek || !hargaSatuan) return alert("Nama barang/merek dan harga wajib diisi!");
-
-      let fotoBase64 = "";
-      if (tanpaBukti) {
-        if (!alasan) return alert("Pilih alasan kenapa tidak ada foto bukti!");
-      } else {
-        if (!fileInput.files.length) return alert("Wajib ambil foto bukti atau centang 'Tidak ada foto bukti'!");
-        fotoBase64 = await compressImage(fileInput.files[0]);
-      }
-
-      const btn = document.getElementById("btnSimpanOut");
-      btn.innerText = "Menyimpan & Mengunggah..."; btn.disabled = true;
-
-      try {
-        const res = await fetch(GAS_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "tambahPengeluaran",
-            isItemBaru: isNewExpenseItem,
-            kategori, namaItemMerek, qty, hargaSatuan,
-            statusBukti: tanpaBukti ? "Tanpa Bukti" : "Ada Foto",
-            fotoBase64,
-            alasanTanpaBukti: alasan,
-            catatan,
-            diinputOleh: currentUser.role === "Admin" ? "Pengelola" : currentUser.role
-          })
-        });
-        const json = await res.json();
-        alert(json.message);
-        document.getElementById("outDetailForm").classList.add("hidden");
-        document.getElementById("outSearch").value = "";
-        await loadData();
-      } finally {
-        btn.innerText = "Simpan Pengeluaran"; btn.disabled = false;
-      }
-    }
-
-    function onFilterModeChange() {
-      const mode = document.getElementById("adminFilterMode").value;
-      document.getElementById("adminFilterDate").classList.toggle("hidden", mode !== "harian");
-      document.getElementById("adminFilterMonth").classList.toggle("hidden", mode !== "bulanan");
-      renderAdminDashboard();
-    }
-
-    function matchPeriode(tanggalStr) {
-      const mode = document.getElementById("adminFilterMode").value;
-      const tgl = String(tanggalStr || "");
-      if (mode === "harian") {
-        const targetDate = document.getElementById("adminFilterDate").value;
-        return tgl.startsWith(targetDate);
-      }
-      if (mode === "bulanan") {
-        const targetMonth = document.getElementById("adminFilterMonth").value;
-        return tgl.startsWith(targetMonth);
-      }
-      return true;
-    }
-
-    function renderAdminDashboard() {
-      const mode = document.getElementById("adminFilterMode").value;
-      const badge = document.getElementById("adminPeriodeBadge");
-      if (mode === "harian") badge.innerText = "Tanggal: " + document.getElementById("adminFilterDate").value;
-      else if (mode === "bulanan") badge.innerText = "Bulan: " + document.getElementById("adminFilterMonth").value;
-      else badge.innerText = "Semua Periode";
-
-      const lunas = appData.transaksi.filter(t => t.Status_Bayar === "Lunas" && matchPeriode(t.Tanggal));
-      const pengeluaranFiltered = appData.pengeluaran.filter(p => matchPeriode(p.Tanggal));
-
-      const omzet = lunas.reduce((s, t) => s + Number(t.Grand_Total_Bayar || 0), 0);
-      const hakTrp = lunas.reduce((s, t) => s + Number(t.Hak_Terapis || 0), 0);
-      const hakHH = lunas.reduce((s, t) => s + Number(t.Setoran_Happy_House || 0), 0);
-      const bersih = lunas.reduce((s, t) => s + Number(t.Bersih_Pengelola || 0), 0);
-      const keluar = pengeluaranFiltered.reduce((s, p) => s + Number(p.Total_Keluar || 0), 0);
-      const profitRiil = bersih - keluar;
-
-      document.getElementById("statOmzet").innerText = rupiah(omzet);
-      document.getElementById("statTerapis").innerText = rupiah(hakTrp);
-      document.getElementById("statHappyHouse").innerText = rupiah(hakHH);
-      document.getElementById("statBersihKotor").innerText = rupiah(bersih);
-      document.getElementById("statKeluar").innerText = rupiah(keluar);
-      document.getElementById("statProfitRiil").innerText = rupiah(profitRiil);
-
-      if (chart1) chart1.destroy();
-      chart1 = new Chart(document.getElementById("chartKeuangan"), {
-        type: "bar",
-        data: {
-          labels: ["Omzet", "Terapis 20%", "Happy House 20%", "Bersih 60%", "Pengeluaran", "Laba Riil"],
-          datasets: [{
-            label: "Rupiah",
-            data: [omzet, hakTrp, hakHH, bersih, keluar, profitRiil],
-            backgroundColor: ["#94a3b8", "#38bdf8", "#fbbf24", "#34d399", "#fb7185", "#10b981"]
-          }]
-        },
-        options: { plugins: { legend: { display: false } } }
-      });
-
-      const mapTrp = {};
-      lunas.forEach(t => { mapTrp[t.Nama_Terapis] = (mapTrp[t.Nama_Terapis] || 0) + 1; });
-      if (chart2) chart2.destroy();
-      chart2 = new Chart(document.getElementById("chartTerapis"), {
-        type: "doughnut",
-        data: {
-          labels: Object.keys(mapTrp).length ? Object.keys(mapTrp) : ["Belum ada data"],
-          datasets: [{
-            data: Object.values(mapTrp).length ? Object.values(mapTrp) : [1],
-            backgroundColor: Object.keys(mapTrp).length ? ["#fbbf24", "#38bdf8", "#34d399", "#f472b6"] : ["#334155"]
-          }]
-        }
-      });
-
-      const bioWrap = document.getElementById("listBiodataTerapisAdmin");
-      if (!appData.terapis || appData.terapis.length === 0) {
-        bioWrap.innerHTML = `<p class="text-xs text-slate-500">Belum ada terapis yang didaftarkan. Gunakan form di atas untuk menambahkan terapis pertama.</p>`;
-      } else {
-        bioWrap.innerHTML = appData.terapis.map(t => `
-          <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-            <div>
-              <span class="px-2 py-0.5 bg-amber-500/20 text-amber-300 rounded font-bold mr-1.5">Alias: ${t.Nama_Alias}</span>
-              <span class="font-bold text-white">${t.Nama_Lengkap}</span>
-              <div class="text-slate-400 text-[11px] mt-1">TTL: ${t.Tempat_Tgl_Lahir || "-"} • ID: ${t.ID_Terapis}</div>
-            </div>
-            <span class="text-[11px] text-emerald-400 font-semibold">${t.Status}</span>
-          </div>
-        `).join("");
-      }
-
-      const auditBox = document.getElementById("listAuditPengeluaran");
-      if (!pengeluaranFiltered.length) {
-        auditBox.innerHTML = `<p class="text-xs text-slate-500">Tidak ada catatan pengeluaran pada periode ini.</p>`;
-      } else {
-        auditBox.innerHTML = [...pengeluaranFiltered].reverse().map(p => `
-          <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 flex justify-between items-center gap-2 text-xs">
-            <div>
-              <div class="font-bold text-slate-200">${p.Nama_Item_Merek} (${p.Qty}x) — <span class="text-rose-400">${rupiah(p.Total_Keluar)}</span></div>
-              <div class="text-slate-400 text-[11px]">${p.Tanggal} ${p.Jam} • Oleh: ${p.Diinput_Oleh} ${p.Catatan_Tambahan ? "• " + p.Catatan_Tambahan : ""}</div>
-            </div>
-            <div>
-              ${p.Status_Bukti === "Ada Foto"
-                ? `<a href="${p.Link_Foto_atau_Alasan}" target="_blank" class="px-2.5 py-1.5 bg-emerald-500/20 text-emerald-300 rounded-lg font-semibold">Lihat Foto</a>`
-                : `<span class="px-2.5 py-1.5 bg-amber-500/20 text-amber-300 rounded-lg">${p.Link_Foto_atau_Alasan}</span>`
-              }
-            </div>
-          </div>
-        `).join("");
-      }
-    }
-
-    async function tambahMaster(target) {
-      let body = { action: "tambahMasterData", target };
-      if (target === "layanan") {
-        body.nama = document.getElementById("newSrvNama").value.trim();
-        body.kategori = document.getElementById("newSrvKat").value;
-        body.harga = document.getElementById("newSrvHarga").value;
-        body.persenTerapis = document.getElementById("newSrvPTerapis").value;
-        body.persenHH = document.getElementById("newSrvPHH").value;
-        if (!body.nama || !body.harga) return alert("Nama layanan dan harga wajib diisi!");
-      } else {
-        body.namaLengkap = document.getElementById("newTrpLengkap").value.trim();
-        body.namaAlias = document.getElementById("newTrpAlias").value.trim();
-        body.ttl = document.getElementById("newTrpTTL").value.trim();
-        if (!body.namaLengkap || !body.namaAlias || !body.ttl) {
-          return alert("Nama Lengkap, Nama Alias, dan Tempat/Tanggal Lahir wajib diisi semua!");
-        }
-      }
-
-      const res = await fetch(GAS_URL, { method: "POST", body: JSON.stringify(body) });
-      const json = await res.json();
-      alert(json.message);
-
-      if (target === "terapis") {
-        document.getElementById("newTrpLengkap").value = "";
-        document.getElementById("newTrpAlias").value = "";
-        document.getElementById("newTrpTTL").value = "";
-      } else {
-        document.getElementById("newSrvNama").value = "";
-        document.getElementById("newSrvHarga").value = "";
-      }
-      await loadData();
-    }
-  </script>
-</body>
-</html>
+          <p class="text-xs font-semibold text-slate-500">Setoran Happy House (20%)</p>
+          <p id="
