@@ -336,7 +336,7 @@
     .fg { display: flex; flex-direction: column; gap: 5px; }
     .fg label { font-size: 12px; font-weight: 600; color: var(--muted); }
 
-    input[type="text"], input[type="number"], input[type="date"], input[type="time"], input[type="url"], input[type="password"], select, textarea {
+    input[type="text"], input[type="number"], input[type="date"], input[type="time"], input[type="password"], select, textarea {
       width: 100%;
       background: #F8FAFC;
       border: 1px solid var(--input-border);
@@ -529,7 +529,6 @@
       <div class="header-actions">
         <button id="muteBtn" class="top-pill active-sound" onclick="toggleMute()">🔊 Peringatan: Aktif</button>
         <button class="top-pill" onclick="syncAllNow()">🔄 Sync</button>
-        <button class="top-pill" onclick="openModal()">⚙️ URL GAS</button>
         <button class="top-pill" onclick="doLogout()">Keluar</button>
       </div>
     </div>
@@ -578,7 +577,7 @@
       </div>
     </section>
 
-    <!-- DASHBOARD PENGELOLA (TANPA TULISAN PERSENTASE) -->
+    <!-- DASHBOARD PENGELOLA -->
     <section id="view-dashboard" class="hidden">
       <div class="sub-bar">
         <h3>📊 Dashboard Pengelola</h3>
@@ -653,7 +652,7 @@
       </div>
     </section>
 
-    <!-- PENDAPATAN TERAPIS (SEMUA & PER NAMA) -->
+    <!-- PENDAPATAN TERAPIS -->
     <section id="view-terapis" class="hidden">
       <div class="sub-bar">
         <h3>💆‍♀️ Pendapatan Terapis</h3>
@@ -824,7 +823,7 @@
       </div>
 
       <div class="ann-box">
-        <span id="annStatus">Suara Wanita Feminin &bull; Nada Pembuka &amp; Penutup Lembut Siap</span>
+        <span id="annStatus">HH Announcer &bull; Suara Wanita Lembut &amp; Feminin Siap</span>
         <button class="btn btn-red" style="padding:5px 10px;" onclick="stopSpeech()">⏹️ Hentikan Suara</button>
       </div>
 
@@ -845,7 +844,7 @@
             </label>
           </div>
 
-          <div class="fg" id="annTpBox">
+          <div class="fg">
             <label>Pilih Terapis</label>
             <select id="annTpSelect" disabled></select>
           </div>
@@ -856,7 +855,7 @@
         </button>
       </div>
 
-      <!-- 2. PENGUMUMAN JAM TUTUP OTOMATIS (CUKUP ISI JAM TUTUP) -->
+      <!-- 2. PENGUMUMAN JAM TUTUP OTOMATIS -->
       <div class="card">
         <div class="card-title">
           <span>2. Pengumuman Tutup Operasional Otomatis</span>
@@ -877,7 +876,7 @@
         <div class="sched-grid" id="closingScheduleGrid"></div>
       </div>
 
-      <!-- 3. KOLOM PESAN BEBAS (PENGUMUMAN LAINNYA) -->
+      <!-- 3. KOLOM PESAN BEBAS -->
       <div class="card">
         <div class="card-title"><span>3. Kolom Pesan Pengumuman Lainnya</span></div>
         <div class="fg" style="margin-bottom:11px;">
@@ -1008,28 +1007,13 @@
   </nav>
 </div>
 
-<!-- MODAL EDIT URL GAS -->
-<div id="gasModal" class="hidden" style="position:fixed; inset:0; background:rgba(6,33,62,0.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:200;">
-  <div class="card" style="max-width:440px; width:100%; margin:0;">
-    <div class="card-title"><span>URL Google Apps Script Web App</span></div>
-    <div class="fg" style="margin-bottom:12px;">
-      <label>Tempel URL GAS Web App di sini:</label>
-      <input type="url" id="gasInput" placeholder="https://script.google.com/macros/s/.../exec" />
-    </div>
-    <div style="display:flex; justify-content:flex-end; gap:8px;">
-      <button class="btn" onclick="closeModal()">Batal</button>
-      <button class="btn btn-primary" onclick="saveGasModal()">Simpan &amp; Sinkron</button>
-    </div>
-  </div>
-</div>
-
 <script>
   // =========================================================================
   // >>> TEMPEL URL GOOGLE APPS SCRIPT (GAS) DI ANTARA TANDA KUTIP DI BAWAH INI:
   const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwIZaPX0WLGudEQRL3mN771TmOjarLNFCPT7Kn4RzKkB56nOC71-ssCGDkftlIRXz-kCg/exec";
   // =========================================================================
 
-  const STORE_KEY = 'hh_spa_bitung_v5';
+  const STORE_KEY = 'hh_spa_bitung_v6';
 
   const DEFAULT_USERS = [
     { username: 'admin', pin: '1234', role: 'pengelola', label: 'Pengelola' },
@@ -1050,7 +1034,6 @@
   let db = JSON.parse(localStorage.getItem(STORE_KEY)) || {
     session: null,
     muted: false,
-    sheetUrl: '',
     users: [],
     terapis: [],
     services: [],
@@ -1072,7 +1055,6 @@
 
   function getActiveGasUrl() {
     if (GAS_WEB_APP_URL && GAS_WEB_APP_URL.startsWith('http')) return GAS_WEB_APP_URL.trim();
-    if (db.sheetUrl && db.sheetUrl.startsWith('http')) return db.sheetUrl.trim();
     return '';
   }
 
@@ -1147,8 +1129,8 @@
     const aktif = db.terapis.filter(t => t.status === 'Aktif').length;
     document.getElementById('homeActiveTp').textContent = aktif + ' / ' + db.terapis.length + ' Terapis';
     document.getElementById('syncLabel').textContent = getActiveGasUrl()
-      ? 'Terhubung ke Google Sheets'
-      : 'Mode Lokal (URL GAS belum ditempel)';
+      ? 'Terhubung ke Database'
+      : 'Penyimpanan Lokal Aktif';
   }
 
   function go(page) {
@@ -1458,7 +1440,6 @@
     return aCtx;
   }
 
-  // Nada pembuka & penutup spa yang lembut dan elegan
   function playSoftChime(notes, step) {
     return new Promise(res => {
       const ctx = getACtx();
@@ -1484,7 +1465,6 @@
   function pickFeminineIndonesianVoice() {
     const voices = window.speechSynthesis.getVoices();
     const idVoices = voices.filter(v => v.lang.toLowerCase().includes('id'));
-    // Prioritas suara wanita Indonesia yang lembut & feminin
     const preferredKeywords = ['gadis', 'damayanti', 'female', 'woman', 'perempuan', 'google bahasa indonesia'];
     for (const kw of preferredKeywords) {
       const match = idVoices.find(v => v.name.toLowerCase().includes(kw));
@@ -1499,7 +1479,6 @@
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'id-ID';
-      // Intonasi lembut, hangat, feminin & sedikit sensual
       u.pitch = 1.18;
       u.rate = 0.86;
       u.volume = 1.0;
@@ -1542,7 +1521,6 @@
     document.getElementById('annStatus').textContent = '⏹️ Suara dihentikan.';
   }
 
-  // 1. Pengingat Waktu Room + Centang Terapis
   function toggleAnnTpSelect() {
     const checked = document.getElementById('annIncludeTp').checked;
     document.getElementById('annTpSelect').disabled = !checked;
@@ -1567,7 +1545,6 @@
     runHHBroadcast(script);
   }
 
-  // 2. Pengumuman Tutup Otomatis (30, 10, 5 Menit Sebelum & Tepat Jam Tutup)
   function getClosingMessages(closeTimeStr) {
     return {
       m30: `Selamat malam, tamu terhormat Happy House Spa. Kami informasikan bahwa waktu operasional spa akan berakhir dalam tiga puluh menit lagi, pada pukul ${closeTimeStr}. Terima kasih.`,
@@ -1691,7 +1668,6 @@
     }
   }
 
-  // 3. Kolom Pesan Bebas
   function announceCustomMessage() {
     const msg = document.getElementById('annCustomMsg').value.trim();
     if (!msg) {
@@ -1793,23 +1769,13 @@
   }
 
   /* GOOGLE SHEETS SYNC */
-  function openModal() {
-    document.getElementById('gasInput').value = getActiveGasUrl();
-    document.getElementById('gasModal').classList.remove('hidden');
-  }
-  function closeModal() { document.getElementById('gasModal').classList.add('hidden'); }
-  function saveGasModal() {
-    db.sheetUrl = document.getElementById('gasInput').value.trim();
-    saveDb();
-    closeModal();
-    updateHomeUi();
-    if (getActiveGasUrl()) pullSheet();
-  }
-
   async function syncAllNow() {
-    if (!getActiveGasUrl()) { openModal(); return; }
+    if (!getActiveGasUrl()) {
+      alert('Mode penyimpanan lokal aktif. Tempel URL Web App pada baris GAS_WEB_APP_URL di kode jika ingin menyinkronkan ke Google Sheets.');
+      return;
+    }
     await pullSheet();
-    alert('Data berhasil disinkronkan dari Google Sheets.');
+    alert('Data berhasil disinkronkan.');
   }
 
   async function pushSheet(action, payload) {
@@ -1828,7 +1794,7 @@
     const url = getActiveGasUrl();
     if (!url) return;
     try {
-      document.getElementById('syncLabel').textContent = 'Menyinkronkan Google Sheets...';
+      document.getElementById('syncLabel').textContent = 'Menyinkronkan data...';
       const r = await fetch(url + '?action=getAll');
       const d = await r.json();
       if (Array.isArray(d.users)) db.users = d.users;
@@ -1838,11 +1804,10 @@
       saveDb();
       updateHomeUi();
     } catch (_) {
-      document.getElementById('syncLabel').textContent = 'Offline • Menggunakan penyimpanan lokal';
+      document.getElementById('syncLabel').textContent = 'Offline • Penyimpanan lokal';
     }
   }
 
-  /* BACKGROUND TICK SETIAP DETIK UNTUK TIMER SESI & JADWAL TUTUP */
   setInterval(() => {
     if (!document.getElementById('view-kasir').classList.contains('hidden')) {
       renderTimers();
