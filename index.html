@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy House Spa Bitung - Sistem Operasional</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { background-color: #0f172a; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
+    .card { background-color: #1e293b; border: 1px solid #334155; border-radius: 1rem; }
+
+    /* CSS CETAK DUA MODE: THERMAL 58MM ATAU PDF / DOKUMEN A4 */
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      #printArea.mode-thermal {
+        width: 58mm;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 11px;
+        line-height: 1.35;
+        padding: 4mm 2mm;
+      }
+      #printArea.mode-pdf {
+        width: 100%;
+        max-width: 180mm;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 13px;
+        line-height: 1.5;
+        padding: 12mm;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- KONFIGURASI URL GOOGLE APPS SCRIPT -->
+  <script>
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbwKai6VZn432JtSo3kwMYrivlWeDnuMI7NolpP4eRQR-pwzPL5V19zWyL46nsY_GK9U/exec";
+  </script>
+
+  <!-- AREA TERSEMBUNYI KHUSUS CETAK THERMAL / PDF -->
+  <div id="printArea" class="hidden"></div>
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="hidden sticky top-0 z-40 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <img src="Logo.png" onerror="this.style.display='none'" alt="Logo" class="w-9 h-9 rounded-lg object-cover bg-amber-500/20" />
+      <div>
+        <h1 class="font-bold text-amber-400 text-sm leading-tight">HAPPY HOUSE SPA</h1>
+        <p id="userBadge" class="text-xs text-slate-400">Bitung • Role</p>
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <button onclick="loadData()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs font-medium">↻ Refresh</button>
+      <button onclick="logout()" class="px-3 py-1.5 bg-rose-600/20 text-rose-400 hover:bg-rose-600/30 rounded-lg text-xs font-medium">Keluar</button>
+    </div>
+  </header>
+
+  <!-- 1. HALAMAN LOGIN -->
+  <section id="loginView" class="max-w-md mx-auto px-4 pt-16">
+    <div class="card p-6 shadow-xl text-center">
+      <img src="Logo.png" onerror="this.src='https://placehold.co/96x96/1e293b/fbbf24?text=HHS'" alt="Logo Happy House Spa" class="w-24 h-24 mx-auto rounded-2xl mb-4 object-cover border border-amber-500/30" />
+      <h2 class="text-xl font-bold text-amber-400">Happy House Spa Bitung</h2>
+      <p class="text-xs text-slate-400 mb-6">Masuk sesuai tugas operasional harian</p>
+
+      <div class="space-y-4 text-left">
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">Username</label>
+          <input id="loginUser" type="text" placeholder="admin / kasir / guest" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">PIN Akses</label>
+          <input id="loginPin" type="password" inputmode="numeric" placeholder="••••" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm focus:outline-none focus:border-amber-400" />
+        </div>
+        <button id="btnLogin" onclick="handleLogin()" class="w-full py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl text-sm transition">Masuk Aplikasi</button>
+      </div>
+      <p class="text-[11px] text-slate-500 mt-5">Default PIN — Guest: 0000 | Kasir: 1111 | Admin: 1234</p>
+    </div>
+  </section>
+
+  <!-- CONTAINER UTAMA SETELAH LOGIN -->
+  <main id="appContainer" class="hidden max-w-4xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- MENU NAVIGASI SUBMENU -->
+    <div id="menuGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+    <!-- PANEL A: INPUT TAMU BARU (GUEST / KASIR / ADMIN) -->
+    <section id="panelGuest" class="hidden card p-5 space-y-4">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+        <h3 class="font-bold text-amber-400">Input Tamu Masuk</h3>
+        <button onclick="showHome()" class="text-xs bg-slate-800 px-3 py-1.5 rounded-lg">← Menu Utama</button>
+      </div>
+
+      <div>
+        <label class="text-xs text-slate-400 block mb-1">Nama / Nomor Tamu (Otomatis)</label>
+        <input id="inNamaTamu" type="text" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm font-semibold text-amber-300" />
+      </div>
+
+      <div>
+        <label class="text-xs text-slate-400 block mb-1">Pilih Treatment Utama</label>
+        <select id="inTreatment" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm"></select>
+      </div>
+
+      <div>
+        <label class="text-xs text-slate-400 block mb-1">Pilih Terapis (Nama Alias)</label>
+        <select id="inTerapis" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm"></select>
+        <p id="msgTerapisKosong" class="hidden text-[11px] text-rose-400 mt-1">Belum ada terapis aktif. Minta Admin menambahkan data terapis terlebih dahulu.</p>
+      </div>
+
+      <button id="btnMulaiLayanan" onclick="submitTamuBaru()" class="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl text-sm">Mulai Layanan Pijat</button>
+    </section>
+
+    <!-- PANEL B: KASIR & PEMBAYARAN + ADD-ON + CETAK THERMAL / PDF + RIWAYAT LAMPAU -->
+    <section id="panelKasir" class="hidden space-y-5">
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-800 pb-3">
+          <h3 class="font-bold text-amber-400">Antrean Kasir & Pembayaran</h3>
+          <button onclick="showHome()" class="text-xs bg-slate-800 px-3 py-1.5 rounded-lg">← Menu Utama</button>
+        </div>
+
+        <label class="flex items-center justify-between bg-slate-900/90 px-3.5 py-2.5 rounded-xl border border-slate-800 cursor-pointer">
+          <div>
+            <span class="text-xs font-semibold text-slate-200 block">Cetak Struk Thermal Otomatis saat Lunas</span>
+            <span class="text-[11px] text-slate-400">Aktifkan jika printer thermal terhubung; matikan jika hanya cetak saat diminta</span>
+          </div>
+          <input id="chkAutoThermal" type="checkbox" onchange="saveThermalPref()" class="w-4 h-4 accent-amber-500 rounded" />
+        </label>
+
+        <div id="listAntrean" class="space-y-3"></div>
+
+        <!-- FORM PEMBAYARAN TAMU TERPILIH -->
+        <div id="boxBayar" class="hidden bg-slate-900 p-4 rounded-xl border border-amber-500/40 space-y-3">
+          <div class="flex justify-between items-center">
+            <h4 id="bayarJudul" class="font-bold text-amber-300 text-sm">Tamu 1 - Pijat Tradisional</h4>
+            <span id="bayarHargaDasar" class="text-xs bg-slate-800 px-2.5 py-1 rounded-md">Rp 150.000</span>
+          </div>
+
+          <div>
+            <p class="text-xs text-slate-400 mb-2">Tambah Pesanan Minuman / Makanan (Opsional):</p>
+            <div id="listAddOnCheckbox" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+
+          <div class="flex justify-between items-center pt-2 border-t border-slate-800">
+            <span class="text-xs text-slate-400">Total Tagihan Tamu:</span>
+            <span id="bayarGrandTotal" class="text-lg font-bold text-emerald-400">Rp 150.000</span>
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="document.getElementById('boxBayar').classList.add('hidden')" class="w-1/3 py-2.5 bg-slate-800 rounded-xl text-xs">Batal</button>
+            <button id="btnKonfirmasiLunas" onclick="konfirmasiLunas()" class="w-2/3 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl text-xs">Konfirmasi Lunas</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL RIWAYAT TRANSAKSI & CETAK ULANG NOTA LAMPAU -->
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h4 class="text-sm font-bold text-emerald-400">Riwayat Transaksi & Cetak Ulang Nota</h4>
+            <p class="text-[11px] text-slate-400">Cetak nota hari ini maupun tanggal yang sudah lewat (Thermal 58mm atau PDF)</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <select id="kasirHistoryMode" onchange="onKasirHistoryFilterChange()" class="px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-amber-300 font-semibold">
+            <option value="hari_ini">Hari Ini</option>
+            <option value="tanggal_tertentu">Pilih Tanggal Lampau</option>
+            <option value="semua">Semua Riwayat Lunas</option>
+          </select>
+
+          <input id="kasirHistoryDate" type="date" onchange="renderKasirHistory()" class="hidden px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white" />
+
+          <input id="kasirHistorySearch" oninput="renderKasirHistory()" type="text" placeholder="Cari No. TRX / Tamu / Terapis..." class="px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white sm:col-span-2" />
+        </div>
+
+        <div id="listRiwayatNota" class="space-y-2 max-h-96 overflow-y-auto"></div>
+      </div>
+    </section>
+
+    <!-- PANEL C: INPUT PENGELUARAN ANTI-DUPLIKAT + FOTO BUKTI -->
+    <section id="panelPengeluaran" class="hidden card p-5 space-y-4">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+        <h3 class="font-bold text-amber-400">Catat Pengeluaran Operasional</h3>
+        <button onclick="showHome()" class="text-xs bg-slate-800 px-3 py-1.5 rounded-lg">← Menu Utama</button>
+      </div>
+
+      <div>
+        <label class="text-xs text-slate-400 block mb-1">Cari Barang / Pengeluaran (Ketik dulu agar tidak ganda)</label>
+        <input id="outSearch" oninput="filterMasterPengeluaran()" type="text" placeholder="Ketik misal: tisu, minyak, sabun, parkir..." class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm" />
+        <div id="outSuggestions" class="mt-2 space-y-1 max-h-40 overflow-y-auto"></div>
+      </div>
+
+      <div id="outDetailForm" class="hidden space-y-3 bg-slate-900/80 p-4 rounded-xl border border-slate-700">
+        <div id="badgeItemBaru" class="hidden text-xs bg-amber-500/20 text-amber-300 px-3 py-1.5 rounded-lg">
+          Item baru! Wajib tulis format: <strong>[Nama Barang] - [Merek & Ukuran]</strong>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Kategori</label>
+            <select id="outKategori" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm">
+              <option value="Perlengkapan Pijat">Perlengkapan Pijat (Tisu/Minyak)</option>
+              <option value="Operasional Harian">Operasional Harian (Sabun/Air)</option>
+              <option value="Belanja Stok Makan/Minum">Belanja Stok Makan/Minum</option>
+              <option value="Transport & Parkir">Transport & Parkir</option>
+              <option value="Listrik / Air / Sewa">Listrik / Air / Sewa</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Nama Barang & Merek</label>
+            <input id="outNamaMerek" type="text" placeholder="Contoh: Tisu Wajah - Paseo 250 Sheet" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Jumlah (Qty)</label>
+            <input id="outQty" type="number" value="1" min="1" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Harga Satuan (Rp)</label>
+            <input id="outHarga" type="number" placeholder="15000" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm" />
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-800 space-y-2">
+          <label class="flex items-center gap-2 text-xs text-amber-300 cursor-pointer">
+            <input id="chkTanpaBukti" type="checkbox" onchange="toggleBuktiMode()" class="rounded" />
+            <span>Tidak ada foto bukti / struk (misal: parkir / driver)</span>
+          </label>
+
+          <div id="wrapFotoBukti">
+            <label class="text-xs text-slate-400 block mb-1">Ambil Foto Nota / Barang (Wajib)</label>
+            <input id="outFotoInput" type="file" accept="image/*" capture="environment" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-slate-950 file:font-semibold" />
+          </div>
+
+          <div id="wrapAlasanBukti" class="hidden">
+            <label class="text-xs text-slate-400 block mb-1">Alasan Tidak Ada Bukti (Wajib Pilih)</label>
+            <select id="outAlasan" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm">
+              <option value="">-- Pilih Alasan --</option>
+              <option value="Parkir / Retribusi Lapangan (Tidak ada karcis)">Parkir / Retribusi Lapangan (Tidak ada karcis)</option>
+              <option value="Ongkos Driver / Kurir Lokal (Tanpa resi)">Ongkos Driver / Kurir Lokal (Tanpa resi)</option>
+              <option value="Beli Eceran / Warung Kecil (Tidak pakai nota)">Beli Eceran / Warung Kecil (Tidak pakai nota)</option>
+              <option value="Lainnya (Dijelaskan di catatan)">Lainnya (Dijelaskan di catatan)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Catatan Tambahan (Opsional)</label>
+            <input id="outCatatan" type="text" placeholder="Contoh: Beli di warung depan KEK" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-sm" />
+          </div>
+        </div>
+
+        <button id="btnSimpanOut" onclick="submitPengeluaran()" class="w-full py-3 bg-rose-500 hover:bg-rose-400 text-white font-bold rounded-xl text-sm">Simpan Pengeluaran</button>
+      </div>
+    </section>
+
+    <!-- PANEL D: DASHBOARD GRAFIK, BIODATA TERAPIS & MASTER DATA (KHUSUS ADMIN) -->
+    <section id="panelAdmin" class="hidden space-y-5">
+      <div class="flex justify-between items-center">
+        <h3 class="font-bold text-amber-400 text-lg">Dashboard Keuangan & Grafik</h3>
+        <button onclick="showHome()" class="text-xs bg-slate-800 px-3 py-1.5 rounded-lg">← Menu Utama</button>
+      </div>
+
+      <!-- BAR FILTER PERIODE HARIAN / BULANAN / SEMUA -->
+      <div class="card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-slate-400 font-medium">Filter Laporan:</span>
+          <select id="adminFilterMode" onchange="onFilterModeChange()" class="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs font-semibold text-amber-300">
+            <option value="harian">Harian</option>
+            <option value="bulanan">Bulanan</option>
+            <option value="semua">Semua Waktu</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input id="adminFilterDate" type="date" onchange="renderAdminDashboard()" class="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white" />
+          <input id="adminFilterMonth" type="month" onchange="renderAdminDashboard()" class="hidden px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white" />
+          <span id="adminPeriodeBadge" class="text-[11px] bg-amber-500/10 text-amber-300 px-2.5 py-1 rounded-md border border-amber-500/20">Hari Ini</span>
+        </div>
+      </div>
+
+      <!-- KARTU RINGKASAN ANGKA -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <div class="card p-4">
+          <p class="text-xs text-slate-400">Omzet Kotor (Lunas)</p>
+          <p id="statOmzet" class="text-lg font-bold text-white mt-1">Rp 0</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs text-slate-400">Hak Terapis (20%)</p>
+          <p id="statTerapis" class="text-lg font-bold text-sky-400 mt-1">Rp 0</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs text-slate-400">Setoran Happy House (20%)</p>
+          <p id="statHappyHouse" class="text-lg font-bold text-amber-400 mt-1">Rp 0</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs text-slate-400">Pendapatan Bersih (60% + AddOn)</p>
+          <p id="statBersihKotor" class="text-lg font-bold text-emerald-300 mt-1">Rp 0</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs text-slate-400">Total Pengeluaran</p>
+          <p id="statKeluar" class="text-lg font-bold text-rose-400 mt-1">Rp 0</p>
+        </div>
+        <div class="card p-4 border-emerald-500/50">
+          <p class="text-xs text-emerald-300">Laba Bersih Riil</p>
+          <p id="statProfitRiil" class="text-lg font-bold text-emerald-400 mt-1">Rp 0</p>
+        </div>
+      </div>
+
+      <!-- GRAFIK PENDAPATAN VS PENGELUARAN & PERFORMA TERAPIS -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card p-4">
+          <h4 class="text-xs font-bold text-slate-300 mb-3">Grafik Arus Kas & Bagi Hasil</h4>
+          <canvas id="chartKeuangan" height="200"></canvas>
+        </div>
+        <div class="card p-4">
+          <h4 class="text-xs font-bold text-slate-300 mb-3">Jumlah Tamu per Terapis (Nama Alias)</h4>
+          <canvas id="chartTerapis" height="200"></canvas>
+        </div>
+      </div>
+
+      <!-- AUDIT BUKTI PENGELUARAN -->
+      <div class="card p-4 space-y-3">
+        <h4 class="text-sm font-bold text-amber-400">Audit Pengeluaran (Sesuai Filter)</h4>
+        <div id="listAuditPengeluaran" class="space-y-2 max-h-72 overflow-y-auto"></div>
+      </div>
+
+      <!-- MANAJEMEN MASTER DATA & BIODATA TERAPIS (KHUSUS ADMIN) -->
+      <div class="card p-4 space-y-4">
+        <h4 class="text-sm font-bold text-amber-400">Kelola Data Terapis & Layanan</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- FORM TAMBAH TERAPIS BARU -->
+          <div class="space-y-2.5 bg-slate-900 p-3.5 rounded-xl border border-sky-500/30">
+            <p class="text-xs font-bold text-sky-400">+ Daftarkan Terapis Baru (Rahasia Admin)</p>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Nama Lengkap Asli (Sesuai KTP)</label>
+              <input id="newTrpLengkap" type="text" placeholder="Contoh: Maria Magdalena Waworuntu" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs" />
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Nama Alias / Panggilan Kerja (Tampil di Aplikasi)</label>
+              <input id="newTrpAlias" type="text" placeholder="Contoh: Lia / Chika" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs text-amber-300 font-semibold" />
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Tempat, Tanggal Lahir</label>
+              <input id="newTrpTTL" type="text" placeholder="Contoh: Bitung, 14 Mei 1998" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs" />
+            </div>
+            <button onclick="tambahMaster('terapis')" class="w-full py-2.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-lg text-xs">Simpan Biodata Terapis</button>
+          </div>
+
+          <!-- FORM TAMBAH LAYANAN / MAKANAN / MINUMAN -->
+          <div class="space-y-2.5 bg-slate-900 p-3.5 rounded-xl border border-amber-500/30">
+            <p class="text-xs font-bold text-amber-400">+ Tambah Treatment / Menu Baru</p>
+            <input id="newSrvNama" type="text" placeholder="Nama (misal: Pijat Lulur / Kopi)" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs" />
+            <select id="newSrvKat" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs">
+              <option value="Treatment">Treatment</option>
+              <option value="Minuman">Minuman</option>
+              <option value="Makanan">Makanan</option>
+            </select>
+            <input id="newSrvHarga" type="number" placeholder="Harga Jual (Rp)" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="newSrvPTerapis" type="number" value="20" placeholder="% Terapis" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs" />
+              <input id="newSrvPHH" type="number" value="20" placeholder="% Happy House" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs" />
+            </div>
+            <button onclick="tambahMaster('layanan')" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg text-xs">Simpan Layanan</button>
+          </div>
+        </div>
+
+        <!-- DAFTAR BIODATA TERAPIS TERDAFTAR (KHUSUS ADMIN) -->
+        <div class="pt-3 border-t border-slate-800 space-y-2">
+          <p class="text-xs font-bold text-slate-300">Daftar Biodata Terapis Aktif (Hanya Terlihat oleh Admin)</p>
+          <div id="listBiodataTerapisAdmin" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    let currentUser = null;
+    let appData = null;
+    let selectedTrx = null;
+    let isNewExpenseItem = false;
+    let chart1 = null, chart2 = null;
+
+    const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedPref = localStorage.getItem("hhs_auto_thermal") === "true";
+      document.getElementById("chkAutoThermal").checked = savedPref;
+    });
+
+    function saveThermalPref() {
+      const checked = document.getElementById("chkAutoThermal").checked;
+      localStorage.setItem("hhs_auto_thermal", checked);
+    }
+
+    async function handleLogin() {
+      const username = document.getElementById("loginUser").value.trim();
+      const pin = document.getElementById("loginPin").value.trim();
+      if (!username || !pin) return alert("Isi username dan PIN!");
+
+      const btn = document.getElementById("btnLogin");
+      btn.innerText = "Memeriksa..."; btn.disabled = true;
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "login", username, pin })
+        });
+        const json = await res.json();
+        if (json.status === "success") {
+          currentUser = json.user;
+          document.getElementById("loginView").classList.add("hidden");
+          document.getElementById("navbar").classList.remove("hidden");
+          document.getElementById("appContainer").classList.remove("hidden");
+          document.getElementById("userBadge").innerText = `${currentUser.nama} • ${currentUser.role}`;
+          renderMenuByRole();
+          await loadData();
+        } else {
+          alert(json.message);
+        }
+      } catch (e) {
+        alert("Gagal terhubung ke Google Apps Script. Pastikan GAS_URL sudah benar.");
+      } finally {
+        btn.innerText = "Masuk Aplikasi"; btn.disabled = false;
+      }
+    }
+
+    function logout() {
+      currentUser = null;
+      location.reload();
+    }
+
+    function renderMenuByRole() {
+      const role = currentUser.role;
+      const grid = document.getElementById("menuGrid");
+      let cards = [];
+
+      if (role === "Guest" || role === "Kasir" || role === "Admin") {
+        cards.push({ id: "panelGuest", title: "Input Tamu", desc: "Tamu masuk & pilih terapis", color: "border-emerald-500/40 text-emerald-400" });
+      }
+      if (role === "Kasir" || role === "Admin") {
+        cards.push({ id: "panelKasir", title: "Kasir & Cetak Nota", desc: "Bayar, add-on, thermal & PDF", color: "border-amber-500/40 text-amber-400" });
+        cards.push({ id: "panelPengeluaran", title: "Input Pengeluaran", desc: "Belanja tisu, minyak, parkir", color: "border-rose-500/40 text-rose-400" });
+      }
+      if (role === "Admin") {
+        cards.push({ id: "panelAdmin", title: "Dashboard Admin", desc: "Grafik, biodata terapis & audit", color: "border-sky-500/40 text-sky-400" });
+      }
+
+      grid.innerHTML = cards.map(c => `
+        <button onclick="openPanel('${c.id}')" class="card p-4 text-left hover:bg-slate-800 transition border ${c.color}">
+          <div class="font-bold text-sm">${c.title}</div>
+          <div class="text-[11px] text-slate-400 mt-1">${c.desc}</div>
+        </button>
+      `).join("");
+
+      if (role === "Guest") openPanel("panelGuest");
+      else if (role === "Admin") openPanel("panelAdmin");
+      else showHome();
+    }
+
+    function showHome() {
+      ["panelGuest", "panelKasir", "panelPengeluaran", "panelAdmin"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById("menuGrid").classList.remove("hidden");
+    }
+
+    function openPanel(panelId) {
+      document.getElementById("menuGrid").classList.add("hidden");
+      ["panelGuest", "panelKasir", "panelPengeluaran", "panelAdmin"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== panelId);
+      });
+    }
+
+    async function loadData() {
+      const res = await fetch(GAS_URL + "?action=getInitialData");
+      appData = await res.json();
+      if (appData.status !== "success") return;
+
+      const dateInput = document.getElementById("adminFilterDate");
+      const monthInput = document.getElementById("adminFilterMonth");
+      const kasirDateInput = document.getElementById("kasirHistoryDate");
+      if (!dateInput.value) dateInput.value = appData.today;
+      if (!monthInput.value) monthInput.value = appData.today.slice(0, 7);
+      if (!kasirDateInput.value) kasirDateInput.value = appData.today;
+
+      // Isi Form Guest (Hanya menampilkan Nama_Alias terapis)
+      document.getElementById("inNamaTamu").value = appData.nextTamuLabel;
+      const treatments = appData.layanan.filter(l => l.Kategori === "Treatment");
+      document.getElementById("inTreatment").innerHTML = treatments.map(t => `<option value="${t.ID_Layanan}">${t.Nama_Layanan} (${rupiah(t.Harga_Jual)})</option>`).join("");
+
+      const selectTerapis = document.getElementById("inTerapis");
+      const msgKosong = document.getElementById("msgTerapisKosong");
+      if (!appData.terapis || appData.terapis.length === 0) {
+        selectTerapis.innerHTML = `<option value="">-- Belum ada terapis terdaftar --</option>`;
+        msgKosong.classList.remove("hidden");
+      } else {
+        selectTerapis.innerHTML = appData.terapis.map(t => `<option value="${t.Nama_Alias}">${t.Nama_Alias}</option>`).join("");
+        msgKosong.classList.add("hidden");
+      }
+
+      renderAntreanKasir();
+      renderKasirHistory();
+
+      if (currentUser.role === "Admin") {
+        renderAdminDashboard();
+      }
+    }
+
+    async function submitTamuBaru() {
+      const namaTamu = document.getElementById("inNamaTamu").value.trim();
+      const idLayanan = document.getElementById("inTreatment").value;
+      const namaTerapis = document.getElementById("inTerapis").value;
+      if (!namaTamu) return alert("Nama tamu wajib diisi!");
+      if (!namaTerapis) return alert("Terapis belum tersedia! Admin harus menambahkan nama terapis terlebih dahulu.");
+
+      const res = await fetch(GAS_URL, {
+        method: "POST",
+        body: JSON.stringify({ action: "tambahTamu", namaTamu, idLayanan, namaTerapis })
+      });
+      const json = await res.json();
+      alert(json.message);
+      await loadData();
+    }
+
+    function renderAntreanKasir() {
+      const wrap = document.getElementById("listAntrean");
+      if (!appData.antreanProses.length) {
+        wrap.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Tidak ada tamu yang sedang dilayani saat ini.</p>`;
+        return;
+      }
+      wrap.innerHTML = appData.antreanProses.map(t => `
+        <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-800 flex justify-between items-center">
+          <div>
+            <div class="font-bold text-sm text-amber-300">${t.Nama_Tamu} • <span class="text-white">${t.Treatment_Utama}</span></div>
+            <div class="text-xs text-slate-400">Terapis: ${t.Nama_Terapis} | Masuk: ${t.Jam_Masuk}</div>
+          </div>
+          <button onclick='bukaFormBayar(${JSON.stringify(t)})' class="px-3.5 py-2 bg-amber-500 text-slate-950 font-bold rounded-lg text-xs">Proses Bayar</button>
+        </div>
+      `).join("");
+    }
+
+    function onKasirHistoryFilterChange() {
+      const mode = document.getElementById("kasirHistoryMode").value;
+      const dateEl = document.getElementById("kasirHistoryDate");
+      const searchEl = document.getElementById("kasirHistorySearch");
+
+      if (mode === "tanggal_tertentu") {
+        dateEl.classList.remove("hidden");
+        searchEl.classList.remove("sm:col-span-2");
+      } else {
+        dateEl.classList.add("hidden");
+        searchEl.classList.add("sm:col-span-2");
+      }
+      renderKasirHistory();
+    }
+
+    function renderKasirHistory() {
+      if (!appData) return;
+      const mode = document.getElementById("kasirHistoryMode").value;
+      const targetDate = document.getElementById("kasirHistoryDate").value;
+      const keyword = document.getElementById("kasirHistorySearch").value.trim().toLowerCase();
+
+      const filtered = appData.transaksi.filter(t => {
+        if (t.Status_Bayar !== "Lunas") return false;
+        const tgl = String(t.Tanggal || "");
+        if (mode === "hari_ini" && !tgl.startsWith(appData.today)) return false;
+        if (mode === "tanggal_tertentu" && targetDate && !tgl.startsWith(targetDate)) return false;
+
+        if (keyword) {
+          const hay = `${t.ID_Transaksi} ${t.Nama_Tamu} ${t.Nama_Terapis} ${t.Treatment_Utama}`.toLowerCase();
+          if (!hay.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      const wrap = document.getElementById("listRiwayatNota");
+      if (!filtered.length) {
+        wrap.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">Tidak ada transaksi lunas ditemukan pada filter ini.</p>`;
+        return;
+      }
+
+      wrap.innerHTML = [...filtered].reverse().map(t => `
+        <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div>
+            <div class="font-bold text-slate-200">${t.Nama_Tamu} • <span class="text-amber-300">${t.Treatment_Utama}</span></div>
+            <div class="text-slate-400 text-[11px] mt-0.5">
+              ${t.Tanggal} (${t.Jam_Selesai || t.Jam_Masuk}) • Terapis: ${t.Nama_Terapis} • Total: <span class="text-emerald-400 font-bold">${rupiah(t.Grand_Total_Bayar)}</span>
+            </div>
+            <div class="text-[10px] text-slate-500 font-mono mt-0.5">${t.ID_Transaksi}</div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick='cetakNota(${JSON.stringify(t)}, "thermal")' class="px-3 py-2 bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-amber-300 border border-amber-500/30 rounded-lg font-semibold transition">
+              🖨️ Thermal
+            </button>
+            <button onclick='cetakNota(${JSON.stringify(t)}, "pdf")' class="px-3 py-2 bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-sky-300 border border-sky-500/30 rounded-lg font-semibold transition">
+              📄 PDF
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function bukaFormBayar(trx) {
+      selectedTrx = trx;
+      document.getElementById("boxBayar").classList.remove("hidden");
+      document.getElementById("bayarJudul").innerText = `${trx.Nama_Tamu} — ${trx.Treatment_Utama}`;
+      document.getElementById("bayarHargaDasar").innerText = rupiah(trx.Harga_Treatment);
+
+      const addons = appData.layanan.filter(l => l.Kategori !== "Treatment");
+      document.getElementById("listAddOnCheckbox").innerHTML = addons.map(a => `
+        <label class="flex items-center justify-between bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-xs cursor-pointer">
+          <span class="flex items-center gap-2">
+            <input type="checkbox" class="addon-chk" data-nama="${a.Nama_Layanan}" data-harga="${a.Harga_Jual}" onchange="hitungGrandTotal()" />
+            <span>${a.Nama_Layanan}</span>
+          </span>
+          <span class="text-amber-400">${rupiah(a.Harga_Jual)}</span>
+        </label>
+      `).join("");
+      hitungGrandTotal();
+    }
+
+    function hitungGrandTotal() {
+      let addTotal = 0;
+      document.querySelectorAll(".addon-chk:checked").forEach(el => addTotal += Number(el.dataset.harga));
+      const grand = Number(selectedTrx.Harga_Treatment) + addTotal;
+      document.getElementById("bayarGrandTotal").innerText = rupiah(grand);
+    }
+
+    async function konfirmasiLunas() {
+      let addTotal = 0, names = [];
+      document.querySelectorAll(".addon-chk:checked").forEach(el => {
+        addTotal += Number(el.dataset.harga);
+        names.push(el.dataset.nama);
+      });
+
+      const btn = document.getElementById("btnKonfirmasiLunas");
+      btn.innerText = "Memproses..."; btn.disabled = true;
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "selesaiBayar",
+            idTrx: selectedTrx.ID_Transaksi,
+            daftarAddOn: names.join(", "),
+            totalAddOn: addTotal
+          })
+        });
+        const json = await res.json();
+        document.getElementById("boxBayar").classList.add("hidden");
+        await loadData();
+
+        const updatedTrx = appData.transaksi.find(t => t.ID_Transaksi === selectedTrx.ID_Transaksi);
+        const autoThermal = document.getElementById("chkAutoThermal").checked;
+
+        if (updatedTrx && autoThermal) {
+          cetakNota(updatedTrx, "thermal");
+        } else {
+          alert(json.message + " (Nota tersedia di daftar Riwayat Transaksi untuk cetak Thermal atau PDF kapan saja).");
+        }
+      } finally {
+        btn.innerText = "Konfirmasi Lunas"; btn.disabled = false;
+      }
+    }
+
+    function cetakNota(trx, mode) {
+      const printArea = document.getElementById("printArea");
+      const addOnText = trx.Daftar_AddOn && trx.Daftar_AddOn !== "-" ? trx.Daftar_AddOn : "Tidak ada tambahan";
+      const originalTitle = document.title;
+
+      printArea.classList.remove("mode-thermal", "mode-pdf", "hidden");
+
+      if (mode === "thermal") {
+        printArea.classList.add("mode-thermal");
+        printArea.innerHTML = `
+          <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+            <strong style="font-size:13px;">HAPPY HOUSE SPA</strong><br/>
+            <span>Kota Bitung, Sulawesi Utara</span><br/>
+            <span>==============================</span>
+          </div>
+          <div>
+            No   : ${trx.ID_Transaksi}<br/>
+            Tgl  : ${trx.Tanggal} ${trx.Jam_Selesai || trx.Jam_Masuk}<br/>
+            Tamu : ${trx.Nama_Tamu}<br/>
+            Trps : ${trx.Nama_Terapis}<br/>
+            ------------------------------<br/>
+            <strong>${trx.Treatment_Utama}</strong><br/>
+            <div style="text-align:right;">${rupiah(trx.Harga_Treatment)}</div>
+            Add-On: ${addOnText}<br/>
+            <div style="text-align:right;">${rupiah(trx.Total_AddOn || 0)}</div>
+            ------------------------------<br/>
+            <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:12px;">
+              <span>TOTAL BAYAR</span>
+              <span>${rupiah(trx.Grand_Total_Bayar)}</span>
+            </div>
+            ------------------------------<br/>
+            <div style="text-align:center; margin-top:6px;">
+              Status: LUNAS<br/>
+              Terima kasih atas kunjungan Anda
+            </div>
+          </div>
+        `;
+      } else {
+        printArea.classList.add("mode-pdf");
+        document.title = `Nota_${trx.ID_Transaksi}_${trx.Nama_Tamu}`;
+        printArea.innerHTML = `
+          <div style="border:1px solid #cbd5e1; padding:20px; border-radius:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #0f172a; padding-bottom:12px; margin-bottom:16px;">
+              <div>
+                <h2 style="margin:0; font-size:18px; font-weight:bold;">HAPPY HOUSE SPA BITUNG</h2>
+                <p style="margin:2px 0 0 0; font-size:11px; color:#475569;">Bukti Pembayaran Layanan & Perawatan</p>
+              </div>
+              <div style="text-align:right; font-size:11px;">
+                <strong>NO. NOTA: ${trx.ID_Transaksi}</strong><br/>
+                Tanggal: ${trx.Tanggal}<br/>
+                Jam Selesai: ${trx.Jam_Selesai || trx.Jam_Masuk} WITA
+              </div>
+            </div>
+
+            <table style="width:100%; font-size:12px; margin-bottom:16px;">
+              <tr>
+                <td style="width:130px; color:#475569;">Nama / No. Tamu</td>
+                <td>: <strong>${trx.Nama_Tamu}</strong></td>
+                <td style="width:110px; color:#475569;">Terapis</td>
+                <td>: <strong>${trx.Nama_Terapis}</strong></td>
+              </tr>
+            </table>
+
+            <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:16px;">
+              <thead>
+                <tr style="background:#f1f5f9; border-top:1px solid #94a3b8; border-bottom:1px solid #94a3b8;">
+                  <th style="text-align:left; padding:8px;">Deskripsi Layanan / Item</th>
+                  <th style="text-align:right; padding:8px;">Nominal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom:1px solid #e2e8f0;">
+                  <td style="padding:8px;">${trx.Treatment_Utama}</td>
+                  <td style="text-align:right; padding:8px;">${rupiah(trx.Harga_Treatment)}</td>
+                </tr>
+                <tr style="border-bottom:1px solid #e2e8f0;">
+                  <td style="padding:8px;">Tambahan (Add-On): ${addOnText}</td>
+                  <td style="text-align:right; padding:8px;">${rupiah(trx.Total_AddOn || 0)}</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr style="background:#f8fafc; font-weight:bold; font-size:14px;">
+                  <td style="padding:10px; border-top:2px solid #0f172a;">TOTAL PEMBAYARAN (LUNAS)</td>
+                  <td style="text-align:right; padding:10px; border-top:2px solid #0f172a;">${rupiah(trx.Grand_Total_Bayar)}</td>
+                </tr>
+              </tfoot>
+            </table>
+
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:#64748b; margin-top:24px;">
+              <div>Dicetak oleh: ${currentUser ? currentUser.nama : "Kasir"}</div>
+              <div>Terima kasih atas kepercayaan Anda.</div>
+            </div>
+          </div>
+        `;
+      }
+
+      window.print();
+
+      setTimeout(() => {
+        printArea.classList.add("hidden");
+        document.title = originalTitle;
+      }, 500);
+    }
+
+    function filterMasterPengeluaran() {
+      const q = document.getElementById("outSearch").value.trim().toLowerCase();
+      const box = document.getElementById("outSuggestions");
+      if (!q) { box.innerHTML = ""; return; }
+
+      const matches = (appData.masterPengeluaran || []).filter(m => String(m.Nama_Barang_dan_Merek).toLowerCase().includes(q));
+      let html = matches.map(m => `
+        <button onclick='pilihItemPengeluaran(${JSON.stringify(m)}, false)' class="w-full text-left px-3 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs flex justify-between">
+          <span><strong>${m.Nama_Barang_dan_Merek}</strong> (${m.Kategori})</span>
+          <span class="text-amber-400">${rupiah(m.Harga_Terakhir)}</span>
+        </button>
+      `).join("");
+
+      html += `
+        <button onclick='pilihItemPengeluaran({Nama_Barang_dan_Merek: "${document.getElementById("outSearch").value.trim()}"}, true)' class="w-full text-left px-3 py-2 bg-amber-500/20 border border-amber-500/40 text-amber-300 rounded-lg text-xs font-semibold">
+          + Item "${document.getElementById("outSearch").value.trim()}" belum ada? Klik untuk tambah item baru
+        </button>
+      `;
+      box.innerHTML = html;
+    }
+
+    function pilihItemPengeluaran(item, isNew) {
+      isNewExpenseItem = isNew;
+      document.getElementById("outSuggestions").innerHTML = "";
+      document.getElementById("outDetailForm").classList.remove("hidden");
+      document.getElementById("badgeItemBaru").classList.toggle("hidden", !isNew);
+
+      const inputNama = document.getElementById("outNamaMerek");
+      inputNama.value = item.Nama_Barang_dan_Merek || "";
+      inputNama.readOnly = !isNew;
+
+      if (!isNew) {
+        document.getElementById("outKategori").value = item.Kategori;
+        document.getElementById("outHarga").value = item.Harga_Terakhir;
+      } else {
+        document.getElementById("outHarga").value = "";
+      }
+    }
+
+    function toggleBuktiMode() {
+      const tanpaBukti = document.getElementById("chkTanpaBukti").checked;
+      document.getElementById("wrapFotoBukti").classList.toggle("hidden", tanpaBukti);
+      document.getElementById("wrapAlasanBukti").classList.toggle("hidden", !tanpaBukti);
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxW = 800;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.7));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitPengeluaran() {
+      const kategori = document.getElementById("outKategori").value;
+      const namaItemMerek = document.getElementById("outNamaMerek").value.trim();
+      const qty = Number(document.getElementById("outQty").value);
+      const hargaSatuan = Number(document.getElementById("outHarga").value);
+      const tanpaBukti = document.getElementById("chkTanpaBukti").checked;
+      const alasan = document.getElementById("outAlasan").value;
+      const catatan = document.getElementById("outCatatan").value.trim();
+      const fileInput = document.getElementById("outFotoInput");
+
+      if (!namaItemMerek || !hargaSatuan) return alert("Nama barang/merek dan harga wajib diisi!");
+
+      let fotoBase64 = "";
+      if (tanpaBukti) {
+        if (!alasan) return alert("Pilih alasan kenapa tidak ada foto bukti!");
+      } else {
+        if (!fileInput.files.length) return alert("Wajib ambil foto bukti atau centang 'Tidak ada foto bukti'!");
+        fotoBase64 = await compressImage(fileInput.files[0]);
+      }
+
+      const btn = document.getElementById("btnSimpanOut");
+      btn.innerText = "Menyimpan & Mengunggah..."; btn.disabled = true;
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "tambahPengeluaran",
+            isItemBaru: isNewExpenseItem,
+            kategori, namaItemMerek, qty, hargaSatuan,
+            statusBukti: tanpaBukti ? "Tanpa Bukti" : "Ada Foto",
+            fotoBase64,
+            alasanTanpaBukti: alasan,
+            catatan,
+            diinputOleh: currentUser.role
+          })
+        });
+        const json = await res.json();
+        alert(json.message);
+        document.getElementById("outDetailForm").classList.add("hidden");
+        document.getElementById("outSearch").value = "";
+        await loadData();
+      } finally {
+        btn.innerText = "Simpan Pengeluaran"; btn.disabled = false;
+      }
+    }
+
+    function onFilterModeChange() {
+      const mode = document.getElementById("adminFilterMode").value;
+      document.getElementById("adminFilterDate").classList.toggle("hidden", mode !== "harian");
+      document.getElementById("adminFilterMonth").classList.toggle("hidden", mode !== "bulanan");
+      renderAdminDashboard();
+    }
+
+    function matchPeriode(tanggalStr) {
+      const mode = document.getElementById("adminFilterMode").value;
+      const tgl = String(tanggalStr || "");
+      if (mode === "harian") {
+        const targetDate = document.getElementById("adminFilterDate").value;
+        return tgl.startsWith(targetDate);
+      }
+      if (mode === "bulanan") {
+        const targetMonth = document.getElementById("adminFilterMonth").value;
+        return tgl.startsWith(targetMonth);
+      }
+      return true;
+    }
+
+    function renderAdminDashboard() {
+      const mode = document.getElementById("adminFilterMode").value;
+      const badge = document.getElementById("adminPeriodeBadge");
+      if (mode === "harian") badge.innerText = "Tanggal: " + document.getElementById("adminFilterDate").value;
+      else if (mode === "bulanan") badge.innerText = "Bulan: " + document.getElementById("adminFilterMonth").value;
+      else badge.innerText = "Semua Periode";
+
+      const lunas = appData.transaksi.filter(t => t.Status_Bayar === "Lunas" && matchPeriode(t.Tanggal));
+      const pengeluaranFiltered = appData.pengeluaran.filter(p => matchPeriode(p.Tanggal));
+
+      const omzet = lunas.reduce((s, t) => s + Number(t.Grand_Total_Bayar || 0), 0);
+      const hakTrp = lunas.reduce((s, t) => s + Number(t.Hak_Terapis || 0), 0);
+      const hakHH = lunas.reduce((s, t) => s + Number(t.Setoran_Happy_House || 0), 0);
+      const bersih = lunas.reduce((s, t) => s + Number(t.Bersih_Pengelola || 0), 0);
+      const keluar = pengeluaranFiltered.reduce((s, p) => s + Number(p.Total_Keluar || 0), 0);
+      const profitRiil = bersih - keluar;
+
+      document.getElementById("statOmzet").innerText = rupiah(omzet);
+      document.getElementById("statTerapis").innerText = rupiah(hakTrp);
+      document.getElementById("statHappyHouse").innerText = rupiah(hakHH);
+      document.getElementById("statBersihKotor").innerText = rupiah(bersih);
+      document.getElementById("statKeluar").innerText = rupiah(keluar);
+      document.getElementById("statProfitRiil").innerText = rupiah(profitRiil);
+
+      if (chart1) chart1.destroy();
+      chart1 = new Chart(document.getElementById("chartKeuangan"), {
+        type: "bar",
+        data: {
+          labels: ["Omzet", "Terapis 20%", "Happy House 20%", "Bersih 60%", "Pengeluaran", "Laba Riil"],
+          datasets: [{
+            label: "Rupiah",
+            data: [omzet, hakTrp, hakHH, bersih, keluar, profitRiil],
+            backgroundColor: ["#94a3b8", "#38bdf8", "#fbbf24", "#34d399", "#fb7185", "#10b981"]
+          }]
+        },
+        options: { plugins: { legend: { display: false } } }
+      });
+
+      const mapTrp = {};
+      lunas.forEach(t => { mapTrp[t.Nama_Terapis] = (mapTrp[t.Nama_Terapis] || 0) + 1; });
+      if (chart2) chart2.destroy();
+      chart2 = new Chart(document.getElementById("chartTerapis"), {
+        type: "doughnut",
+        data: {
+          labels: Object.keys(mapTrp).length ? Object.keys(mapTrp) : ["Belum ada data"],
+          datasets: [{
+            data: Object.values(mapTrp).length ? Object.values(mapTrp) : [1],
+            backgroundColor: Object.keys(mapTrp).length ? ["#fbbf24", "#38bdf8", "#34d399", "#f472b6"] : ["#334155"]
+          }]
+        }
+      });
+
+      // Render Daftar Biodata Terapis Khusus Admin
+      const bioWrap = document.getElementById("listBiodataTerapisAdmin");
+      if (!appData.terapis || appData.terapis.length === 0) {
+        bioWrap.innerHTML = `<p class="text-xs text-slate-500">Belum ada terapis yang didaftarkan. Gunakan form di atas untuk menambahkan terapis pertama.</p>`;
+      } else {
+        bioWrap.innerHTML = appData.terapis.map(t => `
+          <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <div>
+              <span class="px-2 py-0.5 bg-amber-500/20 text-amber-300 rounded font-bold mr-1.5">Alias: ${t.Nama_Alias}</span>
+              <span class="font-bold text-white">${t.Nama_Lengkap}</span>
+              <div class="text-slate-400 text-[11px] mt-1">TTL: ${t.Tempat_Tgl_Lahir || "-"} • ID: ${t.ID_Terapis}</div>
+            </div>
+            <span class="text-[11px] text-emerald-400 font-semibold">${t.Status}</span>
+          </div>
+        `).join("");
+      }
+
+      const auditBox = document.getElementById("listAuditPengeluaran");
+      if (!pengeluaranFiltered.length) {
+        auditBox.innerHTML = `<p class="text-xs text-slate-500">Tidak ada catatan pengeluaran pada periode ini.</p>`;
+      } else {
+        auditBox.innerHTML = [...pengeluaranFiltered].reverse().map(p => `
+          <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 flex justify-between items-center gap-2 text-xs">
+            <div>
+              <div class="font-bold text-slate-200">${p.Nama_Item_Merek} (${p.Qty}x) — <span class="text-rose-400">${rupiah(p.Total_Keluar)}</span></div>
+              <div class="text-slate-400 text-[11px]">${p.Tanggal} ${p.Jam} • Oleh: ${p.Diinput_Oleh} ${p.Catatan_Tambahan ? "• " + p.Catatan_Tambahan : ""}</div>
+            </div>
+            <div>
+              ${p.Status_Bukti === "Ada Foto"
+                ? `<a href="${p.Link_Foto_atau_Alasan}" target="_blank" class="px-2.5 py-1.5 bg-emerald-500/20 text-emerald-300 rounded-lg font-semibold">Lihat Foto</a>`
+                : `<span class="px-2.5 py-1.5 bg-amber-500/20 text-amber-300 rounded-lg">${p.Link_Foto_atau_Alasan}</span>`
+              }
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    async function tambahMaster(target) {
+      let body = { action: "tambahMasterData", target };
+      if (target === "layanan") {
+        body.nama = document.getElementById("newSrvNama").value.trim();
+        body.kategori = document.getElementById("newSrvKat").value;
+        body.harga = document.getElementById("newSrvHarga").value;
+        body.persenTerapis = document.getElementById("newSrvPTerapis").value;
+        body.persenHH = document.getElementById("newSrvPHH").value;
+        if (!body.nama || !body.harga) return alert("Nama layanan dan harga wajib diisi!");
+      } else {
+        body.namaLengkap = document.getElementById("newTrpLengkap").value.trim();
+        body.namaAlias = document.getElementById("newTrpAlias").value.trim();
+        body.ttl = document.getElementById("newTrpTTL").value.trim();
+        if (!body.namaLengkap || !body.namaAlias || !body.ttl) {
+          return alert("Nama Lengkap, Nama Alias, dan Tempat/Tanggal Lahir wajib diisi semua!");
+        }
+      }
+
+      const res = await fetch(GAS_URL, { method: "POST", body: JSON.stringify(body) });
+      const json = await res.json();
+      alert(json.message);
+
+      if (target === "terapis") {
+        document.getElementById("newTrpLengkap").value = "";
+        document.getElementById("newTrpAlias").value = "";
+        document.getElementById("newTrpTTL").value = "";
+      }
+      await loadData();
+    }
+  </script>
+</body>
+</html>
