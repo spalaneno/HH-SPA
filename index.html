@@ -32,9 +32,7 @@
     }
     .hidden { display: none !important; }
 
-    /* =========================================================
-       LOGIN SCREEN (IDENTIK DENGAN DESAIN REFERENSI)
-       ========================================================= */
+    /* LOGIN SCREEN */
     .login-screen {
       min-height: 100vh;
       display: flex;
@@ -131,9 +129,7 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(0, 102, 204, 0.25);
-      transition: 0.15s ease;
     }
-    .btn-login:hover { filter: brightness(1.06); }
     .login-error {
       color: var(--red);
       font-size: 12.5px;
@@ -142,9 +138,7 @@
       font-weight: 600;
     }
 
-    /* =========================================================
-       MAIN APP (GAYA MYBCA BERSIH BIRU - PUTIH)
-       ========================================================= */
+    /* MAIN APP HEADER */
     .app-header {
       background: linear-gradient(135deg, #06213E 0%, #0066CC 100%);
       color: var(--white);
@@ -342,7 +336,7 @@
     .fg { display: flex; flex-direction: column; gap: 5px; }
     .fg label { font-size: 12px; font-weight: 600; color: var(--muted); }
 
-    input, select, textarea {
+    input[type="text"], input[type="number"], input[type="date"], input[type="time"], input[type="url"], input[type="password"], select, textarea {
       width: 100%;
       background: #F8FAFC;
       border: 1px solid var(--input-border);
@@ -356,6 +350,26 @@
       border-color: var(--royal);
       background: var(--white);
       box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .check-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--royal);
+      cursor: pointer;
     }
 
     .btn {
@@ -392,7 +406,7 @@
     .b-on { background: var(--green-bg); color: var(--green); }
     .b-off { background: var(--red-bg); color: var(--red); }
 
-    /* TIMERS & ANNOUNCER */
+    /* TIMERS & HH ANNOUNCER */
     .timer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
     .timer-card {
       background: #F8FAFC;
@@ -416,8 +430,29 @@
       font-size: 12.5px;
       font-weight: 600;
       margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .sched-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 9px;
+      margin-top: 10px;
+    }
+    .sched-chip {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .sched-chip.fired { background: var(--green-bg); border-color: #A7F3D0; }
 
     /* BOTTOM NAV */
     .bnav {
@@ -451,9 +486,7 @@
 </head>
 <body>
 
-<!-- =========================================================
-     1. HALAMAN LOGIN (IDENTIK DENGAN GAMBAR REFERENSI)
-     ========================================================= -->
+<!-- 1. HALAMAN LOGIN -->
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
     <div class="login-top-bar"></div>
@@ -481,9 +514,7 @@
   </div>
 </div>
 
-<!-- =========================================================
-     2. APLIKASI UTAMA
-     ========================================================= -->
+<!-- 2. APLIKASI UTAMA -->
 <div id="mainApp" class="hidden">
   <header class="app-header">
     <div class="header-inner">
@@ -537,7 +568,7 @@
 
         <div id="tile-announcer" class="menu-tile" onclick="go('announcer')">
           <div class="tile-icon">🎙️</div>
-          <div class="tile-label">Announcer Bandara</div>
+          <div class="tile-label">HH Announcer</div>
         </div>
 
         <div id="tile-master" class="menu-tile" onclick="go('master')">
@@ -608,7 +639,7 @@
                 <th>Tanggal</th>
                 <th>Jam</th>
                 <th>No. Struk</th>
-                <th>Tamu</th>
+                <th>Tamu / Room</th>
                 <th>Terapis</th>
                 <th>Layanan</th>
                 <th class="num">Omzet</th>
@@ -707,7 +738,7 @@
                 <th>Jam</th>
                 <th>No. Struk</th>
                 <th>Terapis</th>
-                <th>Tamu</th>
+                <th>Tamu / Room</th>
                 <th>Layanan</th>
                 <th class="num">Pendapatan Terapis</th>
                 <th class="num">Setoran via House</th>
@@ -738,8 +769,8 @@
         <div class="card-title"><span>Input Transaksi Baru</span></div>
         <div class="f-grid">
           <div class="fg">
-            <label>Nama Tamu / Room</label>
-            <input type="text" id="kGuest" placeholder="Contoh: Bpk. Andre / Room 1" />
+            <label>Nomor Room / Nama Tamu</label>
+            <input type="text" id="kGuest" placeholder="Contoh: Room 1" />
           </div>
           <div class="fg">
             <label>Terapis Bertugas</label>
@@ -780,60 +811,87 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button class="btn btn-primary" onclick="saveTx()">💾 Simpan &amp; Mulai Timer</button>
-          <button class="btn btn-soft" onclick="callFromKasir()">🎙️ Panggil via Announcer</button>
+          <button class="btn btn-soft" onclick="sendRoomReminderFromKasir()">🎙️ Pengingat Waktu di HH Announcer</button>
         </div>
       </div>
     </section>
 
-    <!-- ANNOUNCER BANDARA -->
+    <!-- HH ANNOUNCER (SUARA WANITA LEMBUT & FEMININ) -->
     <section id="view-announcer" class="hidden">
       <div class="sub-bar">
-        <h3>🎙️ Announcer Bandara</h3>
+        <h3>🎙️ HH Announcer</h3>
         <button class="btn btn-soft" onclick="go('menu')">⬅️ Home</button>
       </div>
 
-      <div class="card">
-        <div class="ann-box" id="annStatus">
-          Siap menyiarkan dengan Nada Pembuka, Suara Berwibawa, dan Nada Penutup Bandara.
-        </div>
-
-        <div class="chips">
-          <button class="btn btn-soft" onclick="setTpl('panggil')">Panggil Terapis</button>
-          <button class="btn btn-soft" onclick="setTpl('ruang')">Persiapan Ruangan</button>
-          <button class="btn btn-soft" onclick="setTpl('selesai')">Pengingat Sesi</button>
-          <button class="btn btn-soft" onclick="setTpl('tutup')">Penutupan Spa</button>
-        </div>
-
-        <div class="f-grid">
-          <div class="fg">
-            <label>Pilih Nama Terapis</label>
-            <select id="annTp" onchange="setTpl('panggil')"></select>
-          </div>
-          <div class="fg">
-            <label>Intonasi Pembacaan</label>
-            <select id="annTone">
-              <option value="wibawa">Berwibawa &amp; Tenang (Standar Bandara)</option>
-              <option value="tegas">Tegas &amp; Jelas</option>
-              <option value="ramah">Ramah &amp; Elegan</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="fg" style="margin-bottom:12px;">
-          <label>Teks Pengumuman</label>
-          <textarea id="annText" rows="4" placeholder="Ketik teks pengumuman..."></textarea>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button class="btn btn-primary" onclick="broadcastAll()">🔊 Siarkan (Pembuka + Suara + Penutup)</button>
-          <button class="btn" onclick="playIntro()">🎵 Nada Pembuka</button>
-          <button class="btn" onclick="playOutro()">🎵 Nada Penutup</button>
-          <button class="btn btn-red" onclick="stopSpeech()">⏹️ Stop</button>
-        </div>
+      <div class="ann-box">
+        <span id="annStatus">Suara Wanita Feminin &bull; Nada Pembuka &amp; Penutup Lembut Siap</span>
+        <button class="btn btn-red" style="padding:5px 10px;" onclick="stopSpeech()">⏹️ Hentikan Suara</button>
       </div>
 
+      <!-- 1. PENGINGAT WAKTU (NOMOR ROOM + CENTANG NAMA TERAPIS) -->
       <div class="card">
-        <div class="card-title"><span>Riwayat Pengumuman</span></div>
+        <div class="card-title"><span>1. Pengingat Waktu Sesi (Room)</span></div>
+        <div class="f-grid">
+          <div class="fg">
+            <label>Nomor Room</label>
+            <input type="text" id="annRoomInput" placeholder="Contoh: Room 1 / VIP 2" />
+          </div>
+
+          <div class="fg">
+            <label>Opsi Nama Terapis</label>
+            <label class="check-row">
+              <input type="checkbox" id="annIncludeTp" onchange="toggleAnnTpSelect()" />
+              <span>Sebutkan Nama Terapis</span>
+            </label>
+          </div>
+
+          <div class="fg" id="annTpBox">
+            <label>Pilih Terapis</label>
+            <select id="annTpSelect" disabled></select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="announceRoomTime()">
+          🔊 Siarkan Pengingat Waktu Room
+        </button>
+      </div>
+
+      <!-- 2. PENGUMUMAN JAM TUTUP OTOMATIS (CUKUP ISI JAM TUTUP) -->
+      <div class="card">
+        <div class="card-title">
+          <span>2. Pengumuman Tutup Operasional Otomatis</span>
+          <span id="closingBadge" class="badge b-off">Belum Diaktifkan</span>
+        </div>
+
+        <div class="f-grid" style="align-items:end;">
+          <div class="fg">
+            <label>Jam Tutup Spa (Contoh: 22:00)</label>
+            <input type="time" id="closingTimeInput" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="activateClosingSchedule()">⏰ Aktifkan Jadwal Tutup</button>
+            <button class="btn" onclick="disableClosingSchedule()">Nonaktifkan</button>
+          </div>
+        </div>
+
+        <div class="sched-grid" id="closingScheduleGrid"></div>
+      </div>
+
+      <!-- 3. KOLOM PESAN BEBAS (PENGUMUMAN LAINNYA) -->
+      <div class="card">
+        <div class="card-title"><span>3. Kolom Pesan Pengumuman Lainnya</span></div>
+        <div class="fg" style="margin-bottom:11px;">
+          <label>Tulis pesan pengumuman bebas di bawah ini:</label>
+          <textarea id="annCustomMsg" rows="3" placeholder="Ketik pengumuman lainnya yang ingin dibacakan oleh HH Announcer..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="announceCustomMessage()">
+          🔊 Siarkan Pesan Ini
+        </button>
+      </div>
+
+      <!-- RIWAYAT PENGUMUMAN -->
+      <div class="card">
+        <div class="card-title"><span>Riwayat Pengumuman Terakhir</span></div>
         <div id="annHist" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
     </section>
@@ -956,7 +1014,7 @@
     <div class="card-title"><span>URL Google Apps Script Web App</span></div>
     <div class="fg" style="margin-bottom:12px;">
       <label>Tempel URL GAS Web App di sini:</label>
-      <input type="url" id="gasInput" placeholder="https://script.google.com/macros/s/AKfycbwIZaPX0WLGudEQRL3mN771TmOjarLNFCPT7Kn4RzKkB56nOC71-ssCGDkftlIRXz-kCg/exec" />
+      <input type="url" id="gasInput" placeholder="https://script.google.com/macros/s/.../exec" />
     </div>
     <div style="display:flex; justify-content:flex-end; gap:8px;">
       <button class="btn" onclick="closeModal()">Batal</button>
@@ -968,12 +1026,11 @@
 <script>
   // =========================================================================
   // >>> TEMPEL URL GOOGLE APPS SCRIPT (GAS) DI ANTARA TANDA KUTIP DI BAWAH INI:
-  const GAS_WEB_APP_URL = "TEMPEL_URL_GAS_ANDA_DI_SINI";
+  const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwIZaPX0WLGudEQRL3mN771TmOjarLNFCPT7Kn4RzKkB56nOC71-ssCGDkftlIRXz-kCg/exec";
   // =========================================================================
 
-  const STORE_KEY = 'hh_spa_bitung_v4';
+  const STORE_KEY = 'hh_spa_bitung_v5';
 
-  // Akun standar berdasarkan Username & PIN Akses
   const DEFAULT_USERS = [
     { username: 'admin', pin: '1234', role: 'pengelola', label: 'Pengelola' },
     { username: 'kasir', pin: '1111', role: 'kasir', label: 'Kasir' },
@@ -1000,8 +1057,18 @@
     transactions: [],
     expenses: [],
     timers: [],
-    announcements: []
+    announcements: [],
+    closingSchedule: {
+      active: false,
+      closeTime: '',
+      date: '',
+      fired: {}
+    }
   };
+
+  if (!db.closingSchedule) {
+    db.closingSchedule = { active: false, closeTime: '', date: '', fired: {} };
+  }
 
   function getActiveGasUrl() {
     if (GAS_WEB_APP_URL && GAS_WEB_APP_URL.startsWith('http')) return GAS_WEB_APP_URL.trim();
@@ -1017,7 +1084,7 @@
   function saveDb() { localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
   function rp(v) { return 'Rp ' + (Number(v) || 0).toLocaleString('id-ID'); }
 
-  /* LOGIN DENGAN USERNAME & PIN AKSES */
+  /* LOGIN */
   function doLogin() {
     const uname = document.getElementById('loginUser').value.trim().toLowerCase();
     const pin = document.getElementById('loginPin').value.trim();
@@ -1291,7 +1358,7 @@
   function saveTx() {
     const tp = db.terapis.find(t => t.id === document.getElementById('kTp').value);
     if (!tp) { alert('Tambahkan dan aktifkan terapis di menu Data & Biaya terlebih dahulu.'); return; }
-    const guest = document.getElementById('kGuest').value.trim() || 'Tamu';
+    const guest = document.getElementById('kGuest').value.trim() || 'Room 1';
     const srvIdx = document.getElementById('kSrv').value;
     const serviceName = srvIdx !== '' && db.services[srvIdx] ? db.services[srvIdx].name : 'Layanan Spa';
     const dur = Math.max(1, Number(document.getElementById('kDur').value || 60));
@@ -1317,15 +1384,15 @@
     alert('Transaksi ' + tx.id + ' tersimpan.');
   }
 
-  function callFromKasir() {
+  function sendRoomReminderFromKasir() {
+    const room = document.getElementById('kGuest').value.trim();
     const tp = db.terapis.find(t => t.id === document.getElementById('kTp').value);
-    const guest = document.getElementById('kGuest').value.trim() || 'tamu';
     go('announcer');
+    if (room) document.getElementById('annRoomInput').value = room;
     if (tp) {
-      document.getElementById('annTp').value = tp.alias;
-      document.getElementById('annText').value =
-        `Perhatian. Kepada terapis ${tp.alias}, dimohon segera menuju meja resepsionis untuk melayani ${guest}. Sekali lagi, kepada terapis ${tp.alias}, dimohon segera menuju meja resepsionis. Terima kasih.`;
-      broadcastAll();
+      document.getElementById('annIncludeTp').checked = true;
+      toggleAnnTpSelect();
+      document.getElementById('annTpSelect').value = tp.alias;
     }
   }
 
@@ -1357,7 +1424,6 @@
   }
 
   function closeTimer(id) { db.timers = db.timers.filter(t => t.id !== id); saveDb(); renderTimers(); }
-  setInterval(() => { if (!document.getElementById('view-kasir').classList.contains('hidden')) renderTimers(); }, 1000);
 
   /* MUTE PERINGATAN */
   function updateMuteUi() {
@@ -1380,85 +1446,268 @@
   }
   function testBeep() { db.muted ? alert('Suara peringatan sedang Mute.') : beepAlert(true); }
 
-  /* ANNOUNCER BANDARA */
+  /* =========================================================
+     HH ANNOUNCER (SUARA WANITA LEMBUT, SEXY & FEMININ)
+     ========================================================= */
   let aCtx = null;
+  let isBroadcasting = false;
+
   function getACtx() {
     if (!aCtx) aCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (aCtx.state === 'suspended') aCtx.resume();
     return aCtx;
   }
-  function playChime(notes, step) {
+
+  // Nada pembuka & penutup spa yang lembut dan elegan
+  function playSoftChime(notes, step) {
     return new Promise(res => {
       const ctx = getACtx();
       notes.forEach((f, i) => {
-        const t = ctx.currentTime + i * step, dur = i === notes.length - 1 ? 1.25 : 0.75;
+        const t = ctx.currentTime + i * step;
+        const dur = i === notes.length - 1 ? 1.3 : 0.7;
         const osc = ctx.createOscillator(), g = ctx.createGain();
-        osc.type = 'sine'; osc.frequency.setValueAtTime(f, t);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, t);
         g.gain.setValueAtTime(0.001, t);
-        g.gain.linearRampToValueAtTime(0.3, t + 0.03);
+        g.gain.linearRampToValueAtTime(0.22, t + 0.04);
         g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
         osc.connect(g); g.connect(ctx.destination);
         osc.start(t); osc.stop(t + dur);
       });
-      setTimeout(res, notes.length * step * 1000 + 500);
+      setTimeout(res, notes.length * step * 1000 + 450);
     });
   }
-  function playIntro() { return playChime([349.23, 440.00, 523.25, 698.46], 0.4); }
-  function playOutro() { return playChime([523.25, 440.00, 349.23], 0.38); }
 
-  function speakId(text) {
+  function playSoftIntro() { return playSoftChime([523.25, 659.25, 783.99], 0.34); }
+  function playSoftOutro() { return playSoftChime([783.99, 659.25, 523.25], 0.34); }
+
+  function pickFeminineIndonesianVoice() {
+    const voices = window.speechSynthesis.getVoices();
+    const idVoices = voices.filter(v => v.lang.toLowerCase().includes('id'));
+    // Prioritas suara wanita Indonesia yang lembut & feminin
+    const preferredKeywords = ['gadis', 'damayanti', 'female', 'woman', 'perempuan', 'google bahasa indonesia'];
+    for (const kw of preferredKeywords) {
+      const match = idVoices.find(v => v.name.toLowerCase().includes(kw));
+      if (match) return match;
+    }
+    return idVoices[0] || voices.find(v => v.name.toLowerCase().includes('female')) || null;
+  }
+
+  function speakFeminine(text) {
     return new Promise(res => {
       if (!('speechSynthesis' in window)) { res(); return; }
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'id-ID';
-      const tone = document.getElementById('annTone').value;
-      u.pitch = tone === 'wibawa' ? 0.88 : (tone === 'tegas' ? 0.85 : 1.0);
-      u.rate = tone === 'wibawa' ? 0.87 : (tone === 'tegas' ? 0.94 : 0.9);
-      const v = window.speechSynthesis.getVoices().find(x => x.lang.toLowerCase().includes('id'));
-      if (v) u.voice = v;
-      u.onend = res; u.onerror = res;
+      // Intonasi lembut, hangat, feminin & sedikit sensual
+      u.pitch = 1.18;
+      u.rate = 0.86;
+      u.volume = 1.0;
+
+      const femVoice = pickFeminineIndonesianVoice();
+      if (femVoice) u.voice = femVoice;
+
+      u.onend = res;
+      u.onerror = res;
       window.speechSynthesis.speak(u);
     });
   }
 
-  async function broadcastAll() {
-    const text = document.getElementById('annText').value.trim();
-    if (!text) return;
+  async function runHHBroadcast(text) {
+    if (!text || isBroadcasting) return;
+    isBroadcasting = true;
     const st = document.getElementById('annStatus');
-    st.textContent = '🎵 Membunyikan nada pembuka bandara...';
-    await playIntro();
-    st.textContent = '🎙️ Membacakan pengumuman...';
-    await speakId(text);
-    st.textContent = '🎵 Membunyikan nada penutup bandara...';
-    await playOutro();
-    st.textContent = '✅ Pengumuman selesai disiarkan.';
+    st.textContent = '🎵 Nada pembuka HH Announcer...';
+    await playSoftIntro();
+    st.textContent = '🎙️ Menyampaikan pengumuman...';
+    await speakFeminine(text);
+    st.textContent = '🎵 Nada penutup HH Announcer...';
+    await playSoftOutro();
+    st.textContent = '✅ Pengumuman selesai disampaikan.';
+    isBroadcasting = false;
 
     if (!db.announcements.includes(text)) {
       db.announcements.unshift(text);
       db.announcements = db.announcements.slice(0, 8);
       saveDb();
-      renderAnnouncer();
+      if (!document.getElementById('view-announcer').classList.contains('hidden')) {
+        renderAnnouncer();
+      }
     }
   }
-  function stopSpeech() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
 
-  function setTpl(kind) {
-    const tp = document.getElementById('annTp').value || 'terapis';
-    const tpl = {
-      panggil: `Perhatian. Kepada terapis ${tp}, dimohon segera menuju meja resepsionis. Sekali lagi, kepada terapis ${tp}, dimohon segera menuju meja resepsionis. Terima kasih.`,
-      ruang: `Perhatian. Kepada terapis ${tp}, dimohon segera menyiapkan ruang terapi. Terima kasih.`,
-      selesai: `Perhatian. Waktu layanan sesi atas nama terapis ${tp} segera berakhir. Terima kasih.`,
-      tutup: `Perhatian kepada seluruh staf. Jam operasional akan segera berakhir. Terima kasih.`
+  function stopSpeech() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    isBroadcasting = false;
+    document.getElementById('annStatus').textContent = '⏹️ Suara dihentikan.';
+  }
+
+  // 1. Pengingat Waktu Room + Centang Terapis
+  function toggleAnnTpSelect() {
+    const checked = document.getElementById('annIncludeTp').checked;
+    document.getElementById('annTpSelect').disabled = !checked;
+  }
+
+  function announceRoomTime() {
+    const roomRaw = document.getElementById('annRoomInput').value.trim();
+    if (!roomRaw) {
+      alert('Silakan isi Nomor Room terlebih dahulu.');
+      return;
+    }
+    const roomLabel = /^room/i.test(roomRaw) ? roomRaw : 'Room ' + roomRaw;
+    const includeTp = document.getElementById('annIncludeTp').checked;
+    const tpName = document.getElementById('annTpSelect').value;
+
+    let script = '';
+    if (includeTp && tpName) {
+      script = `Permisi... Mohon perhatian untuk ${roomLabel}, bersama terapis ${tpName}. Waktu perawatan Anda telah selesai. Terima kasih telah menikmati relaksasi bersama Happy House Spa.`;
+    } else {
+      script = `Permisi... Mohon perhatian untuk ${roomLabel}. Waktu perawatan Anda telah selesai. Terima kasih telah menikmati relaksasi bersama Happy House Spa.`;
+    }
+    runHHBroadcast(script);
+  }
+
+  // 2. Pengumuman Tutup Otomatis (30, 10, 5 Menit Sebelum & Tepat Jam Tutup)
+  function getClosingMessages(closeTimeStr) {
+    return {
+      m30: `Selamat malam, tamu terhormat Happy House Spa. Kami informasikan bahwa waktu operasional spa akan berakhir dalam tiga puluh menit lagi, pada pukul ${closeTimeStr}. Terima kasih.`,
+      m10: `Mohon perhatian, tamu terhormat Happy House Spa. Sepuluh menit lagi layanan spa kami akan segera tutup pada pukul ${closeTimeStr}. Silakan mempersiapkan penyelesaian sesi Anda dengan nyaman. Terima kasih.`,
+      m5:  `Mohon perhatian, lima menit lagi Happy House Spa akan mengakhiri jam operasional hari ini pada pukul ${closeTimeStr}. Terima kasih atas kunjungan Anda.`,
+      m0:  `Selamat malam, tamu terhormat Happy House Spa. Jam operasional kami hari ini telah selesai. Kami mengucapkan terima kasih atas kepercayaan dan kunjungan Anda, serta mohon maaf apabila ada hal yang kurang berkenan. Sampai jumpa kembali di Happy House Spa.`
     };
-    document.getElementById('annText').value = tpl[kind] || '';
+  }
+
+  function activateClosingSchedule() {
+    const tVal = document.getElementById('closingTimeInput').value;
+    if (!tVal) {
+      alert('Silakan pilih Jam Tutup terlebih dahulu.');
+      return;
+    }
+    db.closingSchedule = {
+      active: true,
+      closeTime: tVal,
+      date: todayStr(),
+      fired: {}
+    };
+    saveDb();
+    renderClosingSchedule();
+  }
+
+  function disableClosingSchedule() {
+    db.closingSchedule.active = false;
+    saveDb();
+    renderClosingSchedule();
+  }
+
+  function formatMinutesToHHMM(totalMins) {
+    let m = ((totalMins % 1440) + 1440) % 1440;
+    const hh = String(Math.floor(m / 60)).padStart(2, '0');
+    const mm = String(m % 60).padStart(2, '0');
+    return `${hh}:${mm}`;
+  }
+
+  function renderClosingSchedule() {
+    const badge = document.getElementById('closingBadge');
+    const grid = document.getElementById('closingScheduleGrid');
+    const sched = db.closingSchedule;
+
+    if (sched.closeTime) {
+      document.getElementById('closingTimeInput').value = sched.closeTime;
+    }
+
+    if (!sched.active || !sched.closeTime) {
+      badge.className = 'badge b-off';
+      badge.textContent = 'Belum Diaktifkan';
+      grid.innerHTML = '<div style="font-size:12px; color:var(--muted);">Isi jam tutup lalu klik Aktifkan Jadwal Tutup.</div>';
+      return;
+    }
+
+    badge.className = 'badge b-on';
+    badge.textContent = 'Aktif • Tutup Pukul ' + sched.closeTime;
+
+    const [hh, mm] = sched.closeTime.split(':').map(Number);
+    const closeMins = hh * 60 + mm;
+    const milestones = [
+      { key: 'm30', label: '30 Menit Sebelum', time: formatMinutesToHHMM(closeMins - 30) },
+      { key: 'm10', label: '10 Menit Sebelum', time: formatMinutesToHHMM(closeMins - 10) },
+      { key: 'm5',  label: '5 Menit Sebelum',  time: formatMinutesToHHMM(closeMins - 5) },
+      { key: 'm0',  label: 'Tutup (Terima Kasih & Maaf)', time: sched.closeTime }
+    ];
+
+    grid.innerHTML = milestones.map(item => {
+      const done = !!sched.fired[item.key];
+      return `
+        <div class="sched-chip ${done ? 'fired' : ''}">
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--navy);">${item.label}</div>
+            <div style="font-size:11px; color:var(--muted);">Pukul ${item.time} ${done ? '• Sudah Disiarkan' : ''}</div>
+          </div>
+          <button class="btn btn-soft" style="padding:5px 9px; font-size:11px;" onclick="testClosingMilestone('${item.key}')">
+            🔊 Tes
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function testClosingMilestone(key) {
+    const tVal = document.getElementById('closingTimeInput').value || db.closingSchedule.closeTime || '22:00';
+    const msgs = getClosingMessages(tVal);
+    if (msgs[key]) runHHBroadcast(msgs[key]);
+  }
+
+  function checkClosingScheduleTick() {
+    const sched = db.closingSchedule;
+    if (!sched || !sched.active || !sched.closeTime) return;
+
+    const today = todayStr();
+    if (sched.date !== today) {
+      sched.date = today;
+      sched.fired = {};
+      saveDb();
+    }
+
+    const now = new Date();
+    const nowHHMM = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    const [hh, mm] = sched.closeTime.split(':').map(Number);
+    const closeMins = hh * 60 + mm;
+
+    const triggers = [
+      { key: 'm30', targetTime: formatMinutesToHHMM(closeMins - 30) },
+      { key: 'm10', targetTime: formatMinutesToHHMM(closeMins - 10) },
+      { key: 'm5',  targetTime: formatMinutesToHHMM(closeMins - 5) },
+      { key: 'm0',  targetTime: sched.closeTime }
+    ];
+
+    const msgs = getClosingMessages(sched.closeTime);
+    for (const tr of triggers) {
+      if (nowHHMM === tr.targetTime && !sched.fired[tr.key]) {
+        sched.fired[tr.key] = true;
+        saveDb();
+        renderClosingSchedule();
+        runHHBroadcast(msgs[tr.key]);
+        break;
+      }
+    }
+  }
+
+  // 3. Kolom Pesan Bebas
+  function announceCustomMessage() {
+    const msg = document.getElementById('annCustomMsg').value.trim();
+    if (!msg) {
+      alert('Silakan ketik pesan pengumuman terlebih dahulu.');
+      return;
+    }
+    runHHBroadcast(msg);
   }
 
   function renderAnnouncer() {
-    const sel = document.getElementById('annTp');
+    const sel = document.getElementById('annTpSelect');
     sel.innerHTML = db.terapis.length
       ? db.terapis.map(t => `<option value="${t.alias}">${t.alias}</option>`).join('')
       : '<option value="">-- Belum ada terapis --</option>';
+    toggleAnnTpSelect();
+    renderClosingSchedule();
 
     const hist = document.getElementById('annHist');
     hist.innerHTML = !db.announcements.length
@@ -1466,11 +1715,10 @@
       : db.announcements.map((a, i) => `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#F8FAFC; padding:9px 11px; border-radius:10px; border:1px solid var(--border);">
             <span style="font-size:12px;">${a}</span>
-            <button class="btn btn-primary" onclick="replayAnn(${i})">Siarkan</button>
+            <button class="btn btn-primary" onclick="runHHBroadcast(db.announcements[${i}])">Siarkan</button>
           </div>
         `).join('');
   }
-  function replayAnn(i) { document.getElementById('annText').value = db.announcements[i]; broadcastAll(); }
 
   /* DATA & BIAYA */
   function renderMaster() {
@@ -1594,6 +1842,22 @@
     }
   }
 
+  /* BACKGROUND TICK SETIAP DETIK UNTUK TIMER SESI & JADWAL TUTUP */
+  setInterval(() => {
+    if (!document.getElementById('view-kasir').classList.contains('hidden')) {
+      renderTimers();
+    } else {
+      db.timers.forEach(tm => {
+        if (tm.endAt - Date.now() <= 0 && !tm.alerted) {
+          tm.alerted = true;
+          saveDb();
+          beepAlert(false);
+        }
+      });
+    }
+    checkClosingScheduleTick();
+  }, 1000);
+
   window.addEventListener('DOMContentLoaded', () => {
     const t = todayStr();
     document.getElementById('dashFrom').value = t;
@@ -1602,7 +1866,10 @@
     document.getElementById('tpTo').value = t;
 
     if (db.session) startApp();
-    if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
   });
 </script>
 </body>
