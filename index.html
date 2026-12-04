@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy House Spa Bitung</title>
+  <title>Happy House Spa — Sistem Operasional &amp; Kasir</title>
   <style>
     :root {
-      --bca-navy: #002B5B;
-      --bca-blue: #0060AF;
-      --bca-sky: #0078D7;
-      --bca-tint: #EBF4FF;
-      --bg: #F2F5F9;
+      --navy: #06213E;
+      --royal: #0066CC;
+      --blue-mid: #0052A3;
+      --ice-bg: #F0F7FF;
+      --ice-border: #D0E4FF;
       --white: #FFFFFF;
       --text: #0F172A;
       --muted: #64748B;
       --border: #E2E8F0;
+      --input-border: #CBD5E1;
       --green: #059669;
       --green-bg: #ECFDF5;
       --red: #DC2626;
@@ -23,148 +24,306 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 80px; }
+    body {
+      background: linear-gradient(180deg, #F0F7FF 0%, #E3EFFC 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 82px;
+    }
     .hidden { display: none !important; }
 
-    /* LOGIN SCREEN MYBCA */
-    .login-wrap {
+    /* =========================================================
+       LOGIN SCREEN (IDENTIK DENGAN DESAIN REFERENSI)
+       ========================================================= */
+    .login-screen {
       min-height: 100vh;
-      background: linear-gradient(160deg, var(--bca-navy) 0%, var(--bca-blue) 55%, var(--bca-sky) 100%);
-      display: flex; align-items: center; justify-content: center; padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(180deg, #F2F8FF 0%, #E1EEFC 100%);
     }
     .login-card {
-      width: 100%; max-width: 390px; background: var(--white);
-      border-radius: 24px; padding: 28px 24px;
-      box-shadow: 0 22px 48px rgba(0, 25, 60, 0.35);
+      width: 100%;
+      max-width: 400px;
+      background: var(--white);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(6, 33, 62, 0.10);
+      border: 1px solid rgba(208, 228, 255, 0.8);
     }
-    .login-top { text-align: center; margin-bottom: 20px; }
-    .login-top img {
-      width: 80px; height: 80px; object-fit: contain;
-      border-radius: 20px; padding: 6px;
-      background: var(--bca-tint); border: 1px solid #CFE3FA; margin-bottom: 10px;
+    .login-top-bar {
+      height: 5px;
+      background: linear-gradient(90deg, #06213E 0%, #0066CC 100%);
     }
-    .login-top h1 { font-size: 18px; font-weight: 800; color: var(--bca-navy); }
-    .login-top p { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .gas-pill {
-      display: inline-block; margin-top: 8px; padding: 4px 10px;
-      border-radius: 999px; font-size: 11px; font-weight: 700;
+    .login-body {
+      padding: 28px 26px 32px;
+      text-align: center;
+    }
+    .login-logo {
+      width: 175px;
+      max-width: 72%;
+      height: auto;
+      object-fit: contain;
+      margin: 0 auto 14px;
+      display: block;
+    }
+    .location-pill {
+      display: inline-block;
+      background: #F0F7FF;
+      border: 1px solid #D0E4FF;
+      color: #0052A3;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .login-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.2;
+    }
+    .login-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      margin-bottom: 24px;
+    }
+    .login-form { text-align: left; }
+    .login-group { margin-bottom: 16px; }
+    .login-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1E293B;
+      margin-bottom: 7px;
+    }
+    .login-group input {
+      width: 100%;
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 13px;
+      padding: 13px 15px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: 0.15s ease;
+    }
+    .login-group input:focus {
+      border-color: var(--royal);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
+    }
+    .btn-login {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #06213E 0%, #0066CC 100%);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 102, 204, 0.25);
+      transition: 0.15s ease;
+    }
+    .btn-login:hover { filter: brightness(1.06); }
+    .login-error {
+      color: var(--red);
+      font-size: 12.5px;
+      text-align: center;
+      margin-top: 12px;
+      font-weight: 600;
     }
 
-    /* HEADER MYBCA */
-    .bca-header {
-      background: linear-gradient(135deg, var(--bca-navy) 0%, var(--bca-blue) 65%, var(--bca-sky) 100%);
-      color: var(--white); padding: 16px 16px 36px;
+    /* =========================================================
+       MAIN APP (GAYA MYBCA BERSIH BIRU - PUTIH)
+       ========================================================= */
+    .app-header {
+      background: linear-gradient(135deg, #06213E 0%, #0066CC 100%);
+      color: var(--white);
+      padding: 16px 16px 38px;
       border-radius: 0 0 26px 26px;
-      box-shadow: 0 6px 20px rgba(0, 43, 91, 0.18);
+      box-shadow: 0 8px 24px rgba(6, 33, 62, 0.16);
     }
     .header-inner {
-      max-width: 1080px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 10px;
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 11px; }
-    .brand img {
-      width: 42px; height: 42px; object-fit: contain;
-      background: var(--white); border-radius: 12px; padding: 4px;
+    .brand-box { display: flex; align-items: center; gap: 11px; }
+    .brand-box img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 4px;
     }
-    .brand h2 { font-size: 15px; font-weight: 800; letter-spacing: 0.3px; }
-    .brand span { font-size: 12px; opacity: 0.9; }
+    .brand-box h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .brand-box span { font-size: 12px; opacity: 0.88; }
 
-    .top-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-    .h-pill {
-      border: 1px solid rgba(255,255,255,0.3);
-      background: rgba(255,255,255,0.14);
-      color: var(--white); padding: 6px 12px; border-radius: 999px;
-      font-size: 12px; font-weight: 600; cursor: pointer;
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .top-pill {
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .h-pill.on { background: #065F46; border-color: #6EE7B7; }
-    .h-pill.off { background: #991B1B; border-color: #FCA5A5; }
+    .top-pill.active-sound { background: #065F46; border-color: #6EE7B7; }
+    .top-pill.muted-sound { background: #991B1B; border-color: #FCA5A5; }
 
     .container { max-width: 1080px; margin: 0 auto; padding: 0 14px; }
 
-    /* FLOATING HERO CARD (MYBCA STYLE) */
-    .hero-card {
-      background: var(--white); border-radius: 20px; padding: 18px 20px;
-      margin-top: -24px; margin-bottom: 16px;
-      border: 1px solid var(--border);
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 12px;
+    .floating-hero {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-top: -26px;
+      margin-bottom: 16px;
+      border: 1px solid var(--ice-border);
+      box-shadow: 0 10px 26px rgba(6, 33, 62, 0.07);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
-    .hero-card .greet { font-size: 16px; font-weight: 800; color: var(--bca-navy); }
-    .hero-card .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .hero-right { text-align: right; }
-    .hero-right .lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
-    .hero-right .num-big { font-size: 17px; font-weight: 800; color: var(--bca-blue); }
+    .floating-hero .greet { font-size: 16px; font-weight: 800; color: var(--navy); }
+    .floating-hero .status { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .hero-stat { text-align: right; }
+    .hero-stat .lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .hero-stat .val { font-size: 17px; font-weight: 800; color: var(--royal); }
 
-    /* ICON MENU GRID */
-    .icon-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px; margin-bottom: 18px;
+    /* MENU GRID */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
     }
     @media (min-width: 768px) {
-      .icon-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .menu-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     }
-    .icon-tile {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 18px; padding: 16px 10px; text-align: center;
-      cursor: pointer; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    .menu-tile {
+      background: var(--white);
+      border: 1px solid var(--ice-border);
+      border-radius: 18px;
+      padding: 16px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(6, 33, 62, 0.04);
       transition: 0.15s ease;
     }
-    .icon-tile:hover { transform: translateY(-2px); border-color: var(--bca-blue); }
-    .icon-box {
-      width: 50px; height: 50px; margin: 0 auto 9px;
-      border-radius: 16px; background: var(--bca-tint); color: var(--bca-blue);
-      display: flex; align-items: center; justify-content: center; font-size: 23px;
+    .menu-tile:hover { transform: translateY(-2px); border-color: var(--royal); }
+    .tile-icon {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 9px;
+      border-radius: 16px;
+      background: var(--ice-bg);
+      color: var(--royal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
     }
-    .icon-name { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .tile-label { font-size: 12.5px; font-weight: 700; color: var(--text); }
 
     /* SUBMENU BAR */
     .sub-bar {
-      background: var(--white); border-radius: 18px; padding: 14px 16px;
-      margin-top: -22px; margin-bottom: 14px;
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 8px;
+      background: var(--white);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-top: -24px;
+      margin-bottom: 14px;
+      border: 1px solid var(--ice-border);
+      box-shadow: 0 8px 20px rgba(6, 33, 62, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .sub-bar h3 { font-size: 16px; font-weight: 800; color: var(--bca-navy); }
+    .sub-bar h3 { font-size: 16px; font-weight: 800; color: var(--navy); }
 
-    /* CARDS, FILTERS & KPI */
+    /* CARDS & FILTERS */
     .card {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 18px; padding: 16px; margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      background: var(--white);
+      border: 1px solid var(--ice-border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(6, 33, 62, 0.04);
     }
     .card-title {
-      font-size: 14px; font-weight: 700; color: var(--bca-navy);
-      margin-bottom: 12px; display: flex; justify-content: space-between;
-      align-items: center; flex-wrap: wrap; gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .filter-strip {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px 14px; margin-bottom: 14px;
-      display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+      background: var(--white);
+      border: 1px solid var(--ice-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
     }
     .p-pill {
-      padding: 6px 12px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--bg);
-      color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .p-pill.active { background: var(--bca-blue); border-color: var(--bca-blue); color: var(--white); }
+    .p-pill.active { background: var(--royal); border-color: var(--royal); color: var(--white); }
     .date-grp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
     .date-grp span { font-size: 12px; color: var(--muted); }
 
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 11px; margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 11px;
+      margin-bottom: 14px;
     }
     .kpi {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px 15px;
-      border-left: 4px solid var(--bca-blue);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+      background: var(--white);
+      border: 1px solid var(--ice-border);
+      border-radius: 16px;
+      padding: 14px 15px;
+      border-left: 4px solid var(--royal);
+      box-shadow: 0 4px 12px rgba(6, 33, 62, 0.03);
     }
     .kpi.green { border-left-color: var(--green); }
     .kpi.red { border-left-color: var(--red); }
@@ -173,33 +332,52 @@
     .kpi .k-val { font-size: 19px; font-weight: 800; color: var(--text); margin-top: 5px; }
     .kpi .k-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
 
-    /* FORM & BUTTONS */
+    /* FORMS & BUTTONS */
     .f-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 11px; margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 11px;
+      margin-bottom: 12px;
     }
     .fg { display: flex; flex-direction: column; gap: 5px; }
     .fg label { font-size: 12px; font-weight: 600; color: var(--muted); }
 
     input, select, textarea {
-      width: 100%; background: #F8FAFC; border: 1px solid #CBD5E1;
-      color: var(--text); padding: 9px 11px; border-radius: 10px;
-      font-size: 13px; outline: none;
+      width: 100%;
+      background: #F8FAFC;
+      border: 1px solid var(--input-border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
     }
     input:focus, select:focus, textarea:focus {
-      border-color: var(--bca-blue); background: var(--white);
-      box-shadow: 0 0 0 3px rgba(0, 96, 175, 0.12);
+      border-color: var(--royal);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
     }
 
     .btn {
-      border: 1px solid #CBD5E1; background: var(--white); color: var(--text);
-      padding: 8px 13px; border-radius: 10px; font-size: 12px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--input-border);
+      background: var(--white);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .btn:hover { background: #F1F5F9; }
-    .btn-bca { background: var(--bca-blue); border-color: var(--bca-blue); color: var(--white); }
-    .btn-bca:hover { background: var(--bca-navy); }
-    .btn-soft { background: var(--bca-tint); border-color: #BFDBFE; color: var(--bca-blue); }
+    .btn-primary {
+      background: linear-gradient(135deg, #06213E 0%, #0066CC 100%);
+      border-color: var(--royal);
+      color: var(--white);
+    }
+    .btn-soft { background: var(--ice-bg); border-color: var(--ice-border); color: var(--blue-mid); }
     .btn-green { background: var(--green); border-color: var(--green); color: var(--white); }
     .btn-red { background: var(--red); border-color: var(--red); color: var(--white); }
 
@@ -207,7 +385,7 @@
     .tbl-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td { padding: 10px 11px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { background: #F8FAFC; color: var(--bca-navy); font-weight: 700; white-space: nowrap; }
+    th { background: #F8FAFC; color: var(--navy); font-weight: 700; white-space: nowrap; }
     .num { text-align: right; }
 
     .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
@@ -217,133 +395,154 @@
     /* TIMERS & ANNOUNCER */
     .timer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
     .timer-card {
-      background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
-    .clock { font-size: 18px; font-weight: 800; color: var(--bca-blue); font-variant-numeric: tabular-nums; }
+    .clock { font-size: 18px; font-weight: 800; color: var(--royal); font-variant-numeric: tabular-nums; }
     .clock.done { color: var(--red); }
 
     .ann-box {
-      background: var(--bca-tint); border: 1px solid #BFDBFE; color: var(--bca-navy);
-      padding: 11px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 600; margin-bottom: 12px;
+      background: var(--ice-bg);
+      border: 1px solid var(--ice-border);
+      color: var(--navy);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
     }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 
-    /* BOTTOM NAV MYBCA */
+    /* BOTTOM NAV */
     .bnav {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: var(--white); border-top: 1px solid var(--border);
-      display: flex; justify-content: space-around; padding: 7px 6px;
-      z-index: 90; box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--white);
+      border-top: 1px solid var(--ice-border);
+      display: flex;
+      justify-content: space-around;
+      padding: 7px 6px;
+      z-index: 90;
+      box-shadow: 0 -4px 16px rgba(6, 33, 62, 0.06);
     }
     .bnav button {
-      background: none; border: none; color: var(--muted);
-      font-size: 11px; font-weight: 600;
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      cursor: pointer; padding: 4px 10px; border-radius: 10px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 10px;
     }
-    .bnav button.active { color: var(--bca-blue); background: var(--bca-tint); }
+    .bnav button.active { color: var(--royal); background: var(--ice-bg); }
     .bnav button span.ic { font-size: 18px; }
   </style>
 </head>
 <body>
 
-<!-- 1. LOGIN SCREEN -->
-<div id="loginScreen" class="login-wrap">
+<!-- =========================================================
+     1. HALAMAN LOGIN (IDENTIK DENGAN GAMBAR REFERENSI)
+     ========================================================= -->
+<div id="loginScreen" class="login-screen">
   <div class="login-card">
-    <div class="login-top">
-      <img src="Logo.png" alt="Logo" onerror="this.style.display='none'" />
-      <h1>HAPPY HOUSE SPA BITUNG</h1>
-      <p>Sistem Operasional, Kasir &amp; Pengelola</p>
-      <div id="loginGasStatus" class="gas-pill"></div>
-    </div>
+    <div class="login-top-bar"></div>
+    <div class="login-body">
+      <img src="Logo.png" alt="Happy House Spa Logo" class="login-logo" onerror="this.style.display='none'" />
+      <div class="location-pill">BITUNG &bull; MASSAGE</div>
+      <h1 class="login-title">Happy House Spa</h1>
+      <p class="login-sub">Sistem Operasional &amp; Kasir</p>
 
-    <div class="fg" style="margin-bottom:11px;">
-      <label>Peran Akses</label>
-      <select id="loginRole">
-        <option value="pengelola">Pengelola</option>
-        <option value="kasir">Kasir</option>
-        <option value="resepsionis">Resepsionis</option>
-      </select>
-    </div>
+      <div class="login-form">
+        <div class="login-group">
+          <label for="loginUser">Username</label>
+          <input type="text" id="loginUser" placeholder="Masukkan username" autocomplete="off" />
+        </div>
 
-    <div class="fg" style="margin-bottom:11px;">
-      <label>Nama Petugas</label>
-      <input type="text" id="loginUser" placeholder="Masukkan nama Anda" />
-    </div>
+        <div class="login-group">
+          <label for="loginPin">PIN Akses</label>
+          <input type="password" id="loginPin" placeholder="••••" inputmode="numeric" onkeydown="if(event.key==='Enter') doLogin()" />
+        </div>
 
-    <div class="fg" style="margin-bottom:16px;">
-      <label>PIN</label>
-      <input type="password" id="loginPin" placeholder="Masukkan PIN" />
+        <button class="btn-login" onclick="doLogin()">Masuk</button>
+        <div id="loginErr" class="login-error hidden"></div>
+      </div>
     </div>
-
-    <button class="btn btn-bca" style="width:100%; justify-content:center; padding:11px; font-size:14px;" onclick="doLogin()">
-      Masuk
-    </button>
-    <p id="loginErr" class="hidden" style="color:var(--red); font-size:12px; text-align:center; margin-top:9px;"></p>
   </div>
 </div>
 
-<!-- 2. MAIN APP -->
+<!-- =========================================================
+     2. APLIKASI UTAMA
+     ========================================================= -->
 <div id="mainApp" class="hidden">
-  <header class="bca-header">
+  <header class="app-header">
     <div class="header-inner">
-      <div class="brand">
+      <div class="brand-box">
         <img src="Logo.png" alt="Logo" onerror="this.style.display='none'" />
         <div>
-          <h2>HAPPY HOUSE SPA BITUNG</h2>
-          <span id="userLabel">Petugas</span>
+          <h2>Happy House Spa</h2>
+          <span id="userLabel">Bitung &bull; Massage</span>
         </div>
       </div>
 
-      <div class="top-btns">
-        <button id="muteBtn" class="h-pill on" onclick="toggleMute()">🔊 Peringatan: Aktif</button>
-        <button class="h-pill" onclick="syncAllNow()">🔄 Sync</button>
-        <button class="h-pill" onclick="openModal()">⚙️ URL GAS</button>
-        <button class="h-pill" onclick="doLogout()">Keluar</button>
+      <div class="header-actions">
+        <button id="muteBtn" class="top-pill active-sound" onclick="toggleMute()">🔊 Peringatan: Aktif</button>
+        <button class="top-pill" onclick="syncAllNow()">🔄 Sync</button>
+        <button class="top-pill" onclick="openModal()">⚙️ URL GAS</button>
+        <button class="top-pill" onclick="doLogout()">Keluar</button>
       </div>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- HOME / MENU UTAMA -->
+    <!-- MENU UTAMA / HOME -->
     <section id="view-menu">
-      <div class="hero-card">
+      <div class="floating-hero">
         <div>
           <div class="greet" id="greetText">Selamat Bertugas</div>
-          <div class="sub" id="syncLabel">Siap digunakan</div>
+          <div class="status" id="syncLabel">Siap digunakan</div>
         </div>
-        <div class="hero-right">
+        <div class="hero-stat">
           <div class="lbl">AKTIF TERAPIS</div>
-          <div class="num-big" id="homeActiveTp">0 / 0 Terapis</div>
+          <div class="val" id="homeActiveTp">0 / 0 Terapis</div>
         </div>
       </div>
 
-      <div class="icon-grid">
-        <div id="tile-dashboard" class="icon-tile" onclick="go('dashboard')">
-          <div class="icon-box">📊</div>
-          <div class="icon-name">Dashboard Pengelola</div>
+      <div class="menu-grid">
+        <div id="tile-dashboard" class="menu-tile" onclick="go('dashboard')">
+          <div class="tile-icon">📊</div>
+          <div class="tile-label">Dashboard Pengelola</div>
         </div>
 
-        <div id="tile-terapis" class="icon-tile" onclick="go('terapis')">
-          <div class="icon-box">💆‍♀️</div>
-          <div class="icon-name">Pendapatan Terapis</div>
+        <div id="tile-terapis" class="menu-tile" onclick="go('terapis')">
+          <div class="tile-icon">💆‍♀️</div>
+          <div class="tile-label">Pendapatan Terapis</div>
         </div>
 
-        <div id="tile-kasir" class="icon-tile" onclick="go('kasir')">
-          <div class="icon-box">🧾</div>
-          <div class="icon-name">Kasir &amp; Timer</div>
+        <div id="tile-kasir" class="menu-tile" onclick="go('kasir')">
+          <div class="tile-icon">🧾</div>
+          <div class="tile-label">Kasir &amp; Timer</div>
         </div>
 
-        <div id="tile-announcer" class="icon-tile" onclick="go('announcer')">
-          <div class="icon-box">🎙️</div>
-          <div class="icon-name">Announcer Bandara</div>
+        <div id="tile-announcer" class="menu-tile" onclick="go('announcer')">
+          <div class="tile-icon">🎙️</div>
+          <div class="tile-label">Announcer Bandara</div>
         </div>
 
-        <div id="tile-master" class="icon-tile" onclick="go('master')">
-          <div class="icon-box">🗂️</div>
-          <div class="icon-name">Data &amp; Biaya</div>
+        <div id="tile-master" class="menu-tile" onclick="go('master')">
+          <div class="tile-icon">🗂️</div>
+          <div class="tile-label">Data &amp; Biaya</div>
         </div>
       </div>
     </section>
@@ -377,7 +576,7 @@
         </div>
         <div class="kpi">
           <div class="k-lbl">Setoran via House</div>
-          <div class="k-val" style="color:var(--bca-blue);" id="dHouse">Rp 0</div>
+          <div class="k-val" style="color:var(--royal);" id="dHouse">Rp 0</div>
           <div class="k-sub">Penerimaan bagian house</div>
         </div>
         <div class="kpi red">
@@ -468,7 +667,7 @@
         </div>
         <div class="kpi">
           <div class="k-lbl">Setoran via House</div>
-          <div class="k-val" style="color:var(--bca-blue);" id="tpHouse">Rp 0</div>
+          <div class="k-val" style="color:var(--royal);" id="tpHouse">Rp 0</div>
           <div class="k-sub">Bagian house</div>
         </div>
       </div>
@@ -568,7 +767,7 @@
           </div>
           <div class="fg">
             <label>Total Tagihan</label>
-            <input type="text" id="kTot" readonly style="font-weight:700; color:var(--bca-blue);" />
+            <input type="text" id="kTot" readonly style="font-weight:700; color:var(--royal);" />
           </div>
           <div class="fg">
             <label>Uang Dibayar (Rp)</label>
@@ -580,7 +779,7 @@
           </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button class="btn btn-bca" onclick="saveTx()">💾 Simpan &amp; Mulai Timer</button>
+          <button class="btn btn-primary" onclick="saveTx()">💾 Simpan &amp; Mulai Timer</button>
           <button class="btn btn-soft" onclick="callFromKasir()">🎙️ Panggil via Announcer</button>
         </div>
       </div>
@@ -626,7 +825,7 @@
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button class="btn btn-bca" onclick="broadcastAll()">🔊 Siarkan (Pembuka + Suara + Penutup)</button>
+          <button class="btn btn-primary" onclick="broadcastAll()">🔊 Siarkan (Pembuka + Suara + Penutup)</button>
           <button class="btn" onclick="playIntro()">🎵 Nada Pembuka</button>
           <button class="btn" onclick="playOutro()">🎵 Nada Penutup</button>
           <button class="btn btn-red" onclick="stopSpeech()">⏹️ Stop</button>
@@ -665,7 +864,7 @@
             </select>
           </div>
         </div>
-        <button class="btn btn-bca" onclick="addTerapis()">➕ Tambah Terapis</button>
+        <button class="btn btn-primary" onclick="addTerapis()">➕ Tambah Terapis</button>
 
         <div class="tbl-wrap" style="margin-top:12px;">
           <table>
@@ -703,7 +902,7 @@
             <input type="number" id="mSrvHouse" value="0" min="0" step="1000" />
           </div>
         </div>
-        <button class="btn btn-bca" onclick="addService()">➕ Simpan Layanan</button>
+        <button class="btn btn-primary" onclick="addService()">➕ Simpan Layanan</button>
       </div>
 
       <div class="card">
@@ -752,16 +951,16 @@
 </div>
 
 <!-- MODAL EDIT URL GAS -->
-<div id="gasModal" class="hidden" style="position:fixed; inset:0; background:rgba(0,43,91,0.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:200;">
+<div id="gasModal" class="hidden" style="position:fixed; inset:0; background:rgba(6,33,62,0.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:200;">
   <div class="card" style="max-width:440px; width:100%; margin:0;">
     <div class="card-title"><span>URL Google Apps Script Web App</span></div>
     <div class="fg" style="margin-bottom:12px;">
       <label>Tempel URL GAS Web App di sini:</label>
-      <input type="url" id="gasInput" placeholder="" />
+      <input type="url" id="gasInput" placeholder="https://script.google.com/macros/s/AKfycbwIZaPX0WLGudEQRL3mN771TmOjarLNFCPT7Kn4RzKkB56nOC71-ssCGDkftlIRXz-kCg/exec" />
     </div>
     <div style="display:flex; justify-content:flex-end; gap:8px;">
       <button class="btn" onclick="closeModal()">Batal</button>
-      <button class="btn btn-bca" onclick="saveGasModal()">Simpan &amp; Sinkron</button>
+      <button class="btn btn-primary" onclick="saveGasModal()">Simpan &amp; Sinkron</button>
     </div>
   </div>
 </div>
@@ -769,15 +968,17 @@
 <script>
   // =========================================================================
   // >>> TEMPEL URL GOOGLE APPS SCRIPT (GAS) DI ANTARA TANDA KUTIP DI BAWAH INI:
-  const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwIZaPX0WLGudEQRL3mN771TmOjarLNFCPT7Kn4RzKkB56nOC71-ssCGDkftlIRXz-kCg/exec";
+  const GAS_WEB_APP_URL = "TEMPEL_URL_GAS_ANDA_DI_SINI";
   // =========================================================================
 
-  const STORE_KEY = 'hh_spa_mybca_v3';
-  const PINS = {
-    pengelola: { pin: '1234', label: 'Pengelola' },
-    kasir: { pin: '1111', label: 'Kasir' },
-    resepsionis: { pin: '2222', label: 'Resepsionis' }
-  };
+  const STORE_KEY = 'hh_spa_bitung_v4';
+
+  // Akun standar berdasarkan Username & PIN Akses
+  const DEFAULT_USERS = [
+    { username: 'admin', pin: '1234', role: 'pengelola', label: 'Pengelola' },
+    { username: 'kasir', pin: '1111', role: 'kasir', label: 'Kasir' },
+    { username: 'guest', pin: '0000', role: 'resepsionis', label: 'Resepsionis' }
+  ];
 
   function todayStr() {
     const d = new Date();
@@ -793,6 +994,7 @@
     session: null,
     muted: false,
     sheetUrl: '',
+    users: [],
     terapis: [],
     services: [],
     transactions: [],
@@ -815,20 +1017,33 @@
   function saveDb() { localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
   function rp(v) { return 'Rp ' + (Number(v) || 0).toLocaleString('id-ID'); }
 
-  /* LOGIN */
+  /* LOGIN DENGAN USERNAME & PIN AKSES */
   function doLogin() {
-    const role = document.getElementById('loginRole').value;
-    const user = document.getElementById('loginUser').value.trim() || PINS[role].label;
+    const uname = document.getElementById('loginUser').value.trim().toLowerCase();
     const pin = document.getElementById('loginPin').value.trim();
     const err = document.getElementById('loginErr');
 
-    if (PINS[role].pin !== pin) {
-      err.textContent = 'PIN salah untuk ' + PINS[role].label + '.';
+    if (!uname || !pin) {
+      err.textContent = 'Masukkan username dan PIN akses.';
       err.classList.remove('hidden');
       return;
     }
+
+    const pool = [...DEFAULT_USERS, ...(db.users || [])];
+    const found = pool.find(u => String(u.username || '').toLowerCase() === uname && String(u.pin || '') === pin);
+
+    if (!found) {
+      err.textContent = 'Username atau PIN akses tidak sesuai.';
+      err.classList.remove('hidden');
+      return;
+    }
+
     err.classList.add('hidden');
-    db.session = { role, user, label: PINS[role].label };
+    db.session = {
+      username: found.username,
+      role: found.role || 'pengelola',
+      label: found.label || found.role
+    };
     saveDb();
     startApp();
   }
@@ -836,6 +1051,7 @@
   function doLogout() {
     db.session = null;
     saveDb();
+    document.getElementById('loginPin').value = '';
     document.getElementById('mainApp').classList.add('hidden');
     document.getElementById('loginScreen').classList.remove('hidden');
   }
@@ -844,8 +1060,8 @@
     if (!db.session) return;
     document.getElementById('loginScreen').classList.add('hidden');
     document.getElementById('mainApp').classList.remove('hidden');
-    document.getElementById('userLabel').textContent = db.session.user + ' • ' + db.session.label;
-    document.getElementById('greetText').textContent = 'Halo, ' + db.session.user;
+    document.getElementById('userLabel').textContent = db.session.username + ' • ' + db.session.label;
+    document.getElementById('greetText').textContent = 'Halo, ' + db.session.username;
 
     const r = db.session.role;
     document.getElementById('tile-dashboard').classList.toggle('hidden', r !== 'pengelola');
@@ -969,7 +1185,7 @@
         <td>${t.guest}</td><td>${t.terapisAlias}</td><td>${t.serviceName}</td>
         <td class="num">${rp(t.total)}</td>
         <td class="num" style="color:var(--green); font-weight:700;">${rp(t.terapisIncome)}</td>
-        <td class="num" style="color:var(--bca-blue); font-weight:700;">${rp(t.houseCut)}</td>
+        <td class="num" style="color:var(--royal); font-weight:700;">${rp(t.houseCut)}</td>
       </tr>
     `).join('');
   }
@@ -1010,7 +1226,7 @@
               <td class="num">${sub.length}</td>
               <td class="num">${rp(sub.reduce((a, b) => a + Number(b.total || 0), 0))}</td>
               <td class="num" style="color:var(--green); font-weight:700;">${rp(sub.reduce((a, b) => a + Number(b.terapisIncome || 0), 0))}</td>
-              <td class="num" style="color:var(--bca-blue);">${rp(sub.reduce((a, b) => a + Number(b.houseCut || 0), 0))}</td>
+              <td class="num" style="color:var(--royal);">${rp(sub.reduce((a, b) => a + Number(b.houseCut || 0), 0))}</td>
               <td><button class="btn btn-soft" onclick="pickTp('${t.id}')">Detail</button></td>
             </tr>
           `;
@@ -1024,7 +1240,7 @@
             <td>${x.date}</td><td>${x.time}</td><td>${x.id}</td>
             <td><strong>${x.terapisAlias}</strong></td><td>${x.guest}</td><td>${x.serviceName}</td>
             <td class="num" style="color:var(--green); font-weight:700;">${rp(x.terapisIncome)}</td>
-            <td class="num" style="color:var(--bca-blue);">${rp(x.houseCut)}</td>
+            <td class="num" style="color:var(--royal);">${rp(x.houseCut)}</td>
           </tr>
         `).join('');
   }
@@ -1145,8 +1361,8 @@
 
   /* MUTE PERINGATAN */
   function updateMuteUi() {
-    const btn = document.getElementById('muteToggleBtn');
-    btn.className = db.muted ? 'h-pill off' : 'h-pill on';
+    const btn = document.getElementById('muteBtn');
+    btn.className = db.muted ? 'top-pill muted-sound' : 'top-pill active-sound';
     btn.textContent = db.muted ? '🔇 Peringatan: Mute' : '🔊 Peringatan: Aktif';
   }
   function toggleMute() { db.muted = !db.muted; saveDb(); updateMuteUi(); }
@@ -1250,7 +1466,7 @@
       : db.announcements.map((a, i) => `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#F8FAFC; padding:9px 11px; border-radius:10px; border:1px solid var(--border);">
             <span style="font-size:12px;">${a}</span>
-            <button class="btn btn-bca" onclick="replayAnn(${i})">Siarkan</button>
+            <button class="btn btn-primary" onclick="replayAnn(${i})">Siarkan</button>
           </div>
         `).join('');
   }
@@ -1367,6 +1583,7 @@
       document.getElementById('syncLabel').textContent = 'Menyinkronkan Google Sheets...';
       const r = await fetch(url + '?action=getAll');
       const d = await r.json();
+      if (Array.isArray(d.users)) db.users = d.users;
       if (Array.isArray(d.terapis)) db.terapis = d.terapis;
       if (Array.isArray(d.transactions)) db.transactions = d.transactions;
       if (Array.isArray(d.expenses)) db.expenses = d.expenses;
@@ -1383,15 +1600,6 @@
     document.getElementById('dashTo').value = t;
     document.getElementById('tpFrom').value = t;
     document.getElementById('tpTo').value = t;
-
-    const pill = document.getElementById('loginGasStatus');
-    if (getActiveGasUrl()) {
-      pill.textContent = '● Google Sheets Siap';
-      pill.style.background = '#ECFDF5'; pill.style.color = '#059669';
-    } else {
-      pill.textContent = '● URL GAS Belum Ditempel';
-      pill.style.background = '#FEF2F2'; pill.style.color = '#DC2626';
-    }
 
     if (db.session) startApp();
     if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
